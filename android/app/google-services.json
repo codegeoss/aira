@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "644746163111",
+    "project_id": "aira-779d0",
+    "storage_bucket": "aira-779d0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:644746163111:android:3786d35f23c2dcbcbb3c82",
+        "android_client_info": {
+          "package_name": "ke.blank.aira"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqda5tRj4jdL4ljWKfqSYrmFv3iTDNF6c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:644746163111:android:8ef0e94e949e9db6bb3c82",
+        "android_client_info": {
+          "package_name": "ke.blank.aira.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqda5tRj4jdL4ljWKfqSYrmFv3iTDNF6c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:644746163111:android:8ae8ee8360b281e5bb3c82",
+        "android_client_info": {
+          "package_name": "ke.blank.aira.stg"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqda5tRj4jdL4ljWKfqSYrmFv3iTDNF6c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

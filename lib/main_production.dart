@@ -1,0 +1,62 @@
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:aira/app/app.dart';
+import 'package:aira/bootstrap.dart';
+import 'package:aira/constants/constants.dart';
+import 'package:aira/firebase_options.dart';
+import 'package:aira/helpers/helpers.dart';
+import 'package:aira/utils/utils.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+Future<void> main() async {
+  await runZonedGuarded(
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
+      AiraConfig(
+        values: AiraValues(
+          urlScheme: 'https',
+          baseDomain: '',
+          hiveBoxKey: 'aira_staging_${FunctionHelper.getSluggedBuildNumber()}}',
+          hiveBoxEncryptionKey: 'JxjJXBiUe9JLNk8FIIT0qSO2WQhzlqxj',
+          buildFlavour: BuildFlavour.production,
+        ),
+      );
+
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+
+      setUpLocator();
+
+      await locator<HiveService>().initBoxes();
+
+      Bloc.observer = AppBlocObserver();
+
+      runApp(
+        MultiBlocProvider(
+          providers: Singletons.registerCubits(),
+          child: const App(),
+        ),
+      );
+    },
+    (error, stack) {
+      if (kDebugMode) {
+        log(error.toString(), stackTrace: stack);
+      } else {
+        FlutterError.onError = (errorDetails) {
+          FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+        };
+
+        PlatformDispatcher.instance.onError = (error, stack) {
+          FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+          return true;
+        };
+      }
+    },
+  );
+}
