@@ -11,7 +11,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _passwordTextEditingController = TextEditingController();
-  bool _isObscured = false;
+  final _formKey = GlobalKey<FormState>();
+  bool _isObscured = true;
 
   @override
   void initState() {
@@ -57,55 +58,96 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
-        child: Column(
-          children: [
-            SizedBox(height: size.height * 0.025),
-            const Text(
-              'Your password',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-            ),
-            SizedBox(height: size.height * 0.009),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 60),
-              child: Text(
-                'Please enter your password to log in',
-                textAlign: TextAlign.center,
-                style: AppStyles.kTextFieldLabelStyle.copyWith(
-                  color: AppColours.customGrey,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              SizedBox(height: size.height * 0.025),
+              const Text(
+                'Your password',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
                 ),
               ),
-            ),
-            SizedBox(height: size.height * 0.04),
-            CustomTextField(
-              textEditingController: _passwordTextEditingController,
-              validator: (value) {return null;},
-              onChanged: (value) {},
-              keyBoard: TextInputType.text,
-              obscure: _isObscured,
-              label: 'Password',
-              hintText: 'Enter password',
-              suffixIcon: IconButton(
-                onPressed: () {
-                  setState(() {
-                    _isObscured = !_isObscured;
-                  });
-                },
-                icon: _isObscured
-                    ? const Icon(
-                        Icons.visibility_outlined,
-                        color: AppColours.customGrey,
-                      )
-                    : const Icon(
-                        Icons.visibility_off_outlined,
-                        color: AppColours.customGrey,
-                      ),
+              SizedBox(height: size.height * 0.009),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 60),
+                child: Text(
+                  'Please enter your password to log in',
+                  textAlign: TextAlign.center,
+                  style: AppStyles.kTextFieldLabelStyle.copyWith(
+                    color: AppColours.customGrey,
+                  ),
+                ),
               ),
-            ),
-          ],
+              SizedBox(height: size.height * 0.04),
+              CustomTextField(
+                textEditingController: _passwordTextEditingController,
+                validator: (value) {
+                  return null;
+                },
+                onChanged: (value) {},
+                keyBoard: TextInputType.text,
+                obscure: _isObscured,
+                label: 'Password',
+                hintText: 'Enter password',
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _isObscured = !_isObscured;
+                    });
+                  },
+                  icon: _isObscured
+                      ? const Icon(
+                          Icons.visibility_outlined,
+                          color: AppColours.customGrey,
+                        )
+                      : const Icon(
+                          Icons.visibility_off_outlined,
+                          color: AppColours.customGrey,
+                        ),
+                ),
+              ),
+              SizedBox(height: size.height * 0.02),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: GestureDetector(
+                  onTap: () {
+                    // Navigator.of(context).pushNamed(
+                    //   TenziBizRouter.forgotPasswordRoute,
+                    //   arguments: widget.phoneNumber,
+                    // );
+                  },
+                  child: Text(
+                    'Forgot password',
+                    style: AppStyles.kTextFieldLabelStyle.copyWith(
+                      color: AppColours.customIndigo,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: size.height * 0.03),
+              BlockButtonWidget(
+                onPressed: _passwordTextEditingController.text.isEmpty
+                    ? null
+                    : () {
+                        if (_formKey.currentState!.validate()) {}
+                      },
+                child: Text(
+                  'Login',
+                  style: AppStyles.kTextFieldLabelStyle.copyWith(
+                    color: _passwordTextEditingController.text.isEmpty
+                        ? AppColours.customGrey
+                        : Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

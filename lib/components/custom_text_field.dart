@@ -69,7 +69,6 @@ class CustomTextField extends StatelessWidget {
         inputFormatters: inputFormatters,
         controller: textEditingController,
         obscureText: obscure,
-        obscuringCharacter: '*',
         textInputAction: textInputAction,
         keyboardType: keyBoard,
         cursorColor: Colors.grey,
