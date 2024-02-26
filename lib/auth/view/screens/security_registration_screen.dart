@@ -172,7 +172,12 @@ class _SecurityRegistrationScreenState
                         _confirmPasswordTextEditingController.text.isEmpty
                     ? null
                     : () {
-                        if (_formKey.currentState!.validate()) {}
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.pushNamed(
+                            context,
+                            AppRouter.validateEmailRoute,
+                          );
+                        }
                       },
                 child: Text(
                   'Register',

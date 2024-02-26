@@ -140,7 +140,12 @@ class _PersonalRegistrationScreenState
                         _emailTextEditingController.text.isEmpty
                     ? null
                     : () {
-                        if (_formKey.currentState!.validate()) {}
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.pushNamed(
+                            context,
+                            AppRouter.securityRegisterRoute,
+                          );
+                        }
                       },
                 child: Text(
                   'Next',
