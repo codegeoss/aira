@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   return null;
                 },
                 onChanged: (value) {},
-                keyBoard: TextInputType.text,
+                keyBoard: TextInputType.visiblePassword,
                 obscure: _isObscured,
                 label: 'Password',
                 hintText: 'Enter password',

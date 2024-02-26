@@ -1,6 +1,7 @@
 import 'package:aira/auth/auth.dart';
 import 'package:aira/components/components.dart';
 import 'package:aira/constants/constants.dart';
+import 'package:aira/router/router.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -137,7 +138,13 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                           fontSize: 16,
                           color: AppColours.customIndigo,
                         ),
-                        recognizer: TapGestureRecognizer()..onTap = () async {},
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Navigator.pushNamed(
+                              context,
+                              AppRouter.personalRegisterRoute,
+                            );
+                          },
                       ),
                     ],
                   ),
