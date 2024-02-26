@@ -59,6 +59,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
         ),
       ),
       body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
         child: Form(
           key: _formKey,

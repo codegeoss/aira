@@ -30,6 +30,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
             right: AppStyles.kAppPadding,
           ),
           decoration: const BoxDecoration(
+            color: Colors.white,
             image: DecorationImage(
               image: AssetImage(AssetsPath.appBarBackground),
               fit: BoxFit.fill,
