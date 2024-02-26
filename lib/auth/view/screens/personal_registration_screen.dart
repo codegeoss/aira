@@ -188,6 +188,7 @@ class _PersonalRegistrationScreenState
                   ),
                 ),
               ),
+              SizedBox(height: size.height * 0.024),
             ],
           ),
         ),

@@ -150,6 +150,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   ),
                 ),
               ),
+              SizedBox(height: size.height * 0.024),
             ],
           ),
         ),

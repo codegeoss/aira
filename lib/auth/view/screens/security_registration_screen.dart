@@ -233,6 +233,7 @@ class _SecurityRegistrationScreenState
                   );
                 },
               ),
+              SizedBox(height: size.height * 0.024),
             ],
           ),
         ),
