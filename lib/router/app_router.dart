@@ -33,7 +33,9 @@ class AppRouter {
         );
 
       case securityRegisterRoute:
-        return MaterialPageRoute(builder: (context)=>const SecurityRegistrationScreen(),);
+        return MaterialPageRoute(
+          builder: (context) => const SecurityRegistrationScreen(),
+        );
     }
     return null;
   }

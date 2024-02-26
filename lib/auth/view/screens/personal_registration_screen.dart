@@ -1,11 +1,10 @@
+import 'package:aira/auth/auth.dart';
 import 'package:aira/components/components.dart';
 import 'package:aira/constants/constants.dart';
 import 'package:aira/router/router.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
-
-import '../../auth.dart';
 
 class PersonalRegistrationScreen extends StatefulWidget {
   const PersonalRegistrationScreen({super.key});
