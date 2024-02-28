@@ -12,7 +12,7 @@ dependencies:
   firebase_analytics: ^10.8.5
   firebase_auth: ^4.17.4
   firebase_core: ^2.25.4
-  firebase_crashlytics: ^3.4.15
+  firebase_crashlytics: ^3.4.16
   firebase_performance: ^0.9.3+13
   flutter:
     sdk: flutter
