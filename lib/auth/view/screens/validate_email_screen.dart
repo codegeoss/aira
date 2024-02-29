@@ -108,7 +108,9 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 onPressed: _emailAddressTextEditingController.text.isEmpty
                     ? null
                     : () {
-                        if (_formKey.currentState!.validate()) {}
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.pushNamed(context, AppRouter.loginRoute);
+                        }
                       },
                 child: Text(
                   'Proceed',

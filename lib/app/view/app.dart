@@ -18,7 +18,7 @@ class App extends StatelessWidget {
         DefaultCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      initialRoute: AppRouter.securityRegisterRoute,
+      initialRoute: AppRouter.validateEmailRoute,
       onGenerateRoute: AppRouter.onGenerateRoute,
       debugShowCheckedModeBanner: false,
     );

@@ -8,6 +8,7 @@ class AppRouter {
   static const String loginRoute = 'login-route';
   static const String personalRegisterRoute = 'personal-register-route';
   static const String securityRegisterRoute = 'security-register-route';
+  static const String forgotPasswordRoute = 'forgot-password-route';
 
   static Route<String>? onGenerateRoute(RouteSettings settings) {
     // final args = settings.arguments;
@@ -35,6 +36,11 @@ class AppRouter {
       case securityRegisterRoute:
         return MaterialPageRoute(
           builder: (context) => const SecurityRegistrationScreen(),
+        );
+
+      case forgotPasswordRoute:
+        return MaterialPageRoute(
+          builder: (context) => const ForgotPasswordScreen(),
         );
     }
     return null;
