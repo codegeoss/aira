@@ -59,19 +59,21 @@ jobs:
           name: aira-app
           path: build/app/outputs/flutter-apk/app-development-release.apk
 
+      - name: Upload artifact to Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{secrets.FIREBASE_APP_DEV_ID}}
+          serviceCredentialsFileContent: ${{ secrets.CREDENTIAL_FILE_CONTENT }}
+          groups: Development Team
+          file: build/app/outputs/flutter-apk/app-development-release.apk
+
 #      - name: Upload debug symbols to GitHub Artifacts
 #        uses: actions/upload-artifact@v4
 #        with:
 #         name: debug-symbols-development-apk
 #         path: debug-symbols
 
-#      - name: Upload artifact to Firebase App Distribution
-#        uses: wzieba/Firebase-Distribution-Github-Action@v1
-#        with:
-#          appId: ${{secrets.FIREBASE_APP_DEV_ID}}
-#          serviceCredentialsFileContent: ${{ secrets.CREDENTIAL_FILE_CONTENT }}
-#          groups: internal-dev
-#          file: build/app/outputs/flutter-apk/app-development-release.apk
+
 #
 #      - name: Report Status
 #        if: always()
