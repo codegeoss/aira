@@ -59,7 +59,7 @@ jobs:
           name: aira-app
           path: build/app/outputs/flutter-apk/app-development-release.apk
 
-      - name: Upload artifact to Firebase App Distribution
+      - name: Upload APK to Firebase App Distribution
         uses: wzieba/Firebase-Distribution-Github-Action@v1
         with:
           appId: ${{secrets.FIREBASE_APP_DEV_ID}}
