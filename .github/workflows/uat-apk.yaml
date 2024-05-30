@@ -64,7 +64,7 @@ jobs:
         with:
           appId: ${{secrets.FIREBASE_APP_DEV_ID}}
           serviceCredentialsFileContent: ${{ secrets.CREDENTIAL_FILE_CONTENT }}
-          groups: Development Team
+          groups: Development-Team
           file: build/app/outputs/flutter-apk/app-development-release.apk
 
 #      - name: Upload debug symbols to GitHub Artifacts
