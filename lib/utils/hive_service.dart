@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:aira/constants/constants.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/adapters.dart';
 
 abstract class HiveService {
   Future<void> initBoxes();
