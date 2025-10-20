@@ -9,8 +9,9 @@ class InputValidation {
 
   static bool validatePassword(String? password) {
     if (password == null) return false;
-    final passwordRegex =
-        RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$');
+    final passwordRegex = RegExp(
+      r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
+    );
     return passwordRegex.hasMatch(password);
   }
 
