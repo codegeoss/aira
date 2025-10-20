@@ -1,4 +1,3 @@
-import 'package:aira/counter/counter.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 
@@ -13,11 +12,6 @@ class AppRouter {
   static Route<String>? onGenerateRoute(RouteSettings settings) {
     // final args = settings.arguments;
     switch (settings.name) {
-      case counterRoute:
-        return MaterialPageRoute(
-          builder: (context) => const CounterPage(),
-        );
-
       case validateEmailRoute:
         return MaterialPageRoute(
           builder: (context) => const ValidateEmailScreen(),
