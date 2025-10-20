@@ -1,4 +1,4 @@
-import 'package:aira/l10n/l10n.dart';
+import 'package:aira/l10n/arb/app_localizations.dart';
 import 'package:aira/router/router.dart';
 import 'package:aira/theme/theme.dart';
 import 'package:flutter/cupertino.dart';
