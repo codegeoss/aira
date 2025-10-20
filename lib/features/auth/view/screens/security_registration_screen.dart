@@ -1,6 +1,4 @@
-import 'package:aira/components/components.dart';
-import 'package:aira/constants/constants.dart';
-import 'package:aira/router/router.dart';
+import 'package:aira/core/core.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
@@ -169,7 +167,8 @@ class _SecurityRegistrationScreenState
               ),
               SizedBox(height: size.height * 0.03),
               BlockButtonWidget(
-                onPressed: _passwordTextEditingController.text.isEmpty &&
+                onPressed:
+                    _passwordTextEditingController.text.isEmpty &&
                         _confirmPasswordTextEditingController.text.isEmpty
                     ? null
                     : () {
@@ -183,7 +182,8 @@ class _SecurityRegistrationScreenState
                 child: Text(
                   'Register',
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: _passwordTextEditingController.text.isEmpty &&
+                    color:
+                        _passwordTextEditingController.text.isEmpty &&
                             _confirmPasswordTextEditingController.text.isEmpty
                         ? AppColours.customGrey
                         : Colors.white,
@@ -228,8 +228,8 @@ class _SecurityRegistrationScreenState
                   return PasswordStrengthChecker(
                     onStrengthChanged: ({required bool isStrong}) =>
                         setState(() {
-                      _isStrong = isStrong;
-                    }),
+                          _isStrong = isStrong;
+                        }),
                     password: password,
                   );
                 },

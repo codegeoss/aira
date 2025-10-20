@@ -1,6 +1,4 @@
-import 'package:aira/components/components.dart';
-import 'package:aira/constants/constants.dart';
-import 'package:aira/router/router.dart';
+import 'package:aira/core/core.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -117,8 +115,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 alignment: Alignment.centerLeft,
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.of(context)
-                        .pushNamed(AppRouter.forgotPasswordRoute);
+                    Navigator.of(
+                      context,
+                    ).pushNamed(AppRouter.forgotPasswordRoute);
                   },
                   child: Text(
                     'Forgot password',

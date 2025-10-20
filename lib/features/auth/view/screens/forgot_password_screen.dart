@@ -1,6 +1,5 @@
-import 'package:aira/auth/auth.dart';
-import 'package:aira/components/components.dart';
-import 'package:aira/constants/constants.dart';
+import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {

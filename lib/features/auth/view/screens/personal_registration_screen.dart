@@ -1,24 +1,29 @@
-import 'package:aira/auth/auth.dart';
-import 'package:aira/components/components.dart';
-import 'package:aira/constants/constants.dart';
-import 'package:aira/router/router.dart';
+import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:step_progress_indicator/step_progress_indicator.dart';
 
-class ValidateEmailScreen extends StatefulWidget {
-  const ValidateEmailScreen({super.key});
+class PersonalRegistrationScreen extends StatefulWidget {
+  const PersonalRegistrationScreen({super.key});
 
   @override
-  State<ValidateEmailScreen> createState() => _ValidateEmailScreenState();
+  State<PersonalRegistrationScreen> createState() =>
+      _PersonalRegistrationScreenState();
 }
 
-class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
-  final _emailAddressTextEditingController = TextEditingController();
+class _PersonalRegistrationScreenState
+    extends State<PersonalRegistrationScreen> {
+  final _usernameTextEditingController = TextEditingController();
+  final _emailTextEditingController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
-    _emailAddressTextEditingController.addListener(() {
+    _usernameTextEditingController.addListener(() {
+      setState(() {});
+    });
+    _emailTextEditingController.addListener(() {
       setState(() {});
     });
     super.initState();
@@ -26,7 +31,8 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
 
   @override
   void dispose() {
-    _emailAddressTextEditingController.dispose();
+    _usernameTextEditingController.dispose();
+    _emailTextEditingController.dispose();
     super.dispose();
   }
 
@@ -64,21 +70,29 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
         child: Form(
           key: _formKey,
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const StepProgressIndicator(
+                totalSteps: 2,
+                currentStep: 1,
+                size: 6,
+                selectedColor: Color(0xFFFF4A00),
+                unselectedColor: Color(0xFFDEE3EB),
+                roundedEdges: Radius.circular(10),
+              ),
               SizedBox(height: size.height * 0.025),
-              const Text(
-                'Your email address',
-                style: TextStyle(
+              Text(
+                'Personal details',
+                style: AppStyles.kTextFieldLabelStyle.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
                 ),
               ),
               SizedBox(height: size.height * 0.009),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 60),
+                padding: const EdgeInsets.symmetric(horizontal: 70),
                 child: Text(
-                  'Please enter and confirm your email address',
+                  'Input your personal details to complete registration',
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColours.customGrey,
@@ -86,6 +100,21 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 ),
               ),
               SizedBox(height: size.height * 0.04),
+              CustomTextField(
+                hintText: 'Enter username',
+                label: 'Username*',
+                textEditingController: _usernameTextEditingController,
+                keyBoard: TextInputType.text,
+                validator: (value) {
+                  if (value!.trim().isEmpty) {
+                    return 'Input username';
+                  }
+
+                  return null;
+                },
+                onChanged: (value) {},
+              ),
+              SizedBox(height: size.height * 0.02),
               CustomTextField(
                 label: 'Email address*',
                 hintText: 'Enter email address',
@@ -100,52 +129,58 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   }
                   return null;
                 },
-                textEditingController: _emailAddressTextEditingController,
+                textEditingController: _emailTextEditingController,
                 onChanged: (value) {},
               ),
               SizedBox(height: size.height * 0.03),
               BlockButtonWidget(
-                onPressed: _emailAddressTextEditingController.text.isEmpty
+                onPressed:
+                    _usernameTextEditingController.text.isEmpty &&
+                        _emailTextEditingController.text.isEmpty
                     ? null
                     : () {
                         if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamed(context, AppRouter.loginRoute);
+                          Navigator.pushNamed(
+                            context,
+                            AppRouter.securityRegisterRoute,
+                          );
                         }
                       },
                 child: Text(
-                  'Proceed',
+                  'Next',
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: _emailAddressTextEditingController.text.isEmpty
+                    color:
+                        _usernameTextEditingController.text.isEmpty &&
+                            _emailTextEditingController.text.isEmpty
                         ? AppColours.customGrey
                         : Colors.white,
                   ),
                 ),
               ),
-              SizedBox(
-                height: size.height * 0.024,
+              const SizedBox(
+                height: 24,
               ),
               Container(
                 alignment: Alignment.center,
                 child: Text.rich(
                   TextSpan(
-                    text: "Don't have an account? ",
+                    text: 'Already have an account? ',
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColours.customGrey,
                     ),
                     children: <TextSpan>[
                       TextSpan(
-                        text: 'Register',
+                        text: 'Login',
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                           color: AppColours.customIndigo,
                         ),
                         recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            Navigator.pushNamed(
-                              context,
-                              AppRouter.personalRegisterRoute,
+                          ..onTap = () async {
+                            await Navigator.of(context).pushReplacementNamed(
+                              AppRouter.validateEmailRoute,
                             );
                           },
                       ),
