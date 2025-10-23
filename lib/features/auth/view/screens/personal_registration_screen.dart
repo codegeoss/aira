@@ -2,6 +2,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class PersonalRegistrationScreen extends StatefulWidget {
@@ -105,16 +106,9 @@ class _PersonalRegistrationScreenState
                 label: 'Username*',
                 textEditingController: _usernameTextEditingController,
                 keyBoard: TextInputType.text,
-                validator: (value) {
-                  if (value!.trim().isEmpty) {
-                    return 'Input username';
-                  }
-
-                  return null;
-                },
-                onChanged: (value) {},
+                validator: InputValidation.validateName,
               ),
-              SizedBox(height: size.height * 0.02),
+              SizedBox(height: size.height * 0.03),
               CustomTextField(
                 label: 'Email address*',
                 hintText: 'Enter email address',
@@ -130,9 +124,8 @@ class _PersonalRegistrationScreenState
                   return null;
                 },
                 textEditingController: _emailTextEditingController,
-                onChanged: (value) {},
               ),
-              SizedBox(height: size.height * 0.03),
+              SizedBox(height: size.height * 0.04),
               BlockButtonWidget(
                 onPressed:
                     _usernameTextEditingController.text.isEmpty &&
@@ -168,14 +161,16 @@ class _PersonalRegistrationScreenState
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColours.customGrey,
+                      fontFamily: GoogleFonts.inter().fontFamily,
                     ),
                     children: <TextSpan>[
                       TextSpan(
                         text: 'Login',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                           color: AppColours.customIndigo,
+                          fontFamily: GoogleFonts.inter().fontFamily,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {

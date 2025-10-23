@@ -20,10 +20,10 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       child: AppBar(
         automaticallyImplyLeading: false,
-        toolbarHeight: 107,
+        toolbarHeight: 120,
         flexibleSpace: Container(
           width: double.infinity,
-          height: preferredSize.height,
+          height: 120,
           padding: const EdgeInsets.only(
             left: AppStyles.kAppPadding,
             bottom: AppStyles.kAppPadding,
@@ -55,5 +55,5 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(107);
+  Size get preferredSize => const Size.fromHeight(120);
 }

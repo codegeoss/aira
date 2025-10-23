@@ -1,11 +1,15 @@
 import 'dart:convert';
 
 import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 
 abstract class HiveService {
   Future<void> initBoxes();
+  void persistUserDetails({required UserDto userDetails});
+  UserDto? retrieveUserDetails();
+  void clearBox();
 }
 
 class HiveServiceImplementation implements HiveService {
@@ -29,11 +33,33 @@ class HiveServiceImplementation implements HiveService {
     );
     final encryptionKeyUint8List = base64Url.decode(key!);
 
-    // Hive.registerAdapter();
+    Hive.registerAdapter(UserDetailsAdapter());
 
     await Hive.openBox<dynamic>(
       AiraConfig.instance!.values.hiveBoxKey,
       encryptionCipher: HiveAesCipher(encryptionKeyUint8List),
     );
+  }
+
+  @override
+  void clearBox() {
+    Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).deleteAll(['userDetails']);
+  }
+
+  @override
+  void persistUserDetails({required UserDto userDetails}) {
+    Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).put('userDetails', userDetails);
+  }
+
+  @override
+  UserDto? retrieveUserDetails() {
+    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
+    final userDetails = box.get('userDetails') as UserDto?;
+    if (userDetails == null) return null;
+    return userDetails;
   }
 }

@@ -129,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: size.height * 0.03),
+              SizedBox(height: size.height * 0.04),
               BlockButtonWidget(
                 onPressed: _passwordTextEditingController.text.isEmpty
                     ? null

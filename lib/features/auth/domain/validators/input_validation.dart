@@ -24,4 +24,20 @@ class InputValidation {
     if (text == null) return false;
     return text.trim().isNotEmpty;
   }
+
+  static String? validateName(String? value) {
+    const pattern = r"(^[a-zA-Z\s-']*$)";
+
+    if (value == null) {
+      return 'Add a Name';
+    }
+
+    final regExp = RegExp(pattern);
+    if (value.isEmpty) {
+      return 'Name is Required';
+    } else if (!regExp.hasMatch(value)) {
+      return 'Name must be a-z and A-Z';
+    }
+    return null;
+  }
 }
