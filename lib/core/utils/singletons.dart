@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class Singletons {
   static List<BlocProvider> registerCubits() => [
     BlocProvider<LoginUserCubit>(
-      create: (context) =>
-          LoginUserCubit(authRepository: locator<AuthRepository>()),
+      create: (context) => LoginUserCubit(
+        authRepository: locator<AuthRepository>(),
+        hiveService: locator<HiveService>(),
+      ),
     ),
     BlocProvider<RegisterUserCubit>(
       create: (context) => RegisterUserCubit(

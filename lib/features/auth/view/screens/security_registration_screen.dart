@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
+import 'package:toastification/toastification.dart';
 
 class SecurityRegistrationScreen extends StatefulWidget {
   const SecurityRegistrationScreen({super.key});
@@ -181,6 +182,7 @@ class _SecurityRegistrationScreenState
                         NotificationHelper.showToast(
                           context,
                           message: 'Registered successfully',
+                          type: ToastificationType.success,
                         );
                       }
                     },
