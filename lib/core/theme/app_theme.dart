@@ -6,7 +6,7 @@ class AppTheme {
     scaffoldBackgroundColor: Colors.white,
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
-    fontFamily: GoogleFonts.roboto().fontFamily,
+    fontFamily: GoogleFonts.inter().fontFamily,
     colorScheme: const ColorScheme.light(
       primary: Colors.indigoAccent,
     ),

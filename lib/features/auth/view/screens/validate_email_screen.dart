@@ -2,6 +2,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ValidateEmailScreen extends StatefulWidget {
@@ -103,22 +104,55 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 textEditingController: _emailAddressTextEditingController,
               ),
               SizedBox(height: size.height * 0.03),
-              BlockButtonWidget(
-                onPressed: _emailAddressTextEditingController.text.isEmpty
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamed(context, AppRouter.loginRoute);
-                        }
-                      },
-                child: Text(
-                  'Proceed',
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: _emailAddressTextEditingController.text.isEmpty
-                        ? AppColours.customGrey
-                        : Colors.white,
-                  ),
-                ),
+              BlocConsumer<UserExistsCubit, UserExistsState>(
+                listener: (context, state) {
+                  state.mapOrNull(
+                    error: (result) => NotificationHelper.showToast(
+                      context,
+                      message: result.error,
+                    ),
+                    loaded: (result) {
+                      if (result.userExists) {
+                        Navigator.pushNamed(context, AppRouter.loginRoute);
+                      } else {
+                        Navigator.pushNamed(
+                          context,
+                          AppRouter.personalRegisterRoute,
+                        );
+                      }
+                    },
+                  );
+                },
+                builder: (context, state) {
+                  return BlockButtonWidget(
+                    onPressed: state.maybeWhen(
+                      loading: () => null,
+                      orElse: () =>
+                          _emailAddressTextEditingController.text.isEmpty
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                await context
+                                    .read<UserExistsCubit>()
+                                    .checkUserExists(
+                                      _emailAddressTextEditingController.text,
+                                    );
+                              }
+                            },
+                    ),
+                    child: state.maybeWhen(
+                      loading: LoadingIndicator.new,
+                      orElse: () => Text(
+                        'Proceed',
+                        style: AppStyles.kTextFieldLabelStyle.copyWith(
+                          color: _emailAddressTextEditingController.text.isEmpty
+                              ? AppColours.customGrey
+                              : Colors.white,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(
                 height: size.height * 0.024,
@@ -131,7 +165,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColours.customGrey,
-                      fontFamily: GoogleFonts.roboto().fontFamily,
+                      fontFamily: GoogleFonts.inter().fontFamily,
                     ),
                     children: <TextSpan>[
                       TextSpan(
@@ -140,7 +174,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                           color: AppColours.customIndigo,
-                          fontFamily: GoogleFonts.roboto().fontFamily,
+                          fontFamily: GoogleFonts.inter().fontFamily,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
