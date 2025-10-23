@@ -1,5 +1,12 @@
+import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Singletons {
-  static List<BlocProvider> registerCubits() => [];
+  static List<BlocProvider> registerCubits() => [
+    BlocProvider<LoginUserCubit>(
+      create: (context) =>
+          LoginUserCubit(authRepository: locator<AuthRepository>()),
+    ),
+  ];
 }
