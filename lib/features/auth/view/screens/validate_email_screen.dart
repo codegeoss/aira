@@ -2,6 +2,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ValidateEmailScreen extends StatefulWidget {
   const ValidateEmailScreen({super.key});
@@ -90,6 +91,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 keyBoard: TextInputType.emailAddress,
                 textCapitalization: TextCapitalization.none,
                 textInputAction: TextInputAction.done,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
                     return 'Input email address';
@@ -99,7 +101,6 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   return null;
                 },
                 textEditingController: _emailAddressTextEditingController,
-                onChanged: (value) {},
               ),
               SizedBox(height: size.height * 0.03),
               BlockButtonWidget(
@@ -130,14 +131,16 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColours.customGrey,
+                      fontFamily: GoogleFonts.roboto().fontFamily,
                     ),
                     children: <TextSpan>[
                       TextSpan(
                         text: 'Register',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                           color: AppColours.customIndigo,
+                          fontFamily: GoogleFonts.roboto().fontFamily,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
