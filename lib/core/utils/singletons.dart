@@ -8,5 +8,9 @@ class Singletons {
       create: (context) =>
           LoginUserCubit(authRepository: locator<AuthRepository>()),
     ),
+    BlocProvider<RegisterUserCubit>(
+      create: (context) =>
+          RegisterUserCubit(authRepository: locator<AuthRepository>()),
+    ),
   ];
 }
