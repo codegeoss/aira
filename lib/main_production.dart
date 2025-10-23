@@ -3,10 +3,8 @@ import 'dart:developer';
 
 import 'package:aira/app/app.dart';
 import 'package:aira/bootstrap.dart';
-import 'package:aira/constants/constants.dart';
+import 'package:aira/core/core.dart';
 import 'package:aira/firebase_options.dart';
-import 'package:aira/helpers/helpers.dart';
-import 'package:aira/utils/utils.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
