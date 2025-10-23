@@ -16,5 +16,9 @@ class Singletons {
       create: (context) =>
           LogoutUserCubit(authRepository: locator<AuthRepository>()),
     ),
+    BlocProvider<UserExistsCubit>(
+      create: (context) =>
+          UserExistsCubit(authRepository: locator<AuthRepository>()),
+    ),
   ];
 }
