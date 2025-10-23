@@ -31,6 +31,8 @@ class RegisterUserCubit extends Cubit<RegisterUserState> {
         password: password,
       );
       emit(RegisterUserState.loaded(response: response));
+    } on AuthApiException catch (e) {
+      emit(RegisterUserState.error(error: e.message));
     } on Exception catch (e) {
       emit(RegisterUserState.error(error: e.toString()));
     }

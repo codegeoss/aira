@@ -30,6 +30,8 @@ class LoginUserCubit extends Cubit<LoginUserState> {
         password: password,
       );
       emit(LoginUserState.loaded(response: response));
+    } on AuthApiException catch (e) {
+      emit(LoginUserState.error(error: e.message));
     } on Exception catch (e) {
       emit(LoginUserState.error(error: e.toString()));
     }
