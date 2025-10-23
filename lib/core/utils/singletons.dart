@@ -9,16 +9,24 @@ class Singletons {
           LoginUserCubit(authRepository: locator<AuthRepository>()),
     ),
     BlocProvider<RegisterUserCubit>(
-      create: (context) =>
-          RegisterUserCubit(authRepository: locator<AuthRepository>()),
+      create: (context) => RegisterUserCubit(
+        authRepository: locator<AuthRepository>(),
+        hiveService: locator<HiveService>(),
+      ),
     ),
     BlocProvider<LogoutUserCubit>(
       create: (context) =>
           LogoutUserCubit(authRepository: locator<AuthRepository>()),
     ),
     BlocProvider<UserExistsCubit>(
+      create: (context) => UserExistsCubit(
+        authRepository: locator<AuthRepository>(),
+        hiveService: locator<HiveService>(),
+      ),
+    ),
+    BlocProvider<UpdateUserDetailsCubit>(
       create: (context) =>
-          UserExistsCubit(authRepository: locator<AuthRepository>()),
+          UpdateUserDetailsCubit(hiveService: locator<HiveService>()),
     ),
   ];
 }

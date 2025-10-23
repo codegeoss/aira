@@ -118,6 +118,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                         Navigator.pushNamed(
                           context,
                           AppRouter.personalRegisterRoute,
+                          arguments: _emailAddressTextEditingController.text,
                         );
                       }
                     },
@@ -132,11 +133,19 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                           ? null
                           : () async {
                               if (_formKey.currentState!.validate()) {
+                                context
+                                    .read<UpdateUserDetailsCubit>()
+                                    .updateUserDetails(
+                                      userDetails: UserDto(
+                                        email:
+                                            _emailAddressTextEditingController
+                                                .text,
+                                      ),
+                                    );
+
                                 await context
                                     .read<UserExistsCubit>()
-                                    .checkUserExists(
-                                      _emailAddressTextEditingController.text,
-                                    );
+                                    .checkUserExists();
                               }
                             },
                     ),
@@ -178,6 +187,14 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
+                            context
+                                .read<UpdateUserDetailsCubit>()
+                                .updateUserDetails(
+                                  userDetails: UserDto(
+                                    email:
+                                        _emailAddressTextEditingController.text,
+                                  ),
+                                );
                             Navigator.pushNamed(
                               context,
                               AppRouter.personalRegisterRoute,

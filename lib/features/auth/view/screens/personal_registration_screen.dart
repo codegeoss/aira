@@ -2,11 +2,13 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class PersonalRegistrationScreen extends StatefulWidget {
-  const PersonalRegistrationScreen({super.key});
+  const PersonalRegistrationScreen({this.email, super.key});
+  final String? email;
 
   @override
   State<PersonalRegistrationScreen> createState() =>
@@ -24,9 +26,11 @@ class _PersonalRegistrationScreenState
     _usernameTextEditingController.addListener(() {
       setState(() {});
     });
-    _emailTextEditingController.addListener(() {
-      setState(() {});
-    });
+    _emailTextEditingController
+      ..addListener(() {
+        setState(() {});
+      })
+      ..text = widget.email ?? '';
     super.initState();
   }
 
@@ -67,7 +71,9 @@ class _PersonalRegistrationScreenState
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppStyles.kAppPadding,
+        ),
         child: Form(
           key: _formKey,
           child: Column(
@@ -115,6 +121,7 @@ class _PersonalRegistrationScreenState
                 keyBoard: TextInputType.emailAddress,
                 textCapitalization: TextCapitalization.none,
                 textInputAction: TextInputAction.done,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
                     return 'Input email address';
@@ -133,6 +140,13 @@ class _PersonalRegistrationScreenState
                     ? null
                     : () {
                         if (_formKey.currentState!.validate()) {
+                          context
+                              .read<UpdateUserDetailsCubit>()
+                              .addUsernameEmail(
+                                name: _usernameTextEditingController.text,
+                                email: _emailTextEditingController.text,
+                              );
+
                           Navigator.pushNamed(
                             context,
                             AppRouter.securityRegisterRoute,
@@ -174,7 +188,9 @@ class _PersonalRegistrationScreenState
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
-                            await Navigator.of(context).pushReplacementNamed(
+                            await Navigator.of(
+                              context,
+                            ).pushReplacementNamed(
                               AppRouter.validateEmailRoute,
                             );
                           },

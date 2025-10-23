@@ -1,6 +1,8 @@
 import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class SecurityRegistrationScreen extends StatefulWidget {
@@ -134,7 +136,7 @@ class _SecurityRegistrationScreenState
                 label: 'Password',
                 hintText: 'Enter password',
               ),
-              SizedBox(height: size.height * 0.02),
+              SizedBox(height: size.height * 0.03),
               CustomTextField(
                 validator: (value) {
                   if (value!.trim().isEmpty) {
@@ -165,30 +167,61 @@ class _SecurityRegistrationScreenState
                 label: 'Confirm Password',
                 hintText: 'Re-enter password',
               ),
-              SizedBox(height: size.height * 0.03),
-              BlockButtonWidget(
-                onPressed:
-                    _passwordTextEditingController.text.isEmpty &&
-                        _confirmPasswordTextEditingController.text.isEmpty
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamed(
-                            context,
-                            AppRouter.validateEmailRoute,
-                          );
-                        }
-                      },
-                child: Text(
-                  'Register',
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color:
-                        _passwordTextEditingController.text.isEmpty &&
-                            _confirmPasswordTextEditingController.text.isEmpty
-                        ? AppColours.customGrey
-                        : Colors.white,
-                  ),
-                ),
+              SizedBox(height: size.height * 0.04),
+              BlocConsumer<RegisterUserCubit, RegisterUserState>(
+                listener: (context, state) {
+                  state.mapOrNull(
+                    error: (result) => NotificationHelper.showToast(
+                      context,
+                      message: result.error,
+                    ),
+                    loaded: (result) {
+                      if (result.response.user != null &&
+                          result.response.session != null) {
+                        NotificationHelper.showToast(
+                          context,
+                          message: 'Registered successfully',
+                        );
+                      }
+                    },
+                  );
+                },
+                builder: (context, state) {
+                  return BlockButtonWidget(
+                    onPressed: state.maybeWhen(
+                      loading: () => null,
+                      orElse: () =>
+                          _passwordTextEditingController.text.isEmpty &&
+                              _confirmPasswordTextEditingController.text.isEmpty
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                await context
+                                    .read<RegisterUserCubit>()
+                                    .registerUser(
+                                      password:
+                                          _passwordTextEditingController.text,
+                                    );
+                              }
+                            },
+                    ),
+                    child: state.maybeWhen(
+                      loading: LoadingIndicator.new,
+                      orElse: () => Text(
+                        'Register',
+                        style: AppStyles.kTextFieldLabelStyle.copyWith(
+                          color:
+                              _passwordTextEditingController.text.isEmpty &&
+                                  _confirmPasswordTextEditingController
+                                      .text
+                                      .isEmpty
+                              ? AppColours.customGrey
+                              : Colors.white,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(height: size.height * 0.024),
               Container(
