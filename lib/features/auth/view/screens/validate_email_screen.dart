@@ -2,6 +2,8 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ValidateEmailScreen extends StatefulWidget {
   const ValidateEmailScreen({super.key});
@@ -90,6 +92,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 keyBoard: TextInputType.emailAddress,
                 textCapitalization: TextCapitalization.none,
                 textInputAction: TextInputAction.done,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
                     return 'Input email address';
@@ -99,25 +102,66 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   return null;
                 },
                 textEditingController: _emailAddressTextEditingController,
-                onChanged: (value) {},
               ),
               SizedBox(height: size.height * 0.03),
-              BlockButtonWidget(
-                onPressed: _emailAddressTextEditingController.text.isEmpty
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushNamed(context, AppRouter.loginRoute);
-                        }
-                      },
-                child: Text(
-                  'Proceed',
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: _emailAddressTextEditingController.text.isEmpty
-                        ? AppColours.customGrey
-                        : Colors.white,
-                  ),
-                ),
+              BlocConsumer<UserExistsCubit, UserExistsState>(
+                listener: (context, state) {
+                  state.mapOrNull(
+                    error: (result) => NotificationHelper.showToast(
+                      context,
+                      message: result.error,
+                    ),
+                    loaded: (result) {
+                      if (result.userExists) {
+                        Navigator.pushNamed(context, AppRouter.loginRoute);
+                      } else {
+                        Navigator.pushNamed(
+                          context,
+                          AppRouter.personalRegisterRoute,
+                          arguments: _emailAddressTextEditingController.text,
+                        );
+                      }
+                    },
+                  );
+                },
+                builder: (context, state) {
+                  return BlockButtonWidget(
+                    onPressed: state.maybeWhen(
+                      loading: () => null,
+                      orElse: () =>
+                          _emailAddressTextEditingController.text.isEmpty
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                context
+                                    .read<UpdateUserDetailsCubit>()
+                                    .updateUserDetails(
+                                      userDetails: UserDto(
+                                        email:
+                                            _emailAddressTextEditingController
+                                                .text,
+                                      ),
+                                    );
+
+                                await context
+                                    .read<UserExistsCubit>()
+                                    .checkUserExists();
+                              }
+                            },
+                    ),
+                    child: state.maybeWhen(
+                      loading: LoadingIndicator.new,
+                      orElse: () => Text(
+                        'Proceed',
+                        style: AppStyles.kTextFieldLabelStyle.copyWith(
+                          color: _emailAddressTextEditingController.text.isEmpty
+                              ? AppColours.customGrey
+                              : Colors.white,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(
                 height: size.height * 0.024,
@@ -130,17 +174,27 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColours.customGrey,
+                      fontFamily: GoogleFonts.inter().fontFamily,
                     ),
                     children: <TextSpan>[
                       TextSpan(
                         text: 'Register',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                           color: AppColours.customIndigo,
+                          fontFamily: GoogleFonts.inter().fontFamily,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
+                            context
+                                .read<UpdateUserDetailsCubit>()
+                                .updateUserDetails(
+                                  userDetails: UserDto(
+                                    email:
+                                        _emailAddressTextEditingController.text,
+                                  ),
+                                );
                             Navigator.pushNamed(
                               context,
                               AppRouter.personalRegisterRoute,

@@ -51,82 +51,79 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 56,
-      child: TextFormField(
-        style: const TextStyle(
+    return TextFormField(
+      style: const TextStyle(
+        height: 1,
+        color: Colors.black,
+        fontWeight: FontWeight.w400,
+        fontSize: 15,
+      ),
+      textCapitalization: textCapitalization ?? TextCapitalization.none,
+      readOnly: readOnly,
+      enabled: isEnabled,
+      onTap: onTap,
+      autofocus: autofocus,
+      focusNode: focusNode,
+      inputFormatters: inputFormatters,
+      controller: textEditingController,
+      obscureText: obscure,
+      textInputAction: textInputAction,
+      keyboardType: keyBoard,
+      cursorColor: Colors.grey,
+      initialValue: initialValue,
+      autovalidateMode: autovalidateMode,
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: Colors.white,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        labelText: label,
+        suffixIcon: suffixIcon,
+        prefixIcon: prefixIcon,
+        prefixStyle: const TextStyle(
           height: 1,
           color: Colors.black,
           fontWeight: FontWeight.w400,
           fontSize: 15,
         ),
-        textCapitalization: textCapitalization ?? TextCapitalization.none,
-        readOnly: readOnly,
-        enabled: isEnabled,
-        onTap: onTap,
-        autofocus: autofocus,
-        focusNode: focusNode,
-        inputFormatters: inputFormatters,
-        controller: textEditingController,
-        obscureText: obscure,
-        textInputAction: textInputAction,
-        keyboardType: keyBoard,
-        cursorColor: Colors.grey,
-        initialValue: initialValue,
-        autovalidateMode: autovalidateMode,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: Colors.white,
-          floatingLabelBehavior: FloatingLabelBehavior.always,
-          labelText: label,
-          suffixIcon: suffixIcon,
-          prefixIcon: prefixIcon,
-          prefixStyle: const TextStyle(
-            height: 1,
-            color: Colors.black,
-            fontWeight: FontWeight.w400,
-            fontSize: 15,
-          ),
-          prefixIconColor: AppColours.customGrey,
-          suffixIconColor: AppColours.customGrey,
-          hintText: hintText,
-          labelStyle: const TextStyle(
-            fontSize: 16,
-            color: Colors.black,
-          ),
-          hintStyle: AppStyles.kTextFieldLabelStyle.copyWith(
-            fontWeight: FontWeight.w400,
-            color: AppColours.customGrey,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: Colors.grey.shade300,
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(
-              color: AppColours.customIndigo,
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(
-              color: Colors.red,
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderSide: const BorderSide(
-              color: Colors.red,
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
+        prefixIconColor: AppColours.customGrey,
+        suffixIconColor: AppColours.customGrey,
+        hintText: hintText,
+        labelStyle: const TextStyle(
+          fontSize: 16,
+          color: Colors.black,
         ),
-        validator: validator,
-        onSaved: onSaved,
-        onChanged: onChanged,
+        hintStyle: AppStyles.kTextFieldLabelStyle.copyWith(
+          fontWeight: FontWeight.w400,
+          color: AppColours.customGrey,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Colors.grey.shade300,
+          ),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: AppColours.customIndigo,
+          ),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Colors.red,
+          ),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Colors.red,
+          ),
+          borderRadius: BorderRadius.circular(10),
+        ),
       ),
+      validator: validator,
+      onSaved: onSaved,
+      onChanged: onChanged,
     );
   }
 }

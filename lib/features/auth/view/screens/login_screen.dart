@@ -1,5 +1,8 @@
 import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:toastification/toastification.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -86,6 +89,9 @@ class _LoginScreenState extends State<LoginScreen> {
               CustomTextField(
                 textEditingController: _passwordTextEditingController,
                 validator: (value) {
+                  if (value!.trim().isEmpty) {
+                    return 'Input password';
+                  }
                   return null;
                 },
                 onChanged: (value) {},
@@ -112,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: size.height * 0.02),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: Alignment.centerRight,
                 child: GestureDetector(
                   onTap: () {
                     Navigator.of(
@@ -129,21 +135,53 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: size.height * 0.03),
-              BlockButtonWidget(
-                onPressed: _passwordTextEditingController.text.isEmpty
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {}
-                      },
-                child: Text(
-                  'Login',
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: _passwordTextEditingController.text.isEmpty
-                        ? AppColours.customGrey
-                        : Colors.white,
-                  ),
-                ),
+              SizedBox(height: size.height * 0.04),
+              BlocConsumer<LoginUserCubit, LoginUserState>(
+                listener: (context, state) {
+                  state.mapOrNull(
+                    error: (result) => NotificationHelper.showToast(
+                      context,
+                      message: result.error,
+                    ),
+                    loaded: (result) {
+                      if (result.response.user != null &&
+                          result.response.session != null) {
+                        NotificationHelper.showToast(
+                          context,
+                          message: 'Logged in successfully',
+                          type: ToastificationType.success,
+                        );
+                      }
+                    },
+                  );
+                },
+                builder: (context, state) {
+                  return BlockButtonWidget(
+                    onPressed: state.maybeWhen(
+                      loading: () => null,
+                      orElse: () => _passwordTextEditingController.text.isEmpty
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                await context.read<LoginUserCubit>().loginUser(
+                                  password: _passwordTextEditingController.text,
+                                );
+                              }
+                            },
+                    ),
+                    child: state.maybeWhen(
+                      loading: LoadingIndicator.new,
+                      orElse: () => Text(
+                        'Login',
+                        style: AppStyles.kTextFieldLabelStyle.copyWith(
+                          color: _passwordTextEditingController.text.isEmpty
+                              ? AppColours.customGrey
+                              : Colors.white,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(height: size.height * 0.024),
             ],

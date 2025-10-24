@@ -10,7 +10,7 @@ class AppRouter {
   static const String forgotPasswordRoute = 'forgot-password-route';
 
   static Route<String>? onGenerateRoute(RouteSettings settings) {
-    // final args = settings.arguments;
+    final args = settings.arguments;
     switch (settings.name) {
       case validateEmailRoute:
         return MaterialPageRoute(
@@ -23,8 +23,11 @@ class AppRouter {
         );
 
       case personalRegisterRoute:
+        final email = args as String?;
         return MaterialPageRoute(
-          builder: (context) => const PersonalRegistrationScreen(),
+          builder: (context) => PersonalRegistrationScreen(
+            email: email,
+          ),
         );
 
       case securityRegisterRoute:
