@@ -4,7 +4,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
-import 'package:toastification/toastification.dart';
 
 class SecurityRegistrationScreen extends StatefulWidget {
   const SecurityRegistrationScreen({super.key});
@@ -101,7 +100,7 @@ class _SecurityRegistrationScreenState
                   'Input your security details to complete registration',
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: AppColours.customGrey,
+                    color: AppColors.customGrey,
                   ),
                 ),
               ),
@@ -127,11 +126,11 @@ class _SecurityRegistrationScreenState
                   icon: _isObscured
                       ? const Icon(
                           Icons.visibility_outlined,
-                          color: AppColours.customGrey,
+                          color: AppColors.customGrey,
                         )
                       : const Icon(
                           Icons.visibility_off_outlined,
-                          color: AppColours.customGrey,
+                          color: AppColors.customGrey,
                         ),
                 ),
                 label: 'Password',
@@ -158,11 +157,11 @@ class _SecurityRegistrationScreenState
                   icon: _hasObscured
                       ? const Icon(
                           Icons.visibility_outlined,
-                          color: AppColours.customGrey,
+                          color: AppColors.customGrey,
                         )
                       : const Icon(
                           Icons.visibility_off_outlined,
-                          color: AppColours.customGrey,
+                          color: AppColors.customGrey,
                         ),
                 ),
                 label: 'Confirm Password',
@@ -179,10 +178,15 @@ class _SecurityRegistrationScreenState
                     loaded: (result) {
                       if (result.response.user != null &&
                           result.response.session != null) {
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          AppRouter.dashboardRoute,
+                          (route) => false,
+                        );
+                      } else {
                         NotificationHelper.showToast(
                           context,
-                          message: 'Registered successfully',
-                          type: ToastificationType.success,
+                          message: 'Something went wrong. Try again later',
                         );
                       }
                     },
@@ -217,7 +221,7 @@ class _SecurityRegistrationScreenState
                                   _confirmPasswordTextEditingController
                                       .text
                                       .isEmpty
-                              ? AppColours.customGrey
+                              ? AppColors.customGrey
                               : Colors.white,
                         ),
                       ),
@@ -233,7 +237,7 @@ class _SecurityRegistrationScreenState
                     text: 'Already have an account? ',
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: AppColours.customGrey,
+                      color: AppColors.customGrey,
                     ),
                     children: <TextSpan>[
                       TextSpan(
@@ -241,7 +245,7 @@ class _SecurityRegistrationScreenState
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: AppColours.customIndigo,
+                          color: AppColors.customIndigo,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {

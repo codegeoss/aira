@@ -81,7 +81,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   'Please enter and confirm your email address',
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: AppColours.customGrey,
+                    color: AppColors.customGrey,
                   ),
                 ),
               ),
@@ -155,7 +155,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                         'Proceed',
                         style: AppStyles.kTextFieldLabelStyle.copyWith(
                           color: _emailAddressTextEditingController.text.isEmpty
-                              ? AppColours.customGrey
+                              ? AppColors.customGrey
                               : Colors.white,
                         ),
                       ),
@@ -173,7 +173,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     text: "Don't have an account? ",
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: AppColours.customGrey,
+                      color: AppColors.customGrey,
                       fontFamily: GoogleFonts.inter().fontFamily,
                     ),
                     children: <TextSpan>[
@@ -182,7 +182,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: AppColours.customIndigo,
+                          color: AppColors.customIndigo,
                           fontFamily: GoogleFonts.inter().fontFamily,
                         ),
                         recognizer: TapGestureRecognizer()
