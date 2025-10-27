@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -25,20 +26,9 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
     showGeneralDialog(
       context: context,
       barrierLabel: 'ImagePreview',
-      barrierColor: Colors.black.withValues(alpha: 0.3),
-      pageBuilder: (_, _, _) => Stack(
-        children: [
-          BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-            child: Container(color: Colors.black.withValues(alpha: 0.2)),
-          ),
-          Center(
-            child: CircleAvatar(
-              radius: 100,
-              backgroundImage: FileImage(selectedImage),
-            ),
-          ),
-        ],
+      barrierColor: Colors.black.withValues(alpha: 0.2),
+      pageBuilder: (_, _, _) => SearchDialog(
+        selectedImage: selectedImage,
       ),
     );
   }
@@ -154,3 +144,5 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
     );
   }
 }
+
+
