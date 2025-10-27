@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:aira/core/core.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +15,32 @@ class ScanActionsSheet extends StatefulWidget {
 }
 
 class _ScanActionsSheetState extends State<ScanActionsSheet> {
-  File? selectedImage;
-
   Future<XFile?> _pickImage(ImageSource source) async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: source, imageQuality: 80);
     return pickedFile;
+  }
+
+  void _showImageOverlay(BuildContext context, {required File selectedImage}) {
+    showGeneralDialog(
+      context: context,
+      barrierLabel: 'ImagePreview',
+      barrierColor: Colors.black.withValues(alpha: 0.3),
+      pageBuilder: (_, _, _) => Stack(
+        children: [
+          BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+            child: Container(color: Colors.black.withValues(alpha: 0.2)),
+          ),
+          Center(
+            child: CircleAvatar(
+              radius: 100,
+              backgroundImage: FileImage(selectedImage),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -57,10 +78,14 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
           ),
           ListTile(
             onTap: () async {
-              Navigator.pop(context);
               final pickedFile = await _pickImage(ImageSource.camera);
+              if (!context.mounted) return;
+              Navigator.pop(context);
               if (pickedFile != null) {
-                setState(() => selectedImage = File(pickedFile.path));
+                _showImageOverlay(
+                  context,
+                  selectedImage: File(pickedFile.path),
+                );
               }
             },
             contentPadding: EdgeInsets.zero,
@@ -91,10 +116,14 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
           ),
           ListTile(
             onTap: () async {
-              Navigator.pop(context);
               final pickedFile = await _pickImage(ImageSource.gallery);
+              if (!context.mounted) return;
+              Navigator.pop(context);
               if (pickedFile != null) {
-                setState(() => selectedImage = File(pickedFile.path));
+                _showImageOverlay(
+                  context,
+                  selectedImage: File(pickedFile.path),
+                );
               }
             },
             contentPadding: EdgeInsets.zero,
