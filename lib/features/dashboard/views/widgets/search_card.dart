@@ -28,7 +28,11 @@ class _SearchCardState extends State<SearchCard> {
         ),
       ),
       child: GestureDetector(
-        onTap: () {},
+        onTap: () => Navigator.popAndPushNamed(
+          context,
+          AppRouter.searchRoute,
+          arguments: widget.imageUrl,
+        ),
         child: Padding(
           padding: const EdgeInsets.only(
             left: 10,
