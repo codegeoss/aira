@@ -65,66 +65,62 @@ class _DashboardFiltersState extends State<DashboardFilters> {
                       }
                     });
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      right: 10,
-                    ),
-                    child: Container(
-                      width: option.transactionDate == TransactionDate.dateRange
-                          ? 140
-                          : 90,
-                      height: 40,
-                      decoration: BoxDecoration(
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 10),
+                    width: option.transactionDate == TransactionDate.dateRange
+                        ? 140
+                        : 90,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: _transactionDate == option.transactionDate
+                          ? AppColors.customIndigo
+                          : AppColors.white,
+                      border: Border.all(
                         color: _transactionDate == option.transactionDate
                             ? AppColors.customIndigo
-                            : AppColors.white,
-                        border: Border.all(
-                          color: _transactionDate == option.transactionDate
-                              ? AppColors.customIndigo
-                              : AppColors.gray4,
-                        ),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(10),
-                        ),
+                            : AppColors.gray4,
                       ),
-                      child: Center(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            if (option.label.isNotEmpty) ...[
-                              //show loading indicator if onTap is executing
-                              /* const SizedBox(
-                                height: 24,
-                                width: 14,
-                                child: CircularProgressIndicator(
-                                  color: AppColors.customIndigo,
-                                ),
-                              ), */
-                              Text(
-                                option.label,
-                                style: TextStyle(
-                                  color:
-                                      _transactionDate == option.transactionDate
-                                      ? AppColors.white
-                                      : AppColors.gray4,
-                                  fontSize: 14,
-                                  fontWeight:
-                                      _transactionDate == option.transactionDate
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
-                                ),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(10),
+                      ),
+                    ),
+                    child: Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (option.label.isNotEmpty) ...[
+                            //show loading indicator if onTap is executing
+                            /* const SizedBox(
+                              height: 24,
+                              width: 14,
+                              child: CircularProgressIndicator(
+                                color: AppColors.customIndigo,
                               ),
-                              if (option.icon != null)
-                                Icon(
-                                  option.icon,
-                                  color:
-                                      _transactionDate == option.transactionDate
-                                      ? AppColors.white
-                                      : AppColors.gray4,
-                                ),
-                            ],
+                            ), */
+                            Text(
+                              option.label,
+                              style: TextStyle(
+                                color:
+                                    _transactionDate == option.transactionDate
+                                    ? AppColors.white
+                                    : AppColors.gray4,
+                                fontSize: 14,
+                                fontWeight:
+                                    _transactionDate == option.transactionDate
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                            if (option.icon != null)
+                              Icon(
+                                option.icon,
+                                color:
+                                    _transactionDate == option.transactionDate
+                                    ? AppColors.white
+                                    : AppColors.gray4,
+                              ),
                           ],
-                        ),
+                        ],
                       ),
                     ),
                   ),

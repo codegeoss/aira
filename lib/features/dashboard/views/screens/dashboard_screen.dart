@@ -1,6 +1,7 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -116,73 +117,65 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         const SizedBox(
                           height: 10,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(
+                        Container(
+                          width: double.infinity,
+                          height: 2,
+                          margin: const EdgeInsets.only(
                             left: 15,
                             right: 15,
                           ),
-                          child: Container(
-                            width: double.infinity,
-                            height: 2,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                            ),
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
                           ),
                         ),
                         const SizedBox(
                           height: 2.5,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(
+                        Container(
+                          width: double.infinity,
+                          height: 50,
+                          margin: const EdgeInsets.only(
                             left: 15,
                             right: 15,
                           ),
-                          child: Container(
-                            width: double.infinity,
-                            height: 50,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                left: 10,
+                          padding: const EdgeInsets.only(
+                            left: 10,
+                          ),
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                          ),
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                AssetsPath.calendarIcon,
+                                width: 28,
+                                height: 28,
                               ),
-                              child: Row(
-                                children: [
-                                  Image.asset(
-                                    AssetsPath.calendarIcon,
-                                    width: 28,
-                                    height: 28,
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Text(
-                                    _now.formattedDate,
-                                    softWrap: true,
-                                    style: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
+                              const SizedBox(
+                                width: 10,
                               ),
-                            ),
+                              Text(
+                                _now.formattedDate,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 2.5),
-                        Padding(
-                          padding: const EdgeInsets.only(
+                        Container(
+                          width: double.infinity,
+                          height: 2,
+                          margin: const EdgeInsets.only(
                             left: 15,
                             right: 15,
                           ),
-                          child: Container(
-                            width: double.infinity,
-                            height: 2,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                            ),
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
                           ),
                         ),
                       ],
@@ -311,80 +304,48 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ),
                 ),
-                const Positioned(
+                Positioned(
                   top: 400,
-                  left: 0,
-                  right: 0,
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 15, right: 15),
-                        child: Row(
-                          children: [
-                            DashboardCard(
-                              bgColor: AppColors.containerPinkbg,
-                              iconBgColor: AppColors.containerPink,
-                              iconPath: '',
-                              icon: Icon(
-                                Icons.scatter_plot_outlined,
-                                color: Colors.white,
-                              ),
-
-                              displayText: '0',
-                              title: 'Total Searches',
-                            ),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            DashboardCard(
-                              bgColor: AppColors.containerOrangebg,
-                              iconBgColor: AppColors.containerOrange,
-                              iconPath: '',
-                              icon: Icon(
-                                Icons.error_outline,
-                                color: Colors.white,
-                              ),
-                              displayText: '0',
-                              title: 'Searches Failed',
-                            ),
-                          ],
+                  left: 15,
+                  right: 15,
+                  child: StaggeredGrid.count(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 8,
+                    children: const [
+                      DashboardCard(
+                        bgColor: AppColors.containerPinkbg,
+                        iconBgColor: AppColors.containerPink,
+                        iconPath: '',
+                        icon: Icon(
+                          Icons.scatter_plot_outlined,
+                          color: Colors.white,
                         ),
+                        displayText: '0',
+                        title: 'Total Searches',
                       ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(left: 15, right: 15),
-                        child: Row(
-                          children: [
-                            DashboardCard(
-                              bgColor: AppColors.containerGreenbg,
-                              iconBgColor: AppColors.containerGreen,
-                              icon: Icon(
-                                Icons.check_circle_outline,
-                                color: Colors.white,
-                              ),
-                              iconPath: '',
-
-                              displayText: '0',
-                              title: 'Searches Passed',
-                            ),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            DashboardCard(
-                              bgColor: AppColors.containerPurplebg,
-                              iconBgColor: AppColors.containerPurple,
-                              icon: Icon(
-                                Icons.person_add_alt_1_outlined,
-                                color: Colors.white,
-                              ),
-                              iconPath: '',
-                              displayText: '0',
-                              title: '---',
-                            ),
-                          ],
+                      DashboardCard(
+                        bgColor: AppColors.containerOrangebg,
+                        iconBgColor: AppColors.containerOrange,
+                        iconPath: '',
+                        icon: Icon(
+                          Icons.error_outline,
+                          color: Colors.white,
                         ),
+                        displayText: '0',
+                        title: 'Searches Failed',
+                      ),
+                      DashboardCard(
+                        bgColor: AppColors.containerGreenbg,
+                        iconBgColor: AppColors.containerGreen,
+                        icon: Icon(
+                          Icons.check_circle_outline,
+                          color: Colors.white,
+                        ),
+                        iconPath: '',
+
+                        displayText: '0',
+                        title: 'Searches Passed',
                       ),
                     ],
                   ),
