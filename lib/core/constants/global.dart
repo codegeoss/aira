@@ -16,7 +16,7 @@ class AiraValues {
   final String hiveBoxEncryptionKey;
   final BuildFlavour buildFlavour;
 
-  String get baseUrl => '$urlScheme://$baseDomain/api';
+  String get baseUrl => '$urlScheme://$baseDomain';
 
   Duration get backgroundTimeOut =>
       kReleaseMode ? const Duration(minutes: 1) : const Duration(minutes: 30);

@@ -21,7 +21,7 @@ class SearchAnimeCubit extends Cubit<SearchAnimeState> {
       emit(SearchAnimeState.loaded(response: response));
     } on Failure catch (e) {
       emit(SearchAnimeState.error(error: e.message));
-    } catch (e) {
+    } on Exception catch (e) {
       emit(SearchAnimeState.error(error: e.toString()));
     }
   }

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ScanActionsSheet extends StatefulWidget {
@@ -112,6 +113,9 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 _showImageOverlay(
                   context,
                   selectedImage: File(pickedFile.path),
+                );
+                await context.read<SearchAnimeCubit>().searchAnime(
+                  pickedFile.path,
                 );
               }
             },

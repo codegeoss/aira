@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 
 class SearchCard extends StatefulWidget {
-  const SearchCard({super.key, this.imageUrl});
-  final File? imageUrl;
+  const SearchCard({required this.media, super.key});
+  final TraceMoeResultDto media;
 
   @override
   State<SearchCard> createState() => _SearchCardState();
@@ -14,24 +13,24 @@ class SearchCard extends StatefulWidget {
 class _SearchCardState extends State<SearchCard> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        border: Border.fromBorderSide(
-          BorderSide(
-            color: Colors.grey,
-            width: 0.5,
-          ),
-        ),
-        borderRadius: BorderRadius.all(
-          Radius.circular(10),
-        ),
+    return GestureDetector(
+      onTap: () => Navigator.popAndPushNamed(
+        context,
+        AppRouter.searchRoute,
+        arguments: widget.media.video,
       ),
-      child: GestureDetector(
-        onTap: () => Navigator.popAndPushNamed(
-          context,
-          AppRouter.searchRoute,
-          arguments: widget.imageUrl,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: AppColors.white,
+          border: Border.fromBorderSide(
+            BorderSide(
+              color: Colors.grey,
+              width: 0.5,
+            ),
+          ),
+          borderRadius: BorderRadius.all(
+            Radius.circular(10),
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.only(
@@ -50,8 +49,8 @@ class _SearchCardState extends State<SearchCard> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       image: DecorationImage(
-                        image: FileImage(
-                          widget.imageUrl!,
+                        image: NetworkImage(
+                          widget.media.image,
                         ),
                         fit: BoxFit.cover,
                       ),
@@ -69,7 +68,7 @@ class _SearchCardState extends State<SearchCard> {
                           SizedBox(
                             width: 120,
                             child: Text(
-                              'Darling in the Franxx',
+                              widget.media.anilist.title.romaji!,
                               style: Theme.of(context).textTheme.bodyLarge
                                   ?.copyWith(
                                     color: AppColors.primaryBlack,
@@ -96,7 +95,7 @@ class _SearchCardState extends State<SearchCard> {
                             ),
                             child: Center(
                               child: Text(
-                                'Episode: 22',
+                                'Episode: ${widget.media.episode}',
                                 style:
                                     Theme.of(
                                       context,
@@ -112,7 +111,8 @@ class _SearchCardState extends State<SearchCard> {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        '10:22-15:30',
+                        '${widget.media.from.toMmSs()}-'
+                        '${widget.media.to.toMmSs()}',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: AppColors.customIndigo,
                           fontSize: 14,
