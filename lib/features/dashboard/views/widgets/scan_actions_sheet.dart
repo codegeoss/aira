@@ -76,6 +76,9 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                   context,
                   selectedImage: File(pickedFile.path),
                 );
+                await context.read<SearchAnimeCubit>().searchAnime(
+                  pickedFile.path,
+                );
               }
             },
             contentPadding: EdgeInsets.zero,
