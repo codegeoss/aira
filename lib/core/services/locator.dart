@@ -7,10 +7,12 @@ final GetIt locator = GetIt.instance;
 
 void setUpLocator() {
   locator
+    ..registerSingleton<NetworkUtil>(NetworkUtil())
     ..registerSingleton<HiveService>(
       HiveServiceImplementation(),
     )
     ..registerSingleton<AuthRepository>(
       AuthRepository(supabase: Supabase.instance.client),
-    );
+    )
+    ..registerSingleton(DashRepository(networkUtil: locator<NetworkUtil>()));
 }
