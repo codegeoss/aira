@@ -21,7 +21,7 @@ Future<void> main() async {
       AiraConfig(
         values: AiraValues(
           urlScheme: 'https',
-          baseDomain: '',
+          baseDomain: 'api.trace.moe',
           hiveBoxKey: 'aira_staging_${FunctionHelper.getSluggedBuildNumber()}}',
           hiveBoxEncryptionKey: 'JxjJXBiUe9JLNk8FIIT0qSO2WQhzlqxj',
           buildFlavour: BuildFlavour.development,
