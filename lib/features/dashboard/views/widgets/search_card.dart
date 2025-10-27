@@ -42,20 +42,8 @@ class _SearchCardState extends State<SearchCard> {
           child: Center(
             child: Row(
               children: [
-                SizedBox(
-                  height: 50,
-                  width: 50,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      image: DecorationImage(
-                        image: NetworkImage(
-                          widget.media.image,
-                        ),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
+                InternetImage(
+                  imageUrl: widget.media.image,
                 ),
                 const SizedBox(width: 15),
                 Expanded(
@@ -80,7 +68,6 @@ class _SearchCardState extends State<SearchCard> {
                               softWrap: true,
                             ),
                           ),
-
                           Container(
                             margin: const EdgeInsets.only(top: 4),
                             width: 100,
@@ -114,7 +101,7 @@ class _SearchCardState extends State<SearchCard> {
                         '${widget.media.from.toMmSs()}-'
                         '${widget.media.to.toMmSs()}',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppColors.customIndigo,
+                          color: AppColors.customGrey,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),

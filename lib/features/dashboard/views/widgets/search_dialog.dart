@@ -37,6 +37,25 @@ class _SearchDialogState extends State<SearchDialog> {
             filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
             child: Container(color: Colors.black.withValues(alpha: 0.2)),
           ),
+          BlocBuilder<SearchAnimeCubit, SearchAnimeState>(
+            builder: (context, state) {
+              return state.maybeWhen(
+                orElse: SizedBox.shrink,
+                loaded: (result) => Positioned(
+                  top: 100,
+                  right: 40,
+                  child: GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: const Icon(
+                      Icons.close,
+                      color: AppColors.white,
+                      size: 30,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
           Center(
             child: BlocBuilder<SearchAnimeCubit, SearchAnimeState>(
               builder: (context, state) {
