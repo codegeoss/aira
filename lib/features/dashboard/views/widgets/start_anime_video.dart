@@ -23,8 +23,6 @@ class _StartAnimeVideoState extends State<StartAnimeVideo> {
   void initState() {
     _controller = VideoPlayerController.networkUrl(Uri.parse(widget.video));
 
-    // _controller.initialize();
-
     _chewieController = ChewieController(
       videoPlayerController: _controller,
       autoPlay: true,

@@ -65,18 +65,17 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
               final description = _parseDescription(
                 media.description ?? 'No description available.',
               );
-
+              final status = media.status ?? 'Unknown';
               final characters = media.characters?.edges ?? [];
+
               return SingleChildScrollView(
                 child: Stack(
                   children: [
-                    // Background Image
                     Positioned.fill(
                       child: InternetImage(
                         imageUrl: widget.media.image,
                       ),
                     ),
-                    // Blur overlay
                     Positioned.fill(
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
@@ -85,7 +84,6 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                         ),
                       ),
                     ),
-                    // Main Content
                     SingleChildScrollView(
                       padding: const EdgeInsets.fromLTRB(16, 120, 16, 32),
                       child: Column(
@@ -100,8 +98,6 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 16),
-
-                          // Title
                           Center(
                             child: Text(
                               title,
@@ -114,12 +110,11 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 8),
-
-                          // Subtitle
                           Center(
                             child: Text(
-                              'Ongoing • '
-                              '${media.staff?.edges.isNotEmpty ?? false ? media.staff!.edges.first.node.name.full : "Unknown"}',
+                              '$status • '
+                              '${media.staff?.edges.first.node.name.full ?? ''
+                                      ''}',
                               style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 14,
@@ -127,8 +122,6 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 20),
-
-                          // Action buttons
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -162,8 +155,6 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ],
                           ),
                           const SizedBox(height: 20),
-
-                          // Description
                           Text(
                             description,
                             style: const TextStyle(
@@ -172,8 +163,6 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 24),
-
-                          // Cast Section
                           if (characters.isNotEmpty) ...[
                             Text(
                               'Main Cast',

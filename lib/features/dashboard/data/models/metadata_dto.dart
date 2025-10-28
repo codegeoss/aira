@@ -29,6 +29,7 @@ abstract class MediaDto with _$MediaDto {
     required int id,
     required TitleDto title,
     String? description,
+    String? status,
     CharacterConnectionDto? characters,
     StaffConnectionDto? staff,
   }) = _MediaDto;
