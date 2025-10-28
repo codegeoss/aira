@@ -5,6 +5,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
 class SearchDialog extends StatefulWidget {
   const SearchDialog({
@@ -21,6 +22,7 @@ class SearchDialog extends StatefulWidget {
 class _SearchDialogState extends State<SearchDialog> {
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
     return BlocListener<SearchAnimeCubit, SearchAnimeState>(
       listener: (context, state) {
         state.mapOrNull(
@@ -102,11 +104,22 @@ class _SearchDialogState extends State<SearchDialog> {
                   if (result.result.isEmpty) return const SizedBox.shrink();
 
                   return Positioned(
-                    bottom: 40,
+                    bottom: 120,
                     left: AppSizes.md,
                     right: AppSizes.md,
-                    child: SearchCard(
-                      media: result.result.first,
+                    child: SizedBox(
+                      height: size.height * 0.095,
+                      child: CardSwiper(
+                        numberOfCardsDisplayed: 3,
+                        padding: EdgeInsets.zero,
+                        cardsCount: result.result.length,
+                        cardBuilder: (context, index, _, _) {
+                          final item = result.result[index];
+                          return SearchCard(
+                            media: item,
+                          );
+                        },
+                      ),
                     ),
                   );
                 },

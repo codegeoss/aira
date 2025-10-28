@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -54,6 +53,15 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             orElse: SizedBox.shrink,
+            error: (result) => Center(
+              child: AnimeErrorState(
+                message: result,
+                onRetry: () async =>
+                    context.read<FetchAnimeByIdCubit>().fetchAnimeById(
+                      widget.media.anilist.id,
+                    ),
+              ),
+            ),
             loading: AnimeDetailsSkeleton.new,
             loaded: (result) {
               final media = result.data.media;
@@ -90,11 +98,10 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Center(
-                            child: CircleAvatar(
-                              radius: 65,
-                              backgroundImage: ExtendedNetworkImageProvider(
-                                widget.media.image,
-                              ),
+                            child: InternetImage(
+                              size: 140,
+                              borderRadius: 30,
+                              imageUrl: widget.media.image,
                             ),
                           ),
                           const SizedBox(height: 16),
