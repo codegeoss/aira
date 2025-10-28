@@ -16,7 +16,7 @@ class _SearchCardState extends State<SearchCard> {
     return GestureDetector(
       onTap: () => Navigator.pushNamed(
         context,
-        AppRouter.searchRoute,
+        AppRouter.animeDetailsRoute,
         arguments: widget.media,
       ),
       child: Container(
@@ -72,6 +72,9 @@ class _SearchCardState extends State<SearchCard> {
                             margin: const EdgeInsets.only(top: 4),
                             width: 100,
                             height: 25,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSizes.sm,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.customIndigo.withValues(
                                 alpha: 0.1,
@@ -87,6 +90,7 @@ class _SearchCardState extends State<SearchCard> {
                                     Theme.of(
                                       context,
                                     ).textTheme.bodyLarge?.copyWith(
+                                      overflow: TextOverflow.ellipsis,
                                       color: AppColors.customIndigo,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,

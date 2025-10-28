@@ -9,6 +9,7 @@ query ($aniId: Int) {
       native
     }
     description
+    status
     characters(role: MAIN) {
       edges {
         node {

@@ -1,3 +1,4 @@
+export 'anime_details_skeleton.dart';
 export 'arc_painter.dart';
 export 'dashboard_card.dart';
 export 'dashboard_filters.dart';
