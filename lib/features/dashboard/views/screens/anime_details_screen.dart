@@ -16,6 +16,21 @@ class AnimeDetailScreen extends StatefulWidget {
 }
 
 class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
+  void _showVideoOverlay(
+    BuildContext context,
+  ) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: MaterialLocalizations.of(context).dialogLabel,
+      barrierColor: Colors.black.withValues(alpha: 0.2),
+      pageBuilder: (_, _, _) => BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+        child: StartAnimeVideo(video: widget.media.video),
+      ),
+    );
+  }
+
   @override
   void initState() {
     context.read<FetchAnimeByIdCubit>().fetchAnimeById(widget.media.anilist.id);
@@ -214,41 +229,44 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
     required double from,
     required double to,
   }) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.customIndigo,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              '${episode.value}',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+    return GestureDetector(
+      onTap: () => _showVideoOverlay(context),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.customIndigo,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '${episode.value}',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              'From ${from.toMmSs()} min → ${to.toMmSs()} min',
-              style: const TextStyle(color: Colors.white70),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                'From ${from.toMmSs()} min → ${to.toMmSs()} min',
+                style: const TextStyle(color: Colors.white70),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

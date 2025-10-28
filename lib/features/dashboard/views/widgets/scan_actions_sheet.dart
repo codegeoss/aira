@@ -25,7 +25,6 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
   void _showImageOverlay(BuildContext context, {required File selectedImage}) {
     showGeneralDialog(
       context: context,
-      barrierLabel: 'ImagePreview',
       barrierColor: Colors.black.withValues(alpha: 0.2),
       pageBuilder: (_, _, _) => SearchDialog(
         selectedImage: selectedImage,
