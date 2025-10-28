@@ -1,4 +1,4 @@
 export 'adapters.dart';
-export 'hive_service.dart';
-export 'locator.dart';
+export 'failure.dart';
+export 'logging_link.dart';
 export 'singletons.dart';

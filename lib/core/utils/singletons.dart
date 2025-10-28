@@ -30,5 +30,13 @@ class Singletons {
       create: (context) =>
           UpdateUserDetailsCubit(hiveService: locator<HiveService>()),
     ),
+    BlocProvider<SearchAnimeCubit>(
+      create: (context) =>
+          SearchAnimeCubit(dashRepository: locator<DashRepository>()),
+    ),
+    BlocProvider<FetchAnimeByIdCubit>(
+      create: (context) =>
+          FetchAnimeByIdCubit(dashRepository: locator<DashRepository>()),
+    ),
   ];
 }

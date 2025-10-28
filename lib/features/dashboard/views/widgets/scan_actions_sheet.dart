@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ScanActionsSheet extends StatefulWidget {
@@ -24,7 +25,6 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
   void _showImageOverlay(BuildContext context, {required File selectedImage}) {
     showGeneralDialog(
       context: context,
-      barrierLabel: 'ImagePreview',
       barrierColor: Colors.black.withValues(alpha: 0.2),
       pageBuilder: (_, _, _) => SearchDialog(
         selectedImage: selectedImage,
@@ -75,6 +75,9 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                   context,
                   selectedImage: File(pickedFile.path),
                 );
+                await context.read<SearchAnimeCubit>().searchAnime(
+                  pickedFile.path,
+                );
               }
             },
             contentPadding: EdgeInsets.zero,
@@ -112,6 +115,9 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 _showImageOverlay(
                   context,
                   selectedImage: File(pickedFile.path),
+                );
+                await context.read<SearchAnimeCubit>().searchAnime(
+                  pickedFile.path,
                 );
               }
             },

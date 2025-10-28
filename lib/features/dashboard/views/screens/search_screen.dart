@@ -1,11 +1,23 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class SearchScreen extends StatelessWidget {
-  const SearchScreen({required this.video, super.key});
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({required this.media, super.key});
 
-  final String video;
+  final TraceMoeResultDto media;
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  @override
+  void initState() {
+    context.read<FetchAnimeByIdCubit>().fetchAnimeById(widget.media.anilist.id);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +61,7 @@ class SearchScreen extends StatelessWidget {
             SizedBox(
               height: size.height * 0.02,
             ),
-            StartAnimeVideo(video: video),
+            StartAnimeVideo(video: widget.media.video),
           ],
         ),
       ),

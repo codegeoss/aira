@@ -10,6 +10,7 @@ class AppRouter {
   static const String forgotPasswordRoute = 'forgot-password-route';
   static const String dashboardRoute = 'dashboard-route';
   static const String searchRoute = 'search-route';
+  static const String animeDetailsRoute = 'anime-details-route';
 
   static Route<String>? onGenerateRoute(RouteSettings settings) {
     final args = settings.arguments;
@@ -46,10 +47,18 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const DashboardScreen());
 
       case searchRoute:
-        final video = args! as String;
+        final media = args! as TraceMoeResultDto;
         return MaterialPageRoute(
           builder: (context) => SearchScreen(
-            video: video,
+            media: media,
+          ),
+        );
+
+      case animeDetailsRoute:
+        final media = args! as TraceMoeResultDto;
+        return MaterialPageRoute(
+          builder: (context) => AnimeDetailScreen(
+            media: media,
           ),
         );
     }

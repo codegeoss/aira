@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
@@ -21,8 +22,10 @@ Future<void> main() async {
       AiraConfig(
         values: AiraValues(
           urlScheme: 'https',
-          baseDomain: '',
-          hiveBoxKey: 'aira_staging_${FunctionHelper.getSluggedBuildNumber()}}',
+          restBaseDomain: 'api.trace.moe',
+          graphBaseDomain: 'graphql.anilist.co',
+          hiveBoxKey:
+              'aira_development_${FunctionHelper.getSluggedBuildNumber()}}',
           hiveBoxEncryptionKey: 'JxjJXBiUe9JLNk8FIIT0qSO2WQhzlqxj',
           buildFlavour: BuildFlavour.development,
         ),
@@ -41,6 +44,8 @@ Future<void> main() async {
             'KO-L72Y9hciO1_yfuE',
       );
 
+      await initHiveForFlutter();
+
       setUpLocator();
 
       await locator<HiveService>().initBoxes();
@@ -56,7 +61,10 @@ Future<void> main() async {
       runApp(
         MultiBlocProvider(
           providers: Singletons.registerCubits(),
-          child: const App(),
+          child: GraphQLProvider(
+            client: ValueNotifier(locator<GraphqlUtil>().client),
+            child: const App(),
+          ),
         ),
       );
     },
