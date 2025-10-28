@@ -2,7 +2,6 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:toastification/toastification.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -81,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   'Please enter your password to log in',
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: AppColours.customGrey,
+                    color: AppColors.customGrey,
                   ),
                 ),
               ),
@@ -108,11 +107,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   icon: _isObscured
                       ? const Icon(
                           Icons.visibility_outlined,
-                          color: AppColours.customGrey,
+                          color: AppColors.customGrey,
                         )
                       : const Icon(
                           Icons.visibility_off_outlined,
-                          color: AppColours.customGrey,
+                          color: AppColors.customGrey,
                         ),
                 ),
               ),
@@ -128,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Text(
                     'Forgot password',
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
-                      color: AppColours.customIndigo,
+                      color: AppColors.customIndigo,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -146,10 +145,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     loaded: (result) {
                       if (result.response.user != null &&
                           result.response.session != null) {
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          AppRouter.dashboardRoute,
+                          (route) => false,
+                        );
+                      } else {
                         NotificationHelper.showToast(
                           context,
-                          message: 'Logged in successfully',
-                          type: ToastificationType.success,
+                          message: 'Something went wrong. Try again later',
                         );
                       }
                     },
@@ -175,7 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         'Login',
                         style: AppStyles.kTextFieldLabelStyle.copyWith(
                           color: _passwordTextEditingController.text.isEmpty
-                              ? AppColours.customGrey
+                              ? AppColors.customGrey
                               : Colors.white,
                         ),
                       ),

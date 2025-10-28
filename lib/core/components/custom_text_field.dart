@@ -85,8 +85,8 @@ class CustomTextField extends StatelessWidget {
           fontWeight: FontWeight.w400,
           fontSize: 15,
         ),
-        prefixIconColor: AppColours.customGrey,
-        suffixIconColor: AppColours.customGrey,
+        prefixIconColor: AppColors.customGrey,
+        suffixIconColor: AppColors.customGrey,
         hintText: hintText,
         labelStyle: const TextStyle(
           fontSize: 16,
@@ -94,7 +94,7 @@ class CustomTextField extends StatelessWidget {
         ),
         hintStyle: AppStyles.kTextFieldLabelStyle.copyWith(
           fontWeight: FontWeight.w400,
-          color: AppColours.customGrey,
+          color: AppColors.customGrey,
         ),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
@@ -104,7 +104,7 @@ class CustomTextField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderSide: const BorderSide(
-            color: AppColours.customIndigo,
+            color: AppColors.customIndigo,
           ),
           borderRadius: BorderRadius.circular(10),
         ),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class BlockButtonWidget extends StatefulWidget {
   const BlockButtonWidget({
     required this.child,
-    this.color = AppColours.customIndigo,
+    this.color = AppColors.customIndigo,
     super.key,
     this.icon,
     this.iconColor = Colors.white,
@@ -37,8 +37,8 @@ class _BlockButtonWidgetState extends State<BlockButtonWidget> {
       color: widget.color,
       height: 56,
       disabledElevation: 0,
-      disabledColor: AppColours.buttonGrey,
-      disabledTextColor: AppColours.customGrey,
+      disabledColor: AppColors.buttonGrey,
+      disabledTextColor: AppColors.customGrey,
       textColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),

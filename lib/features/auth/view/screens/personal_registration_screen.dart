@@ -102,7 +102,7 @@ class _PersonalRegistrationScreenState
                   'Input your personal details to complete registration',
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: AppColours.customGrey,
+                    color: AppColors.customGrey,
                   ),
                 ),
               ),
@@ -159,7 +159,7 @@ class _PersonalRegistrationScreenState
                     color:
                         _usernameTextEditingController.text.isEmpty &&
                             _emailTextEditingController.text.isEmpty
-                        ? AppColours.customGrey
+                        ? AppColors.customGrey
                         : Colors.white,
                   ),
                 ),
@@ -174,7 +174,7 @@ class _PersonalRegistrationScreenState
                     text: 'Already have an account? ',
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: AppColours.customGrey,
+                      color: AppColors.customGrey,
                       fontFamily: GoogleFonts.inter().fontFamily,
                     ),
                     children: <TextSpan>[
@@ -183,7 +183,7 @@ class _PersonalRegistrationScreenState
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: AppColours.customIndigo,
+                          color: AppColors.customIndigo,
                           fontFamily: GoogleFonts.inter().fontFamily,
                         ),
                         recognizer: TapGestureRecognizer()

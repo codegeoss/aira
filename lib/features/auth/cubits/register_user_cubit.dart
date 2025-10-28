@@ -33,6 +33,8 @@ class RegisterUserCubit extends Cubit<RegisterUserState> {
       emit(RegisterUserState.loaded(response: response));
     } on AuthApiException catch (e) {
       emit(RegisterUserState.error(error: e.message));
+    } on PostgrestException catch (e) {
+      emit(RegisterUserState.error(error: e.message));
     } on Exception catch (e) {
       emit(RegisterUserState.error(error: e.toString()));
     }

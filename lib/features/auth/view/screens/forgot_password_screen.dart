@@ -83,7 +83,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   "We'll send a validation link to this email",
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: AppColours.customGrey,
+                    color: AppColors.customGrey,
                   ),
                 ),
               ),
@@ -116,7 +116,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   'Proceed',
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: _emailAddressTextEditingController.text.isEmpty
-                        ? AppColours.customGrey
+                        ? AppColors.customGrey
                         : Colors.white,
                   ),
                 ),

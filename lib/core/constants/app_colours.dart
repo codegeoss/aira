@@ -1,7 +1,44 @@
 import 'package:flutter/material.dart';
 
-abstract class AppColours {
+abstract class AppColors {
   static const Color customGrey = Color(0xFF607D8B);
   static const Color customIndigo = Color(0xFF5D5FEF);
   static const Color buttonGrey = Color(0xFFCFD8DC);
+  static const Color primaryColor = Color(0xFF1A72DD);
+  static const Color actionButtonColor = Color(0xFF18978F);
+  static const Color secondaryColor = Color(0xFF0E4DFB);
+  static const Color secondaryColorDarkest = Color(0xFF0B1D51);
+  static const Color backgroundScreenColor = Color(0xFFFFFFFF);
+  static const Color darkColor = Color(0xFF172B4D);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color primaryTextColor = Color(0xFF273945);
+  static const Color cardColor = Color(0xFFF0F0F0);
+  static const Color containerPink = Color(0xFFFA5A7D);
+  static const Color containerPinkbg = Color(0xFFFFE2E5);
+  static const Color containerOrange = Color(0xFFFF947A);
+  static const Color containerOrangebg = Color(0xFFFFF4DE);
+  static const Color containerGreen = Color(0xFF3CD856);
+  static const Color containerGreenbg = Color(0xFFDCFCE7);
+  static const Color containerPurple = Color(0xFFBF83FF);
+  static const Color containerPurplebg = Color(0xFFF3E8FF);
+  static const Color gray1 = Color(0xFFEEEFF1);
+  static const Color gray2 = Color(0xFF172B4D);
+  static const Color gray3 = Color(0xFF928899);
+  static const Color gray4 = Color(0xFF7A869A);
+  static const Color darkGray = Color(0xFF5D6977);
+  static const Color backgroundColor = Color(0xFFFFFFFF);
+  static const Color lightBlueBackgroundColor = Color(0xFFF4F7FC);
+  static const Color borderColor = Color(0xFFEDEFF2);
+  static const Color hintColor = Color(0xFFbababa);
+  static const Color success = Color(0xFF399935);
+  static const Color error = Color(0xFFBF182D);
+  static const Color clearColor = Color(0xFFEA9769);
+  static const Color clearColorDark = Color(0xFFCB7146);
+  static const Color yellowColor = Color(0xFFF7B818);
+  static const Color primaryBlack = Color(0xFF000000);
+  static const Color transparentBlack = Color(0x99000000);
+  static const Color primaryColorVariant1 = Color(0xFFC4F1FF);
+  static const Color inventoryBoxColor1 = Color(0xFF0080F7);
+  static const Color inventoryBoxTextColor1 = Color(0xFFB8D7F5);
+  static const Color inventoryBoxColor2 = Color(0xFF00B2EC);
 }
