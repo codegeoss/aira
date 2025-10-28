@@ -6,21 +6,11 @@ part 'metadata_dto.g.dart';
 @freezed
 abstract class MetadataDto with _$MetadataDto {
   const factory MetadataDto({
-    required MetadataData data,
+    @JsonKey(name: 'Media') required MediaDto media,
   }) = _MetadataDto;
 
   factory MetadataDto.fromJson(Map<String, dynamic> json) =>
       _$MetadataDtoFromJson(json);
-}
-
-@freezed
-abstract class MetadataData with _$MetadataData {
-  const factory MetadataData({
-    @JsonKey(name: 'Media') required MediaDto media,
-  }) = _MetadataData;
-
-  factory MetadataData.fromJson(Map<String, dynamic> json) =>
-      _$MetadataDataFromJson(json);
 }
 
 @freezed

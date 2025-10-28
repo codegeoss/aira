@@ -64,7 +64,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
             ),
             loading: AnimeDetailsSkeleton.new,
             loaded: (result) {
-              final media = result.data.media;
+              final media = result.media;
               final title =
                   media.title.english ??
                   media.title.romaji ??

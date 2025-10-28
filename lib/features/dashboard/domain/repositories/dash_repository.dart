@@ -31,7 +31,7 @@ class DashRepository {
         Queries.fetchAnimeById,
         variables: {'aniId': id},
       );
-      return MetadataDto.fromJson({'data': response});
+      return MetadataDto.fromJson(response);
     } catch (_) {
       rethrow;
     }
