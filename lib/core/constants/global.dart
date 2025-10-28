@@ -1,28 +1,24 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/foundation.dart';
 
 class AiraValues {
   AiraValues({
     required this.urlScheme,
-    required this.baseDomain,
+    required this.restBaseDomain,
     required this.hiveBoxKey,
     required this.hiveBoxEncryptionKey,
     required this.buildFlavour,
+    required this.graphBaseDomain,
   });
 
   final String urlScheme;
-  final String baseDomain;
+  final String restBaseDomain;
+  final String graphBaseDomain;
   final String hiveBoxKey;
   final String hiveBoxEncryptionKey;
   final BuildFlavour buildFlavour;
 
-  String get baseUrl => '$urlScheme://$baseDomain';
-
-  Duration get backgroundTimeOut =>
-      kReleaseMode ? const Duration(minutes: 1) : const Duration(minutes: 30);
-
-  Duration get foregroundTimeOut =>
-      kReleaseMode ? const Duration(minutes: 3) : const Duration(minutes: 30);
+  String get restBaseUrl => '$urlScheme://$restBaseDomain';
+  String get graphBaseUrl => '$urlScheme://$graphBaseDomain';
 }
 
 class AiraConfig {

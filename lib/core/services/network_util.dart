@@ -20,7 +20,7 @@ class NetworkUtil {
   Dio _getHttpClient() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: AiraConfig.instance!.values.baseUrl,
+        baseUrl: AiraConfig.instance!.values.restBaseUrl,
         contentType: 'application/json',
         headers: <String, dynamic>{'Accept': 'application/json'},
         connectTimeout: const Duration(seconds: 60 * 1000),

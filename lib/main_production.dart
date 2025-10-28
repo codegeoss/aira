@@ -18,8 +18,10 @@ Future<void> main() async {
       AiraConfig(
         values: AiraValues(
           urlScheme: 'https',
-          baseDomain: '',
-          hiveBoxKey: 'aira_staging_${FunctionHelper.getSluggedBuildNumber()}}',
+          restBaseDomain: 'api.trace.moe',
+          graphBaseDomain: 'graphql.anilist.co',
+          hiveBoxKey:
+              'aira_production_${FunctionHelper.getSluggedBuildNumber()}}',
           hiveBoxEncryptionKey: 'JxjJXBiUe9JLNk8FIIT0qSO2WQhzlqxj',
           buildFlavour: BuildFlavour.production,
         ),
