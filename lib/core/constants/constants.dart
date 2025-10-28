@@ -6,3 +6,4 @@ export 'endpoints.dart';
 export 'enums.dart';
 export 'extensions.dart';
 export 'global.dart';
+export 'queries.dart';
