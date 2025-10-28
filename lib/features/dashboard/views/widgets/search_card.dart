@@ -82,7 +82,7 @@ class _SearchCardState extends State<SearchCard> {
                             ),
                             child: Center(
                               child: Text(
-                                'Episode: ${widget.media.episode}',
+                                'Episode: ${widget.media.episode!.value}',
                                 style:
                                     Theme.of(
                                       context,

@@ -21,13 +21,6 @@ class GraphqlUtil {
       },
     );
 
-    /// With Authorization
-    // final authLink = AuthLink(
-    //   getToken: () async =>
-    //       'Bearer ''}',
-    // );
-    // final link = authLink.concat(httpLink);
-
     final link = LoggingLink().concat(httpLink);
 
     return GraphQLClient(
@@ -35,6 +28,8 @@ class GraphqlUtil {
       cache: GraphQLCache(store: HiveStore()),
     );
   }
+
+  GraphQLClient get client => _getGraphQLClient();
 
   /// Executes a GraphQL query
   Future<Map<String, dynamic>> query(

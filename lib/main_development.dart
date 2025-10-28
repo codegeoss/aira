@@ -61,7 +61,10 @@ Future<void> main() async {
       runApp(
         MultiBlocProvider(
           providers: Singletons.registerCubits(),
-          child: const App(),
+          child: GraphQLProvider(
+            client: ValueNotifier(locator<GraphqlUtil>().client),
+            child: const App(),
+          ),
         ),
       );
     },

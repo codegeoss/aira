@@ -1,5 +1,4 @@
 import 'package:aira/core/core.dart';
-import 'package:aira/core/services/graphql_util.dart';
 import 'package:aira/features/features.dart';
 
 class DashRepository {
@@ -22,7 +21,7 @@ class DashRepository {
       );
       return TraceMoeDto.fromJson(response);
     } catch (e) {
-      throw Exception(e);
+      rethrow;
     }
   }
 
@@ -32,7 +31,7 @@ class DashRepository {
         Queries.fetchAnimeById,
         variables: {'aniId': id},
       );
-      return MetadataDto.fromJson(response);
+      return MetadataDto.fromJson({'data': response});
     } catch (_) {
       rethrow;
     }

@@ -27,7 +27,6 @@ class _StartAnimeVideoState extends State<StartAnimeVideo> {
 
     _chewieController = ChewieController(
       videoPlayerController: _controller,
-      looping: true,
       autoPlay: true,
       deviceOrientationsAfterFullScreen: [DeviceOrientation.portraitUp],
       aspectRatio: 15 / 10,

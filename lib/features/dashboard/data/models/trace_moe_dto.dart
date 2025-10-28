@@ -1,3 +1,4 @@
+import 'package:aira/features/features.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'trace_moe_dto.freezed.dart';
@@ -27,7 +28,7 @@ abstract class TraceMoeResultDto with _$TraceMoeResultDto {
     required double similarity,
     required String video,
     required String image,
-    int? episode,
+    @StringOrIntConverter() StringOrInt? episode,
   }) = _TraceMoeResultDto;
 
   factory TraceMoeResultDto.fromJson(Map<String, dynamic> json) =>

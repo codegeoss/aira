@@ -1,5 +1,4 @@
 import 'package:aira/core/core.dart';
-import 'package:aira/core/services/graphql_util.dart';
 import 'package:aira/features/features.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
