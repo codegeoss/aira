@@ -16,7 +16,7 @@ abstract class MetadataDto with _$MetadataDto {
 @freezed
 abstract class MetadataData with _$MetadataData {
   const factory MetadataData({
-    required MediaDto Media,
+    @JsonKey(name: 'Media') required MediaDto media,
   }) = _MetadataData;
 
   factory MetadataData.fromJson(Map<String, dynamic> json) =>

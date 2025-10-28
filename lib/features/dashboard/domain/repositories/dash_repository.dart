@@ -26,7 +26,7 @@ class DashRepository {
     }
   }
 
-  Future<MetadataDto> fetchAnimeById(String id) async {
+  Future<MetadataDto> fetchAnimeById(int id) async {
     try {
       final response = await _graphqlUtil.query(
         Queries.fetchAnimeById,
