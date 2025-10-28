@@ -46,10 +46,10 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const DashboardScreen());
 
       case searchRoute:
-        final video = args! as String;
+        final media = args! as TraceMoeResultDto;
         return MaterialPageRoute(
           builder: (context) => SearchScreen(
-            video: video,
+            media: media,
           ),
         );
     }

@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
@@ -42,6 +43,8 @@ Future<void> main() async {
             '3NjEyNDQ3ODIsImV4cCI6MjA3NjgyMDc4Mn0.ZeCgVmEUHeA509TvQJK9zS1qS'
             'KO-L72Y9hciO1_yfuE',
       );
+
+      await initHiveForFlutter();
 
       setUpLocator();
 

@@ -14,10 +14,10 @@ class _SearchCardState extends State<SearchCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Navigator.popAndPushNamed(
+      onTap: () => Navigator.pushNamed(
         context,
         AppRouter.searchRoute,
-        arguments: widget.media.video,
+        arguments: widget.media,
       ),
       child: Container(
         decoration: const BoxDecoration(

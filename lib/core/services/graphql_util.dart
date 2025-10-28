@@ -15,7 +15,7 @@ class GraphqlUtil {
 
   GraphQLClient _getGraphQLClient() {
     final httpLink = HttpLink(
-      AiraConfig.instance!.values.graphBaseDomain,
+      AiraConfig.instance!.values.graphBaseUrl,
       defaultHeaders: {
         'Accept': 'application/json',
       },
@@ -26,11 +26,12 @@ class GraphqlUtil {
     //   getToken: () async =>
     //       'Bearer ''}',
     // );
-
     // final link = authLink.concat(httpLink);
 
+    final link = LoggingLink().concat(httpLink);
+
     return GraphQLClient(
-      link: httpLink,
+      link: link,
       cache: GraphQLCache(store: HiveStore()),
     );
   }
