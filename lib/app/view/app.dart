@@ -9,7 +9,7 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       theme: AppTheme.lightTheme,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -17,9 +17,8 @@ class App extends StatelessWidget {
         DefaultCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      initialRoute: AppRouter.validateEmailRoute,
-      onGenerateRoute: AppRouter.onGenerateRoute,
       debugShowCheckedModeBanner: false,
+      routerConfig: locator<AppRouter>().config(),
     );
   }
 }

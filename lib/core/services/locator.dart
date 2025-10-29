@@ -7,6 +7,7 @@ final GetIt locator = GetIt.instance;
 
 void setUpLocator() {
   locator
+    ..registerSingleton<AppRouter>(AppRouter())
     ..registerSingleton<NetworkUtil>(NetworkUtil())
     ..registerSingleton<GraphqlUtil>(GraphqlUtil())
     ..registerSingleton<HiveService>(

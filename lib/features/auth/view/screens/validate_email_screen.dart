@@ -3,6 +3,7 @@ import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ValidateEmailScreen extends StatefulWidget {
@@ -113,12 +114,11 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     ),
                     loaded: (result) {
                       if (result.userExists) {
-                        Navigator.pushNamed(context, AppRouter.loginRoute);
+                        GoRouter.of(context).pushNamed(AppRouter.loginRoute);
                       } else {
-                        Navigator.pushNamed(
-                          context,
+                        GoRouter.of(context).pushNamed(
                           AppRouter.personalRegisterRoute,
-                          arguments: _emailAddressTextEditingController.text,
+                          extra: _emailAddressTextEditingController.text,
                         );
                       }
                     },
@@ -195,8 +195,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                                         _emailAddressTextEditingController.text,
                                   ),
                                 );
-                            Navigator.pushNamed(
-                              context,
+                            GoRouter.of(context).pushNamed(
                               AppRouter.personalRegisterRoute,
                             );
                           },

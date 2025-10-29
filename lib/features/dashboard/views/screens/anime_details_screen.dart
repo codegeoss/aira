@@ -4,6 +4,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AnimeDetailScreen extends StatefulWidget {
@@ -46,7 +47,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white70),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => GoRouter.of(context).pop(),
         ),
       ),
       body: BlocBuilder<FetchAnimeByIdCubit, FetchAnimeByIdState>(
