@@ -72,16 +72,6 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: searchRoute,
-        name: searchRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: SearchScreen(
-            media: state.extra! as TraceMoeResultDto,
-          ),
-        ),
-      ),
-      GoRoute(
         path: animeDetailsRoute,
         name: animeDetailsRoute,
         pageBuilder: (context, state) => _buildFancyTransitionPage(
