@@ -60,9 +60,10 @@ class _MoreScreenState extends State<MoreScreen> {
                   width: double.infinity,
                   height: 80,
                   margin: const EdgeInsets.only(bottom: 10),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.containerOrangebg,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
+                    border: Border.all(color: AppColors.customGrey),
                   ),
                   child: GestureDetector(
                     onTap: () {},
@@ -109,45 +110,57 @@ class _MoreScreenState extends State<MoreScreen> {
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const SizedBox(
-                    height: 24,
-                    width: 24,
-                    child: FaIcon(
-                      FontAwesomeIcons.themeco,
-                    ),
+                  leading: const FaIcon(
+                    Icons.list_alt_outlined,
+                    size: 30,
+                  ),
+                  title: 'History',
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 20,
+                  ),
+                ),
+                MenuOption(
+                  onTap: () {},
+                  leading: const FaIcon(
+                    Icons.dark_mode_outlined,
+                    size: 30,
                   ),
                   title: 'Theme',
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 20,
+                  ),
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const SizedBox(
-                    height: 24,
-                    width: 24,
-                    child: FaIcon(
-                      FontAwesomeIcons.language,
-                    ),
+                  leading: const FaIcon(
+                    Icons.language_outlined,
+                    size: 30,
                   ),
                   title: 'Language',
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 20,
+                  ),
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const SizedBox(
-                    height: 24,
-                    width: 24,
-                    child: FaIcon(
-                      FontAwesomeIcons.link,
-                    ),
+                  leading: const FaIcon(
+                    Icons.link_outlined,
+                    size: 30,
                   ),
                   title: 'Privacy Policy',
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 20,
+                  ),
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const SizedBox(
-                    height: 24,
-                    width: 24,
-                    child: FaIcon(
-                      FontAwesomeIcons.arrowRightFromBracket,
-                    ),
+                  leading: const FaIcon(
+                    Icons.logout_outlined,
+                    size: 30,
                   ),
                   title: 'Logout',
                 ),

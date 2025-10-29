@@ -13,6 +13,7 @@ class AppRouter {
   static const String dashboardRoute = '/dashboard-route';
   static const String searchRoute = '/search-route';
   static const String animeDetailsRoute = '/anime-details-route';
+  static const String landingRoute = '/landing-route';
 
   GoRouter config() => router;
 
@@ -79,6 +80,14 @@ class AppRouter {
           child: AnimeDetailScreen(
             media: state.extra! as TraceMoeResultDto,
           ),
+        ),
+      ),
+      GoRoute(
+        path: landingRoute,
+        name: landingRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const LandingScreen(),
         ),
       ),
     ],

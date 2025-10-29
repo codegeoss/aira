@@ -35,7 +35,7 @@ class MenuOption extends StatelessWidget {
                 title,
                 style: Theme.of(
                   context,
-                ).textTheme.displaySmall!.copyWith(color: AppColors.darkColor),
+                ).textTheme.labelLarge!.copyWith(color: AppColors.darkColor),
               ),
               trailing: trailing ?? const SizedBox.shrink(),
             ),
