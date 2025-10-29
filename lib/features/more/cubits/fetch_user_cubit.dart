@@ -24,6 +24,11 @@ class FetchUserCubit extends Cubit<FetchUserState> {
       emit(const FetchUserState.loading());
       final user = _hiveService.retrieveUserDetails()!;
       final response = await _moreRepository.fetchUser(user.id!);
+
+      if (response != null) {
+        _hiveService.persistUserDetails(userDetails: response);
+      }
+
       emit(FetchUserState.loaded(response: response));
     } on PostgrestException catch (e) {
       emit(FetchUserState.error(error: e.message));
