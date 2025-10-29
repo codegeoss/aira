@@ -38,6 +38,7 @@ class AnimeErrorState extends StatelessWidget {
             BlockButtonWidget(
               onPressed: onRetry,
               child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.refresh_rounded),
                   SizedBox(width: AppSizes.sm),

@@ -54,16 +54,51 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             orElse: SizedBox.shrink,
-            error: (result) => Center(
-              child: AnimeErrorState(
-                message: result,
-                onRetry: () async =>
-                    context.read<FetchAnimeByIdCubit>().fetchAnimeById(
-                      widget.media.anilist.id,
+            error: (result) => Stack(
+              children: [
+                Positioned.fill(
+                  child: InternetImage(
+                    imageUrl: widget.media.image,
+                  ),
+                ),
+                Positioned.fill(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
+                    child: Container(
+                      color: AppColors.customIndigo.withValues(alpha: 0.6),
                     ),
-              ),
+                  ),
+                ),
+                Center(
+                  child: AnimeErrorState(
+                    message: result,
+                    onRetry: () async =>
+                        context.read<FetchAnimeByIdCubit>().fetchAnimeById(
+                          widget.media.anilist.id,
+                        ),
+                  ),
+                ),
+              ],
             ),
-            loading: AnimeDetailsSkeleton.new,
+            loading: () => Stack(
+              fit: StackFit.expand,
+              children: [
+                Positioned.fill(
+                  child: InternetImage(
+                    imageUrl: widget.media.image,
+                  ),
+                ),
+                Positioned.fill(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
+                    child: Container(
+                      color: AppColors.customIndigo.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ),
+                const SingleChildScrollView(child: AnimeDetailsSkeleton()),
+              ],
+            ),
             loaded: (result) {
               final media = result.media;
               final title =
