@@ -26,47 +26,119 @@ class AppRouter {
       GoRoute(
         path: validateEmailRoute,
         name: validateEmailRoute,
-        builder: (context, state) => const ValidateEmailScreen(),
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const ValidateEmailScreen(),
+        ),
       ),
       GoRoute(
         path: loginRoute,
         name: loginRoute,
-        builder: (context, state) => const LoginScreen(),
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const LoginScreen(),
+        ),
       ),
       GoRoute(
         path: personalRegisterRoute,
         name: personalRegisterRoute,
-        builder: (context, state) => const PersonalRegistrationScreen(),
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const PersonalRegistrationScreen(),
+        ),
       ),
       GoRoute(
         path: securityRegisterRoute,
         name: securityRegisterRoute,
-        builder: (context, state) => const SecurityRegistrationScreen(),
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const SecurityRegistrationScreen(),
+        ),
       ),
       GoRoute(
         path: forgotPasswordRoute,
         name: forgotPasswordRoute,
-        builder: (context, state) => const ForgotPasswordScreen(),
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const ForgotPasswordScreen(),
+        ),
       ),
       GoRoute(
         path: dashboardRoute,
         name: dashboardRoute,
-        builder: (context, state) => const DashboardScreen(),
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const DashboardScreen(),
+        ),
       ),
       GoRoute(
         path: searchRoute,
         name: searchRoute,
-        builder: (context, state) => SearchScreen(
-          media: state.extra! as TraceMoeResultDto,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: SearchScreen(
+            media: state.extra! as TraceMoeResultDto,
+          ),
         ),
       ),
       GoRoute(
         path: animeDetailsRoute,
         name: animeDetailsRoute,
-        builder: (context, state) => AnimeDetailScreen(
-          media: state.extra! as TraceMoeResultDto,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: AnimeDetailScreen(
+            media: state.extra! as TraceMoeResultDto,
+          ),
         ),
       ),
     ],
   );
+
+  static CustomTransitionPage<void> _buildFancyTransitionPage({
+    required Widget child,
+    required LocalKey key,
+  }) {
+    return CustomTransitionPage<void>(
+      key: key,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 600),
+      reverseTransitionDuration: const Duration(milliseconds: 400),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final fade = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeInOut,
+        );
+
+        final offset =
+            Tween<Offset>(
+              begin: const Offset(
+                0.1,
+                0.05,
+              ),
+              end: Offset.zero,
+            ).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            );
+
+        final scale =
+            Tween<double>(
+              begin: 0.96,
+              end: 1,
+            ).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+            );
+
+        return FadeTransition(
+          opacity: fade,
+          child: SlideTransition(
+            position: offset,
+            child: ScaleTransition(
+              scale: scale,
+              child: child,
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
