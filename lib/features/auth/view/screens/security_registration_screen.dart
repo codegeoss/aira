@@ -179,7 +179,7 @@ class _SecurityRegistrationScreenState
                     loaded: (result) {
                       if (result.response.user != null &&
                           result.response.session != null) {
-                        GoRouter.of(context).goNamed(AppRouter.dashboardRoute);
+                        GoRouter.of(context).goNamed(AppRouter.landingRoute);
                       } else {
                         NotificationHelper.showToast(
                           context,
