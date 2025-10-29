@@ -2,7 +2,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/versioning/build_version.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 
 class MoreScreen extends StatefulWidget {
@@ -84,7 +84,7 @@ class _MoreScreenState extends State<MoreScreen> {
                               size: 28,
                             ),
                             title: Text(
-                              activeBusiness?.username ?? 'Test',
+                              activeBusiness?.username ?? '',
                               style: Theme.of(context).textTheme.displayMedium!
                                   .copyWith(
                                     color: AppColors.darkColor,
@@ -111,12 +111,13 @@ class _MoreScreenState extends State<MoreScreen> {
                   ),
                 ),
                 MenuOption(
-                  onTap: () {},
-                  leading: const FaIcon(
-                    Icons.list_alt_outlined,
+                  onTap: () =>
+                      GoRouter.of(context).pushNamed(AppRouter.bookmarksRoute),
+                  leading: const Icon(
+                    Icons.bookmark_border_outlined,
                     size: 30,
                   ),
-                  title: 'History',
+                  title: 'Bookmarks',
                   trailing: const Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 20,
@@ -124,7 +125,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const FaIcon(
+                  leading: const Icon(
                     Icons.dark_mode_outlined,
                     size: 30,
                   ),
@@ -136,7 +137,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const FaIcon(
+                  leading: const Icon(
                     Icons.language_outlined,
                     size: 30,
                   ),
@@ -148,7 +149,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const FaIcon(
+                  leading: const Icon(
                     Icons.link_outlined,
                     size: 30,
                   ),
@@ -160,7 +161,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 ),
                 MenuOption(
                   onTap: () {},
-                  leading: const FaIcon(
+                  leading: const Icon(
                     Icons.logout_outlined,
                     size: 30,
                   ),

@@ -19,6 +19,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     context.read<FetchUserCubit>().fetchUser();
+    context.read<FetchAnimesCubit>().fetchAnimes();
     dateRangeEnd = DateTime(
       _now.year,
       _now.month,
