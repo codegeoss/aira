@@ -2,6 +2,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -119,11 +120,9 @@ class _LoginScreenState extends State<LoginScreen> {
               Align(
                 alignment: Alignment.centerRight,
                 child: GestureDetector(
-                  onTap: () {
-                    Navigator.of(
-                      context,
-                    ).pushNamed(AppRouter.forgotPasswordRoute);
-                  },
+                  onTap: () => GoRouter.of(
+                    context,
+                  ).pushNamed(AppRouter.forgotPasswordRoute),
                   child: Text(
                     'Forgot password',
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
@@ -145,11 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     loaded: (result) {
                       if (result.response.user != null &&
                           result.response.session != null) {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          AppRouter.dashboardRoute,
-                          (route) => false,
-                        );
+                        GoRouter.of(context).goNamed(AppRouter.dashboardRoute);
                       } else {
                         NotificationHelper.showToast(
                           context,

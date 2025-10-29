@@ -1,67 +1,144 @@
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AppRouter {
-  static const String counterRoute = 'counter-route';
-  static const String validateEmailRoute = 'validate-email-route';
-  static const String loginRoute = 'login-route';
-  static const String personalRegisterRoute = 'personal-register-route';
-  static const String securityRegisterRoute = 'security-register-route';
-  static const String forgotPasswordRoute = 'forgot-password-route';
-  static const String dashboardRoute = 'dashboard-route';
-  static const String searchRoute = 'search-route';
-  static const String animeDetailsRoute = 'anime-details-route';
+  static GoRouter get router => _router;
 
-  static Route<String>? onGenerateRoute(RouteSettings settings) {
-    final args = settings.arguments;
-    switch (settings.name) {
-      case validateEmailRoute:
-        return MaterialPageRoute(
-          builder: (context) => const ValidateEmailScreen(),
+  static const String validateEmailRoute = '/validate-email-route';
+  static const String loginRoute = '/login-route';
+  static const String personalRegisterRoute = '/personal-register-route';
+  static const String securityRegisterRoute = '/security-register-route';
+  static const String forgotPasswordRoute = '/forgot-password-route';
+  static const String dashboardRoute = '/dashboard-route';
+  static const String searchRoute = '/search-route';
+  static const String animeDetailsRoute = '/anime-details-route';
+
+  GoRouter config() => router;
+
+  static GlobalKey<NavigatorState> get globalNavigatorKey =>
+      GlobalKey<NavigatorState>();
+
+  static final _router = GoRouter(
+    initialLocation: validateEmailRoute,
+    navigatorKey: globalNavigatorKey,
+    routes: [
+      GoRoute(
+        path: validateEmailRoute,
+        name: validateEmailRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const ValidateEmailScreen(),
+        ),
+      ),
+      GoRoute(
+        path: loginRoute,
+        name: loginRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const LoginScreen(),
+        ),
+      ),
+      GoRoute(
+        path: personalRegisterRoute,
+        name: personalRegisterRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const PersonalRegistrationScreen(),
+        ),
+      ),
+      GoRoute(
+        path: securityRegisterRoute,
+        name: securityRegisterRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const SecurityRegistrationScreen(),
+        ),
+      ),
+      GoRoute(
+        path: forgotPasswordRoute,
+        name: forgotPasswordRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const ForgotPasswordScreen(),
+        ),
+      ),
+      GoRoute(
+        path: dashboardRoute,
+        name: dashboardRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const DashboardScreen(),
+        ),
+      ),
+      GoRoute(
+        path: searchRoute,
+        name: searchRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: SearchScreen(
+            media: state.extra! as TraceMoeResultDto,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: animeDetailsRoute,
+        name: animeDetailsRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: AnimeDetailScreen(
+            media: state.extra! as TraceMoeResultDto,
+          ),
+        ),
+      ),
+    ],
+  );
+
+  static CustomTransitionPage<void> _buildFancyTransitionPage({
+    required Widget child,
+    required LocalKey key,
+  }) {
+    return CustomTransitionPage<void>(
+      key: key,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 600),
+      reverseTransitionDuration: const Duration(milliseconds: 400),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final fade = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeInOut,
         );
 
-      case loginRoute:
-        return MaterialPageRoute(
-          builder: (context) => const LoginScreen(),
-        );
+        final offset =
+            Tween<Offset>(
+              begin: const Offset(
+                0.1,
+                0.05,
+              ),
+              end: Offset.zero,
+            ).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            );
 
-      case personalRegisterRoute:
-        final email = args as String?;
-        return MaterialPageRoute(
-          builder: (context) => PersonalRegistrationScreen(
-            email: email,
+        final scale =
+            Tween<double>(
+              begin: 0.96,
+              end: 1,
+            ).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+            );
+
+        return FadeTransition(
+          opacity: fade,
+          child: SlideTransition(
+            position: offset,
+            child: ScaleTransition(
+              scale: scale,
+              child: child,
+            ),
           ),
         );
-
-      case securityRegisterRoute:
-        return MaterialPageRoute(
-          builder: (context) => const SecurityRegistrationScreen(),
-        );
-
-      case forgotPasswordRoute:
-        return MaterialPageRoute(
-          builder: (context) => const ForgotPasswordScreen(),
-        );
-
-      case dashboardRoute:
-        return MaterialPageRoute(builder: (context) => const DashboardScreen());
-
-      case searchRoute:
-        final media = args! as TraceMoeResultDto;
-        return MaterialPageRoute(
-          builder: (context) => SearchScreen(
-            media: media,
-          ),
-        );
-
-      case animeDetailsRoute:
-        final media = args! as TraceMoeResultDto;
-        return MaterialPageRoute(
-          builder: (context) => AnimeDetailScreen(
-            media: media,
-          ),
-        );
-    }
-    return null;
+      },
+    );
   }
 }

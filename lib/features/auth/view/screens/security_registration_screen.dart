@@ -3,6 +3,7 @@ import 'package:aira/features/features.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class SecurityRegistrationScreen extends StatefulWidget {
@@ -178,11 +179,7 @@ class _SecurityRegistrationScreenState
                     loaded: (result) {
                       if (result.response.user != null &&
                           result.response.session != null) {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          AppRouter.dashboardRoute,
-                          (route) => false,
-                        );
+                        GoRouter.of(context).goNamed(AppRouter.dashboardRoute);
                       } else {
                         NotificationHelper.showToast(
                           context,

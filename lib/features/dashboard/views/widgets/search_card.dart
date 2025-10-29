@@ -1,6 +1,7 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SearchCard extends StatefulWidget {
   const SearchCard({required this.media, super.key});
@@ -14,10 +15,9 @@ class _SearchCardState extends State<SearchCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Navigator.pushNamed(
-        context,
+      onTap: () => GoRouter.of(context).pushNamed(
         AppRouter.animeDetailsRoute,
-        arguments: widget.media,
+        extra: widget.media,
       ),
       child: Container(
         decoration: const BoxDecoration(

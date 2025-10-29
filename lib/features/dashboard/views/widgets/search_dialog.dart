@@ -6,6 +6,7 @@ import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
+import 'package:go_router/go_router.dart';
 
 class SearchDialog extends StatefulWidget {
   const SearchDialog({
@@ -27,7 +28,7 @@ class _SearchDialogState extends State<SearchDialog> {
       listener: (context, state) {
         state.mapOrNull(
           error: (result) {
-            Navigator.pop(context);
+            GoRouter.of(context).pop();
             NotificationHelper.showToast(context, message: result.error);
           },
         );
@@ -47,7 +48,7 @@ class _SearchDialogState extends State<SearchDialog> {
                   top: 100,
                   right: 40,
                   child: GestureDetector(
-                    onTap: () => Navigator.pop(context),
+                    onTap: () => GoRouter.of(context).pop(),
                     child: const Icon(
                       Icons.close,
                       color: AppColors.white,
@@ -95,7 +96,7 @@ class _SearchDialogState extends State<SearchDialog> {
                 orElse: SizedBox.shrink,
                 loaded: (result) {
                   if (result.error.isNotEmpty) {
-                    Navigator.pop(context);
+                    GoRouter.of(context).pop();
                     NotificationHelper.showToast(
                       context,
                       message: result.error,

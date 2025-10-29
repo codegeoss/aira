@@ -4,6 +4,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ScanActionsSheet extends StatefulWidget {
@@ -53,7 +54,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 ),
               ),
               GestureDetector(
-                onTap: () => Navigator.pop(context),
+                onTap: () => GoRouter.of(context).pop(),
                 child: const Icon(
                   Icons.close_rounded,
                   color: AppColors.customIndigo,
@@ -69,7 +70,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
             onTap: () async {
               final pickedFile = await _pickImage(ImageSource.camera);
               if (!context.mounted) return;
-              Navigator.pop(context);
+              GoRouter.of(context).pop();
               if (pickedFile != null) {
                 _showImageOverlay(
                   context,
@@ -110,7 +111,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
             onTap: () async {
               final pickedFile = await _pickImage(ImageSource.gallery);
               if (!context.mounted) return;
-              Navigator.pop(context);
+              GoRouter.of(context).pop();
               if (pickedFile != null) {
                 _showImageOverlay(
                   context,
