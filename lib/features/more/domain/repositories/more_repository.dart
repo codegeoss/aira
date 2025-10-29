@@ -7,13 +7,15 @@ class MoreRepository {
   late final SupabaseClient _supabase;
   static const String profileTable = 'profiles';
 
-  Future<UserDto> fetchUser(String id) async {
+  Future<UserDto?> fetchUser(String id) async {
     try {
       final response = await _supabase
           .from(profileTable)
           .select()
           .eq('id', id)
-          .single();
+          .maybeSingle();
+
+      if (response == null) return null;
 
       return UserDto.fromJson(response);
     } catch (_) {
