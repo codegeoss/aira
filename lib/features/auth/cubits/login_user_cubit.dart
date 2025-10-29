@@ -29,6 +29,18 @@ class LoginUserCubit extends Cubit<LoginUserState> {
         email: user.email!,
         password: password,
       );
+
+      if (response.user != null && response.session != null) {
+        _hiveService.persistUserDetails(
+          userDetails: UserDto(
+            id: response.user!.id,
+            email: response.user!.email,
+          ),
+        );
+      } else {
+        emit(const LoginUserState.error(error: 'Something went wrong'));
+      }
+
       emit(LoginUserState.loaded(response: response));
     } on AuthApiException catch (e) {
       emit(LoginUserState.error(error: e.message));
