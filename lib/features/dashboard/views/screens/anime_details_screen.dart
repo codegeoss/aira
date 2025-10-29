@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:toastification/toastification.dart';
 
 class AnimeDetailScreen extends StatefulWidget {
   const AnimeDetailScreen({required this.media, super.key});
@@ -16,21 +17,6 @@ class AnimeDetailScreen extends StatefulWidget {
 }
 
 class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
-  void _showVideoOverlay(
-    BuildContext context,
-  ) {
-    showGeneralDialog(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: MaterialLocalizations.of(context).dialogLabel,
-      barrierColor: Colors.black.withValues(alpha: 0.2),
-      pageBuilder: (_, _, _) => BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-        child: StartAnimeVideo(video: widget.media.video),
-      ),
-    );
-  }
-
   @override
   void initState() {
     context.read<FetchAnimeByIdCubit>().fetchAnimeById(widget.media.anilist.id);
@@ -106,9 +92,8 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                   media.title.romaji ??
                   media.title.native ??
                   'Unknown Title';
-              final description = _parseDescription(
-                media.description ?? 'No description available.',
-              );
+              final description =
+                  media.description?.parseDesc() ?? 'No description available.';
               final status = media.status ?? 'Unknown';
               final characters = media.characters?.edges ?? [];
 
@@ -190,11 +175,49 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 onPressed: () {},
                               ),
                               const SizedBox(width: 12),
-                              _iconButton(Icons.bookmark_border_rounded),
+                              BlocListener<SaveAnimeCubit, SaveAnimeState>(
+                                listener: (context, state) {
+                                  state.mapOrNull(
+                                    error: (result) =>
+                                        NotificationHelper.showToast(
+                                          context,
+                                          message: result.error,
+                                        ),
+                                    loaded: (result) {
+                                      if (result.isSaved) {
+                                        NotificationHelper.showToast(
+                                          context,
+                                          message: 'Anime added to bookmarks',
+                                          type: ToastificationType.info,
+                                        );
+                                      } else {
+                                        NotificationHelper.showToast(
+                                          context,
+                                          message: 'Anime could not be added',
+                                        );
+                                      }
+                                    },
+                                  );
+                                },
+                                child: ButtonIcon(
+                                  icon: state.maybeWhen(
+                                    loading: () => Icons.sync_rounded,
+                                    orElse: () => Icons.bookmark_border_rounded,
+                                  ),
+                                  onPressed: state.maybeWhen(
+                                    loading: () => null,
+                                    orElse: () => () async {
+                                      await context
+                                          .read<SaveAnimeCubit>()
+                                          .saveAnime(widget.media);
+                                    },
+                                  ),
+                                ),
+                              ),
                               const SizedBox(width: 8),
-                              _iconButton(Icons.send_rounded),
+                              const ButtonIcon(icon: Icons.send_rounded),
                               const SizedBox(width: 8),
-                              _iconButton(Icons.share_rounded),
+                              const ButtonIcon(icon: Icons.share_rounded),
                             ],
                           ),
                           const SizedBox(height: 20),
@@ -223,7 +246,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 itemCount: characters.length,
                                 itemBuilder: (context, index) {
                                   final character = characters[index].node;
-                                  return _characterCard(character);
+                                  return CharacterCard(character: character);
                                 },
                               ),
                             ),
@@ -238,11 +261,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          _episodeCard(
-                            episode: widget.media.episode!,
-                            from: widget.media.from,
-                            to: widget.media.to,
-                          ),
+                          EpisodeCard(media: widget.media),
                         ],
                       ),
                     ),
@@ -254,98 +273,5 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
         },
       ),
     );
-  }
-
-  Widget _episodeCard({
-    required StringOrInt episode,
-    required double from,
-    required double to,
-  }) {
-    return GestureDetector(
-      onTap: () => _showVideoOverlay(context),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 50,
-              height: 50,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.customIndigo,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '${episode.value}',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                'From ${from.toMmSs()} min → ${to.toMmSs()} min',
-                style: const TextStyle(color: Colors.white70),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _characterCard(CharacterNodeDto character) => Container(
-    width: 80,
-    margin: const EdgeInsets.only(right: 12),
-    child: Column(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(40),
-          child: InternetImage(
-            imageUrl: character.image.medium,
-            size: 65,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          character.name.full,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 12,
-          ),
-        ),
-      ],
-    ),
-  );
-
-  Widget _iconButton(IconData icon) => Container(
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.1),
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: IconButton(
-      onPressed: () {},
-      icon: Icon(icon, color: Colors.white),
-    ),
-  );
-
-  String _parseDescription(String htmlText) {
-    return htmlText
-        .replaceAll(RegExp('<[^>]*>'), '')
-        .replaceAll('&nbsp;', ' ')
-        .replaceAll('&quot;', '"')
-        .trim();
   }
 }

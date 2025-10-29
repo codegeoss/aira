@@ -29,21 +29,25 @@ class MoreRepository {
     required TraceMoeResultDto result,
   }) async {
     try {
-      final response = await _supabase.from(_historiesTable).insert({
-        'user_id': userId,
-        'anilist': result.anilist.toJson(),
-        'filename': result.filename,
-        'duration': result.duration,
-        'from': result.from,
-        'to': result.to,
-        'at': result.at,
-        'similarity': result.similarity,
-        'video': result.video,
-        'image': result.image,
-        'episode': result.episode?.toString(),
-      }).maybeSingle();
+      final response = await _supabase
+          .from(_historiesTable)
+          .insert({
+            'user_id': userId,
+            'anilist': result.anilist.toJson(),
+            'filename': result.filename,
+            'duration': result.duration,
+            'from': result.from,
+            'to': result.to,
+            'at': result.at,
+            'similarity': result.similarity,
+            'video': result.video,
+            'image': result.image,
+            'episode': result.episode?.value.toString(),
+          })
+          .select()
+          .single();
 
-      return response != null;
+      return response.isNotEmpty;
     } catch (_) {
       rethrow;
     }
