@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/versioning/build_version.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hive_ce_flutter/adapters.dart';
@@ -26,6 +27,7 @@ class _MoreScreenState extends State<MoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: MainAppBar(
@@ -163,6 +165,16 @@ class _MoreScreenState extends State<MoreScreen> {
                     size: 30,
                   ),
                   title: 'Logout',
+                ),
+                SizedBox(
+                  height: size.height * 0.04,
+                ),
+                const Text(
+                  'Version $packageVersion',
+                  style: TextStyle(
+                    color: AppColors.customIndigo,
+                    fontSize: 15,
+                  ),
                 ),
               ],
             ),
