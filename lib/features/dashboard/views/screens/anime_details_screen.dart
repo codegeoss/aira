@@ -222,9 +222,11 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               const SizedBox(width: 8),
                               ButtonIcon(
                                 icon: Icons.send_rounded,
-                                onPressed: () async => CommonHelper.launchInBrowser(
-                                  '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
-                                ),
+                                onPressed: () async {
+                                  return CommonHelper.launchInBrowser(
+                                    '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
+                                  );
+                                },
                               ),
                               const SizedBox(width: 8),
                               ButtonIcon(
