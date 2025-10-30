@@ -64,10 +64,31 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
-        physics: const BouncingScrollPhysics(),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // SizedBox(height: size.height * 0.025)
+            SizedBox(height: size.height * 0.0125),
+            CustomTextField(
+              label: 'Search',
+              hintText: 'Search anime',
+              textEditingController: _emailAddressTextEditingController,
+              keyBoard: TextInputType.emailAddress,
+              validator: (value) {
+                return null;
+              },
+              onChanged: (value) {
+                return;
+              },
+            ),
+            SizedBox(height: size.height * 0.025),
+            const Text(
+              'Anime',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: AppSizes.fontSizeLg,
+              ),
+            ),
+            SizedBox(height: size.height * 0.0125),
             BlocBuilder<FetchAnimesCubit, FetchAnimesState>(
               builder: (context, state) {
                 return state.maybeWhen(

@@ -9,6 +9,8 @@ abstract class HiveService {
   Future<void> initBoxes();
   void persistUserDetails({required UserDto userDetails});
   UserDto? retrieveUserDetails();
+  void persistAnime({required List<TraceMoeResultDto> anime});
+  List<TraceMoeResultDto>? retrieveAnime();
   void clearBox();
 }
 
@@ -45,7 +47,10 @@ class HiveServiceImplementation implements HiveService {
   void clearBox() {
     Hive.box<dynamic>(
       AiraConfig.instance!.values.hiveBoxKey,
-    ).deleteAll(['userDetails']);
+    ).deleteAll([
+      'userDetails',
+      'anime',
+    ]);
   }
 
   @override
@@ -61,5 +66,20 @@ class HiveServiceImplementation implements HiveService {
     final userDetails = box.get('userDetails') as UserDto?;
     if (userDetails == null) return null;
     return userDetails;
+  }
+
+  @override
+  void persistAnime({required List<TraceMoeResultDto> anime}) {
+    Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).put('anime', anime);
+  }
+
+  @override
+  List<TraceMoeResultDto>? retrieveAnime() {
+    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
+    final anime = box.get('anime') as List<TraceMoeResultDto>?;
+    if (anime == null) return null;
+    return anime;
   }
 }

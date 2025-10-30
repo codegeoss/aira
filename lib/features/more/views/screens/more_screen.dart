@@ -29,7 +29,6 @@ class _MoreScreenState extends State<MoreScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: MainAppBar(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
