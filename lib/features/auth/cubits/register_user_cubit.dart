@@ -30,6 +30,19 @@ class RegisterUserCubit extends Cubit<RegisterUserState> {
         email: user.email!,
         password: password,
       );
+
+      if (response.user != null && response.session != null) {
+        _hiveService.persistUserDetails(
+          userDetails: UserDto(
+            id: response.user!.id,
+            email: response.user!.email,
+            username: user.username,
+          ),
+        );
+      } else {
+        emit(const RegisterUserState.error(error: 'Something went wrong'));
+      }
+
       emit(RegisterUserState.loaded(response: response));
     } on AuthApiException catch (e) {
       emit(RegisterUserState.error(error: e.message));

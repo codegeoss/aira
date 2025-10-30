@@ -1,8 +1,12 @@
 export 'anime_details_skeleton.dart';
 export 'anime_error_state.dart';
 export 'arc_painter.dart';
+export 'button_icon.dart';
+export 'character_card.dart';
 export 'dashboard_card.dart';
 export 'dashboard_filters.dart';
+export 'episode_card.dart';
+export 'floating_blur_nav_bar_item.dart';
 export 'rotating_arc.dart';
 export 'scan_actions_sheet.dart';
 export 'search_card.dart';

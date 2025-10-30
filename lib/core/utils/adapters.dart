@@ -21,3 +21,22 @@ class UserDetailsAdapter extends TypeAdapter<UserDto> {
     writer.write(json.encode(obj.toJson()));
   }
 }
+
+class TraceMoeAdapter extends TypeAdapter<TraceMoeResultDto> {
+  @override
+  final typeId = 2;
+
+  @override
+  TraceMoeResultDto read(BinaryReader reader) {
+    return TraceMoeResultDto.fromJson(
+      Map<String, dynamic>.of(
+        json.decode(reader.read() as String) as Map<String, dynamic>,
+      ),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, TraceMoeResultDto obj) {
+    writer.write(json.encode(obj.toJson()));
+  }
+}

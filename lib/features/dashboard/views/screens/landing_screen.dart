@@ -1,33 +1,54 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
-import 'package:floating_navbar/floating_navbar.dart';
-import 'package:floating_navbar/floating_navbar_item.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-class LandingScreen extends StatelessWidget {
+class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
+
+  @override
+  State<LandingScreen> createState() => _LandingScreenState();
+}
+
+class _LandingScreenState extends State<LandingScreen> {
+  int _selectedIndex = 0;
+
+  final List<StatefulWidget> _pages = const [
+    DashboardScreen(),
+    MoreScreen(),
+  ];
+
+  void _onItemTapped(int index) {
+    if (_selectedIndex != index) {
+      setState(() => _selectedIndex = index);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: FloatingNavBar(
-        color: AppColors.customIndigo,
-        unselectedIconColor: Colors.white.withValues(alpha: 0.6),
-        items: [
-          FloatingNavBarItem(
-            iconData: Icons.dashboard,
-            page: const DashboardScreen(),
+      extendBody: true,
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _pages,
+      ),
+      bottomNavigationBar: FloatingBlurNavBar(
+        items: const [
+          FloatingBlurNavBarItem(
+            icon: Icons.dashboard,
             title: 'Dashboard',
           ),
-          FloatingNavBarItem(
-            iconData: FontAwesomeIcons.linesLeaning,
-            page: const MoreScreen(),
+          FloatingBlurNavBarItem(
+            icon: FontAwesomeIcons.linesLeaning,
             title: 'More',
           ),
         ],
-        horizontalPadding: 135,
-        borderRadius: AppSizes.cardRadiusLg * 5,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        borderRadius: AppSizes.lg * 5,
+        backgroundColor: AppColors.customIndigo.withValues(alpha: 0.8),
+        indicatorHeight: 3,
+        indicatorWidth: 12,
       ),
     );
   }

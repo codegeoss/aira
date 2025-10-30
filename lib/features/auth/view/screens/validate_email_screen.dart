@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +15,9 @@ class ValidateEmailScreen extends StatefulWidget {
 }
 
 class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
-  final _emailAddressTextEditingController = TextEditingController();
+  final _emailAddressTextEditingController = TextEditingController(
+    text: kDebugMode ? 'denzelgatugu@gmail.com' : '',
+  );
   final _formKey = GlobalKey<FormState>();
 
   @override

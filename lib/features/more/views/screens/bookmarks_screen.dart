@@ -1,0 +1,129 @@
+import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+class BookmarksScreen extends StatefulWidget {
+  const BookmarksScreen({super.key});
+
+  @override
+  State<BookmarksScreen> createState() => _BookmarksScreenState();
+}
+
+class _BookmarksScreenState extends State<BookmarksScreen> {
+  final _emailAddressTextEditingController = TextEditingController();
+
+  @override
+  void initState() {
+    _emailAddressTextEditingController.addListener(() {
+      setState(() {});
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _emailAddressTextEditingController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return Scaffold(
+      appBar: MainAppBar(
+        child: Column(
+          children: [
+            const Spacer(),
+            Row(
+              children: [
+                GestureDetector(
+                  onTap: () => GoRouter.of(context).pop(),
+                  child: const Icon(
+                    Icons.arrow_back,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(
+                  width: 20,
+                ),
+                Text(
+                  'Bookmarks',
+                  style: AppStyles.kTextFieldLabelStyle.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 24,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: size.height * 0.0125),
+            CustomTextField(
+              label: 'Search',
+              hintText: 'Search anime',
+              textEditingController: _emailAddressTextEditingController,
+              keyBoard: TextInputType.emailAddress,
+              validator: (value) {
+                return null;
+              },
+              onChanged: (value) {
+                context.read<FetchAnimesCubit>().searchAnime(value);
+              },
+            ),
+            SizedBox(height: size.height * 0.025),
+            const Text(
+              'Anime',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: AppSizes.fontSizeLg,
+              ),
+            ),
+            SizedBox(height: size.height * 0.0125),
+            BlocBuilder<FetchAnimesCubit, FetchAnimesState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  orElse: () => AnimeErrorState(
+                    onRetry: () async =>
+                        context.read<FetchAnimesCubit>().fetchAnimes(),
+                  ),
+                  loading: LoadingIndicator.new,
+                  loaded: (result) {
+                    if (result.isEmpty) {
+                      return const Center(
+                        child: Text('No bookmarks yet 😊'),
+                      );
+                    }
+
+                    return ListView.separated(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: result.length,
+                      itemBuilder: (context, index) {
+                        final item = result[index];
+                        return SearchCard(media: item);
+                      },
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: size.height * 0.02),
+                    );
+                  },
+                );
+              },
+            ),
+            SizedBox(height: size.height * 0.024),
+          ],
+        ),
+      ),
+    );
+  }
+}

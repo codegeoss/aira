@@ -1,3 +1,4 @@
+import 'package:aira/features/features.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthRepository {
@@ -34,11 +35,15 @@ class AuthRepository {
       );
 
       if (response.user != null) {
-        await _supabase.from(profileTable).insert({
-          'id': response.user!.id,
-          'username': username,
-          'email': email,
-        });
+        await _supabase
+            .from(profileTable)
+            .insert(
+              UserDto(
+                id: response.user!.id,
+                email: email,
+                username: username,
+              ).toJson(),
+            );
       }
 
       return response;

@@ -1,6 +1,7 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -17,6 +18,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void initState() {
+    context.read<FetchUserCubit>().fetchUser();
+    context.read<FetchAnimesCubit>().fetchAnimes();
     dateRangeEnd = DateTime(
       _now.year,
       _now.month,
@@ -86,15 +89,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             style: Theme.of(context).textTheme.labelLarge!
                                 .copyWith(color: Colors.white),
                           ),
-                          subtitle: Text(
-                            'Denzel',
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.titleLarge!
-                                .copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
+                          subtitle: BlocBuilder<FetchUserCubit, FetchUserState>(
+                            builder: (context, state) {
+                              return state.maybeWhen(
+                                orElse: SizedBox.shrink,
+                                loading: () => const ShimmerWidget.rectangular(
+                                  height: 50,
+                                  width: 100,
                                 ),
-                            maxLines: 1,
+                                loaded: (result) {
+                                  return Text(
+                                    result?.username ?? '',
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge!
+                                        .copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                    maxLines: 1,
+                                  );
+                                },
+                              );
+                            },
                           ),
                           trailing: GestureDetector(
                             onTap: () => showModalBottomSheet<Widget>(

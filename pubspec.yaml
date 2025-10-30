@@ -1,6 +1,6 @@
 name: aira
 description: Anime Image Recognition App.
-version: 1.0.9+9
+version: 1.1.0+10
 publish_to: none
 
 environment:
@@ -14,7 +14,6 @@ dependencies:
   extended_image: ^10.0.1
   firebase_core: ^4.2.0
   firebase_crashlytics: ^5.0.3
-  floating_navbar: ^3.0.0
   flutter:
     sdk: flutter
   flutter_animate: ^4.5.2
@@ -38,10 +37,12 @@ dependencies:
   json_serializable: ^6.11.1
   logger: ^2.6.2
   pretty_dio_logger: ^1.4.0
+  share_plus: ^12.0.1
   shimmer: ^3.0.0
   step_progress_indicator: ^1.0.2
   supabase_flutter: ^2.10.3
   toastification: ^3.0.3
+  url_launcher: ^6.3.2
   video_player: ^2.10.0
 
 dev_dependencies:

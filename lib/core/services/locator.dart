@@ -21,5 +21,8 @@ void setUpLocator() {
         networkUtil: locator<NetworkUtil>(),
         graphqlUtil: locator<GraphqlUtil>(),
       ),
+    )
+    ..registerSingleton<MoreRepository>(
+      MoreRepository(supabase: Supabase.instance.client),
     );
 }

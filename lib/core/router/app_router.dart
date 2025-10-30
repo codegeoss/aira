@@ -11,9 +11,9 @@ class AppRouter {
   static const String securityRegisterRoute = '/security-register-route';
   static const String forgotPasswordRoute = '/forgot-password-route';
   static const String dashboardRoute = '/dashboard-route';
-  static const String searchRoute = '/search-route';
   static const String animeDetailsRoute = '/anime-details-route';
   static const String landingRoute = '/landing-route';
+  static const String bookmarksRoute = '/bookmarks-route';
 
   GoRouter config() => router;
 
@@ -88,6 +88,14 @@ class AppRouter {
         pageBuilder: (context, state) => _buildFancyTransitionPage(
           key: state.pageKey,
           child: const LandingScreen(),
+        ),
+      ),
+      GoRoute(
+        path: bookmarksRoute,
+        name: bookmarksRoute,
+        pageBuilder: (context, state) => _buildFancyTransitionPage(
+          key: state.pageKey,
+          child: const BookmarksScreen(),
         ),
       ),
     ],

@@ -7,6 +7,11 @@ extension StringExtension on String {
       .replaceAll('(', '_')
       .replaceAll(')', '_')
       .replaceAll('-', '_');
+
+  String parseDesc() => replaceAll(
+    RegExp('<[^>]*>'),
+    '',
+  ).replaceAll('&nbsp;', ' ').replaceAll('&quot;', '"').trim();
 }
 
 extension PrettyDate on DateTime {
