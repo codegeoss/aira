@@ -28,6 +28,8 @@ class FetchAnimesCubit extends Cubit<FetchAnimesState> {
         _hiveService.persistAnime(anime: animes);
         emit(FetchAnimesState.loaded(animes: animes));
       });
+    } on RealtimeSubscribeException catch (e) {
+      emit(FetchAnimesState.error(error: e.status.name));
     } on PostgrestException catch (e) {
       emit(FetchAnimesState.error(error: e.message));
     } on Exception catch (e) {

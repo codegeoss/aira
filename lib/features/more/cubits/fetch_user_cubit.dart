@@ -30,6 +30,8 @@ class FetchUserCubit extends Cubit<FetchUserState> {
       }
 
       emit(FetchUserState.loaded(response: response));
+    } on RealtimeSubscribeException catch (e) {
+      emit(FetchUserState.error(error: e.status.name));
     } on PostgrestException catch (e) {
       emit(FetchUserState.error(error: e.message));
     } on Exception catch (e) {
