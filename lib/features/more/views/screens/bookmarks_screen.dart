@@ -77,7 +77,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                 return null;
               },
               onChanged: (value) {
-                return;
+                context.read<FetchAnimesCubit>().searchAnime(value);
               },
             ),
             SizedBox(height: size.height * 0.025),

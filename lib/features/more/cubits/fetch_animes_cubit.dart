@@ -25,12 +25,31 @@ class FetchAnimesCubit extends Cubit<FetchAnimesState> {
       final user = _hiveService.retrieveUserDetails()!;
 
       _moreRepository.fetchAnimes(user.id!).listen((animes) {
+        _hiveService.persistAnime(anime: animes);
         emit(FetchAnimesState.loaded(animes: animes));
       });
     } on PostgrestException catch (e) {
       emit(FetchAnimesState.error(error: e.message));
     } on Exception catch (e) {
       emit(FetchAnimesState.error(error: e.toString()));
+    }
+  }
+
+  void searchAnime(String query) {
+    final anime = _hiveService.retrieveAnime()!;
+    if (query.isEmpty) {
+      emit(FetchAnimesState.loaded(animes: anime));
+      return;
+    }
+
+    if (anime.isNotEmpty) {
+      final filteredAnime = anime.where((anime) {
+        final name = anime.anilist.title.english!.toLowerCase();
+        final q = query.toLowerCase();
+        return name.contains(q);
+      }).toList();
+
+      emit(FetchAnimesState.loaded(animes: filteredAnime));
     }
   }
 }

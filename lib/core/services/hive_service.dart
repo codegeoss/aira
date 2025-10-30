@@ -35,7 +35,9 @@ class HiveServiceImplementation implements HiveService {
     );
     final encryptionKeyUint8List = base64Url.decode(key!);
 
-    Hive.registerAdapter(UserDetailsAdapter());
+    Hive
+      ..registerAdapter(UserDetailsAdapter())
+      ..registerAdapter(TraceMoeAdapter());
 
     await Hive.openBox<dynamic>(
       AiraConfig.instance!.values.hiveBoxKey,
