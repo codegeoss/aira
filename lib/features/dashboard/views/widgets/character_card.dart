@@ -1,14 +1,15 @@
 import 'package:aira/core/core.dart';
-import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 
 class CharacterCard extends StatelessWidget {
   const CharacterCard({
-    required this.character,
+    required this.image,
+    required this.name,
     super.key,
   });
 
-  final CharacterNodeDto character;
+  final String image;
+  final String name;
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +21,13 @@ class CharacterCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(40),
             child: InternetImage(
-              imageUrl: character.image.medium,
+              imageUrl: image,
               size: 65,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            character.name.full,
+            name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,

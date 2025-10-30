@@ -96,6 +96,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                   media.description?.parseDesc() ?? 'No description available.';
               final status = media.status ?? 'Unknown';
               final characters = media.characters?.edges ?? [];
+              final creators = media.staff?.edges ?? [];
 
               return SingleChildScrollView(
                 child: Stack(
@@ -155,7 +156,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             children: [
                               ElevatedButton.icon(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFFFF6E6E),
+                                  backgroundColor: const Color(0xFFF47521),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -165,14 +166,18 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                   ),
                                 ),
                                 icon: const Icon(
-                                  Icons.menu_book_rounded,
+                                  Icons.play_circle_fill_rounded,
                                   color: Colors.white,
                                 ),
                                 label: const Text(
-                                  'Read Now',
+                                  'Watch Now',
                                   style: TextStyle(color: Colors.white),
                                 ),
-                                onPressed: () {},
+                                onPressed: () async =>
+                                    CommonHelper.launchInBrowser(
+                                      '${AppLinks.crunchyRollWatch}q='
+                                      '${Uri.encodeComponent(title)}',
+                                    ),
                               ),
                               const SizedBox(width: 12),
                               BlocListener<SaveAnimeCubit, SaveAnimeState>(
@@ -215,9 +220,21 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              const ButtonIcon(icon: Icons.send_rounded),
+                              ButtonIcon(
+                                icon: Icons.send_rounded,
+                                onPressed: () async => CommonHelper.launchInBrowser(
+                                  '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
+                                ),
+                              ),
                               const SizedBox(width: 8),
-                              const ButtonIcon(icon: Icons.share_rounded),
+                              ButtonIcon(
+                                icon: Icons.share_rounded,
+                                onPressed: () async => CommonHelper.shareUrl(
+                                  context,
+                                  url:
+                                      '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
+                                ),
+                              ),
                             ],
                           ),
                           const SizedBox(height: 20),
@@ -231,7 +248,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                           const SizedBox(height: 24),
                           if (characters.isNotEmpty) ...[
                             Text(
-                              'Main Cast',
+                              'Characters',
                               style: GoogleFonts.poppins(
                                 color: Colors.white,
                                 fontSize: 18,
@@ -246,7 +263,36 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 itemCount: characters.length,
                                 itemBuilder: (context, index) {
                                   final character = characters[index].node;
-                                  return CharacterCard(character: character);
+                                  return CharacterCard(
+                                    image: character.image.medium,
+                                    name: character.name.full,
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+
+                          if (creators.isNotEmpty) ...[
+                            Text(
+                              'Creators',
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            SizedBox(
+                              height: 110,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: creators.length,
+                                itemBuilder: (context, index) {
+                                  final creator = creators[index].node;
+                                  return CharacterCard(
+                                    image: creator.image.medium,
+                                    name: creator.name.full,
+                                  );
                                 },
                               ),
                             ),
