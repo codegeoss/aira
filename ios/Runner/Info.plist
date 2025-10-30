@@ -52,5 +52,7 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>$(FLAVOR_APP_NAME) needs access to your photo library for sharing</string>
 </dict>
 </plist>
