@@ -76,9 +76,8 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
               validator: (value) {
                 return null;
               },
-              onChanged: (value) {
-                context.read<FetchAnimesCubit>().searchAnime(value);
-              },
+              onChanged: (value) =>
+                  context.read<FetchAnimesCubit>().searchAnime(value),
             ),
             SizedBox(height: size.height * 0.025),
             const Text(

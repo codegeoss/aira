@@ -99,6 +99,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
               final creators = media.staff?.edges ?? [];
 
               return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Stack(
                   children: [
                     Positioned.fill(
