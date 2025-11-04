@@ -27,125 +27,50 @@ class AppRouter {
       GoRoute(
         path: validateEmailRoute,
         name: validateEmailRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const ValidateEmailScreen(),
-        ),
+        builder: (context, state) => const ValidateEmailScreen(),
       ),
       GoRoute(
         path: loginRoute,
         name: loginRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const LoginScreen(),
-        ),
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         path: personalRegisterRoute,
         name: personalRegisterRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const PersonalRegistrationScreen(),
-        ),
+        builder: (context, state) => const PersonalRegistrationScreen(),
       ),
       GoRoute(
         path: securityRegisterRoute,
         name: securityRegisterRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const SecurityRegistrationScreen(),
-        ),
+        builder: (context, state) => const SecurityRegistrationScreen(),
       ),
       GoRoute(
         path: forgotPasswordRoute,
         name: forgotPasswordRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const ForgotPasswordScreen(),
-        ),
+        builder: (context, state) => const ForgotPasswordScreen(),
       ),
       GoRoute(
         path: dashboardRoute,
         name: dashboardRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const DashboardScreen(),
-        ),
+        builder: (context, state) => const DashboardScreen(),
       ),
       GoRoute(
         path: animeDetailsRoute,
         name: animeDetailsRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: AnimeDetailScreen(
-            media: state.extra! as TraceMoeResultDto,
-          ),
+        builder: (context, state) => AnimeDetailScreen(
+          media: state.extra! as TraceMoeResultDto,
         ),
       ),
       GoRoute(
         path: landingRoute,
         name: landingRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const LandingScreen(),
-        ),
+        builder: (context, state) => const LandingScreen(),
       ),
       GoRoute(
         path: bookmarksRoute,
         name: bookmarksRoute,
-        pageBuilder: (context, state) => _buildFancyTransitionPage(
-          key: state.pageKey,
-          child: const BookmarksScreen(),
-        ),
+        builder: (context, state) => const BookmarksScreen(),
       ),
     ],
   );
-
-  static CustomTransitionPage<void> _buildFancyTransitionPage({
-    required Widget child,
-    required LocalKey key,
-  }) {
-    return CustomTransitionPage<void>(
-      key: key,
-      child: child,
-      transitionDuration: const Duration(milliseconds: 600),
-      reverseTransitionDuration: const Duration(milliseconds: 400),
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final fade = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeInOut,
-        );
-
-        final offset =
-            Tween<Offset>(
-              begin: const Offset(
-                0.1,
-                0.05,
-              ),
-              end: Offset.zero,
-            ).animate(
-              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-            );
-
-        final scale =
-            Tween<double>(
-              begin: 0.96,
-              end: 1,
-            ).animate(
-              CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
-            );
-
-        return FadeTransition(
-          opacity: fade,
-          child: SlideTransition(
-            position: offset,
-            child: ScaleTransition(
-              scale: scale,
-              child: child,
-            ),
-          ),
-        );
-      },
-    );
-  }
 }

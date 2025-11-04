@@ -1,0 +1,23 @@
+import 'package:aira/core/core.dart';
+import 'package:flutter/material.dart';
+import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
+
+class LiquidPull extends StatelessWidget {
+  const LiquidPull({required this.child, required this.onRefresh, super.key});
+
+  final Widget child;
+  final Future<void> Function() onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return LiquidPullToRefresh(
+      animSpeedFactor: 4,
+      showChildOpacityTransition: false,
+      height: size.height * 0.17,
+      color: AppColors.customIndigo,
+      onRefresh: onRefresh,
+      child: child,
+    );
+  }
+}

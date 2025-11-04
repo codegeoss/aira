@@ -117,6 +117,7 @@ class _SearchDialogState extends State<SearchDialog> {
                         cardBuilder: (context, index, _, _) {
                           final item = result.result[index];
                           return SearchCard(
+                            image: item.image,
                             media: item,
                           );
                         },

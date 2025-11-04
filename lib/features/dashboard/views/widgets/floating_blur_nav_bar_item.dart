@@ -46,9 +46,13 @@ class FloatingBlurNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 135),
+        padding: EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: size.width / 3.5,
+        ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(borderRadius),
           child: BackdropFilter(

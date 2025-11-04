@@ -99,11 +99,12 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
               final creators = media.staff?.edges ?? [];
 
               return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Stack(
                   children: [
                     Positioned.fill(
                       child: InternetImage(
-                        imageUrl: widget.media.image,
+                        imageUrl: characters.first.node.image.medium,
                       ),
                     ),
                     Positioned.fill(
@@ -123,7 +124,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             child: InternetImage(
                               size: 140,
                               borderRadius: 30,
-                              imageUrl: widget.media.image,
+                              imageUrl: characters.first.node.image.medium,
                             ),
                           ),
                           const SizedBox(height: 16),
@@ -180,7 +181,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                     ),
                               ),
                               const SizedBox(width: 12),
-                              BlocListener<SaveAnimeCubit, SaveAnimeState>(
+                              BlocConsumer<SaveAnimeCubit, SaveAnimeState>(
                                 listener: (context, state) {
                                   state.mapOrNull(
                                     error: (result) =>
@@ -204,20 +205,30 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                     },
                                   );
                                 },
-                                child: ButtonIcon(
-                                  icon: state.maybeWhen(
-                                    loading: () => Icons.sync_rounded,
-                                    orElse: () => Icons.bookmark_border_rounded,
-                                  ),
-                                  onPressed: state.maybeWhen(
-                                    loading: () => null,
-                                    orElse: () => () async {
-                                      await context
-                                          .read<SaveAnimeCubit>()
-                                          .saveAnime(widget.media);
-                                    },
-                                  ),
-                                ),
+                                builder: (context, state) {
+                                  return ButtonIcon(
+                                    icon: state.maybeWhen(
+                                      loading: () => Icons.sync_rounded,
+                                      orElse: () =>
+                                          Icons.bookmark_border_rounded,
+                                    ),
+                                    onPressed: state.maybeWhen(
+                                      loading: () => null,
+                                      orElse: () => () async {
+                                        await context
+                                            .read<SaveAnimeCubit>()
+                                            .saveAnime(
+                                              media: widget.media,
+                                              image: characters
+                                                  .first
+                                                  .node
+                                                  .image
+                                                  .medium,
+                                            );
+                                      },
+                                    ),
+                                  );
+                                },
                               ),
                               const SizedBox(width: 8),
                               ButtonIcon(
