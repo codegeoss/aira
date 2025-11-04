@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class SearchCard extends StatefulWidget {
-  const SearchCard({required this.media, super.key});
+  const SearchCard({required this.media, required this.image, super.key});
+  final String image;
   final TraceMoeResultDto media;
 
   @override
@@ -41,7 +42,7 @@ class _SearchCardState extends State<SearchCard> {
           child: Row(
             children: [
               InternetImage(
-                imageUrl: widget.media.image,
+                imageUrl: widget.image,
               ),
               const SizedBox(width: 15),
               Expanded(

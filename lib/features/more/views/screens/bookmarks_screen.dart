@@ -110,7 +110,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                       itemCount: result.length,
                       itemBuilder: (context, index) {
                         final item = result[index];
-                        return SearchCard(media: item);
+                        return SearchCard(image: item.image, media: item);
                       },
                       separatorBuilder: (context, index) =>
                           SizedBox(height: size.height * 0.02),

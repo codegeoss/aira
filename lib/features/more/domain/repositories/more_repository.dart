@@ -26,6 +26,7 @@ class MoreRepository {
 
   Future<bool> saveAnime({
     required String userId,
+    required String image,
     required TraceMoeResultDto result,
   }) async {
     try {
@@ -41,7 +42,7 @@ class MoreRepository {
             'at': result.at,
             'similarity': result.similarity,
             'video': result.video,
-            'image': result.image,
+            'image': image,
             'episode': result.episode?.value.toString(),
           })
           .select()

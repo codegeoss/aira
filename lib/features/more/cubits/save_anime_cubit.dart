@@ -19,13 +19,17 @@ class SaveAnimeCubit extends Cubit<SaveAnimeState> {
   late MoreRepository _moreRepository;
   late HiveService _hiveService;
 
-  Future<void> saveAnime(TraceMoeResultDto result) async {
+  Future<void> saveAnime({
+    required String image,
+    required TraceMoeResultDto media,
+  }) async {
     try {
       emit(const SaveAnimeState.loading());
       final user = _hiveService.retrieveUserDetails()!;
       final isSaved = await _moreRepository.saveAnime(
         userId: user.id!,
-        result: result,
+        image: image,
+        result: media,
       );
       emit(SaveAnimeState.loaded(isSaved: isSaved));
     } on PostgrestException catch (e) {
