@@ -6,10 +6,10 @@ part 'search_stats_dto.g.dart';
 @freezed
 abstract class SearchStatsDto with _$SearchStatsDto {
   const factory SearchStatsDto({
-    required String user_id,
-    required int total_searches,
-    required int searches_failed,
-    required int searches_passed,
+    @JsonKey(name: 'user_id') required String userId,
+    @JsonKey(name: 'total_searches') required int totalSearches,
+    @JsonKey(name: 'searches_failed') required int searchesFailed,
+    @JsonKey(name: 'searches_passed') required int searchesPassed,
   }) = _SearchStatsDto;
 
   factory SearchStatsDto.fromJson(Map<String, dynamic> json) =>

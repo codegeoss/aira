@@ -18,10 +18,10 @@ class StatsRepository {
           .from(_statsTable)
           .upsert(
             SearchStatsDto(
-              user_id: userId,
-              total_searches: total,
-              searches_failed: failed,
-              searches_passed: passed,
+              userId: userId,
+              totalSearches: total,
+              searchesFailed: failed,
+              searchesPassed: passed,
             ).toJson(),
           )
           .select();
@@ -32,7 +32,7 @@ class StatsRepository {
     }
   }
 
-  Stream<List<SearchStatsDto>> fetchSearchStats({
+  Stream<SearchStatsDto?> fetchSearchStats({
     required String userId,
   }) {
     try {
@@ -40,7 +40,10 @@ class StatsRepository {
           .from(_statsTable)
           .stream(primaryKey: ['id'])
           .eq('user_id', userId)
-          .map((rows) => rows.map(SearchStatsDto.fromJson).toList());
+          .map(
+            (rows) =>
+                rows.isNotEmpty ? SearchStatsDto.fromJson(rows.first) : null,
+          );
 
       return stats;
     } catch (_) {
