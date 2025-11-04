@@ -232,7 +232,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               const Padding(
                                 padding: EdgeInsets.fromLTRB(10, 20, 30, 0),
                                 child: Text(
-                                  'Upgrade to premium to unlock more\nfeatures!',
+                                  'Upgrade to premium to unlock '
+                                  'more\nfeatures!',
                                   style: TextStyle(
                                     color: Colors.black,
                                     fontSize: 16,
