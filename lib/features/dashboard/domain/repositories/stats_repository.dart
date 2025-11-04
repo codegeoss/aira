@@ -31,4 +31,20 @@ class StatsRepository {
       rethrow;
     }
   }
+
+  Stream<List<SearchStatsDto>> fetchSearchStats({
+    required String userId,
+  }) {
+    try {
+      final stats = _supabase
+          .from(_statsTable)
+          .stream(primaryKey: ['id'])
+          .eq('user_id', userId)
+          .map((rows) => rows.map(SearchStatsDto.fromJson).toList());
+
+      return stats;
+    } catch (_) {
+      rethrow;
+    }
+  }
 }
