@@ -24,5 +24,8 @@ void setUpLocator() {
     )
     ..registerSingleton<MoreRepository>(
       MoreRepository(supabase: Supabase.instance.client),
+    )
+    ..registerSingleton<StatsRepository>(
+      StatsRepository(supabase: Supabase.instance.client),
     );
 }
