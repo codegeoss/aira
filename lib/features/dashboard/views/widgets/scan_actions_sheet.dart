@@ -62,7 +62,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 ),
               ),
             ],
-          ),
+          ).fancyEntrance(),
           SizedBox(
             height: size.height * 0.012,
           ),
@@ -103,10 +103,10 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               size: 15,
               weight: 10,
             ),
-          ),
+          ).fancyEntrance(index: 1),
           Divider(
             color: Colors.grey.shade300,
-          ),
+          ).fancyEntrance(index: 2),
           ListTile(
             onTap: () async {
               final pickedFile = await _pickImage(ImageSource.gallery);
@@ -144,7 +144,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               size: 15,
               weight: 10,
             ),
-          ),
+          ).fancyEntrance(index: 3),
         ],
       ),
     );

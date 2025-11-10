@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+
 extension StringExtension on String {
   String slugify() => toLowerCase()
       .replaceAll('+', '_')
@@ -66,5 +69,21 @@ extension DurationFormatter on double {
     final seconds = twoDigits(duration.inSeconds.remainder(60));
 
     return '$minutes:$seconds';
+  }
+}
+
+extension FancyColumnAnimations on Widget {
+  Widget fancyEntrance({
+    int index = 0,
+    Duration baseDelay = const Duration(milliseconds: 100),
+    Duration duration = const Duration(milliseconds: 400),
+  }) {
+    return animate(
+          delay: baseDelay * index,
+        )
+        .fadeIn(duration: duration, curve: Curves.easeOut)
+        .slideY(begin: 0.2, end: 0, duration: duration, curve: Curves.easeOut)
+        .scale(begin: const Offset(0.95, 0.95), end: const Offset(1, 1))
+        .blurXY(begin: 4, end: 0);
   }
 }

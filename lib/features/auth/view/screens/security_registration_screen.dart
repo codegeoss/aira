@@ -85,7 +85,7 @@ class _SecurityRegistrationScreenState
                 selectedColor: Color(0xFFFF4A00),
                 unselectedColor: Color(0xFFDEE3EB),
                 roundedEdges: Radius.circular(10),
-              ),
+              ).fancyEntrance(),
               SizedBox(height: size.height * 0.025),
               Text(
                 'Security details',
@@ -93,7 +93,7 @@ class _SecurityRegistrationScreenState
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
-              ),
+              ).fancyEntrance(index: 1),
               SizedBox(height: size.height * 0.009),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 70),
@@ -104,7 +104,7 @@ class _SecurityRegistrationScreenState
                     color: AppColors.customGrey,
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
                 textEditingController: _passwordTextEditingController,
@@ -136,7 +136,7 @@ class _SecurityRegistrationScreenState
                 ),
                 label: 'Password',
                 hintText: 'Enter password',
-              ),
+              ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.03),
               CustomTextField(
                 validator: (value) {
@@ -167,7 +167,7 @@ class _SecurityRegistrationScreenState
                 ),
                 label: 'Confirm Password',
                 hintText: 'Re-enter password',
-              ),
+              ).fancyEntrance(index: 4),
               SizedBox(height: size.height * 0.04),
               BlocConsumer<RegisterUserCubit, RegisterUserState>(
                 listener: (context, state) {
@@ -225,7 +225,7 @@ class _SecurityRegistrationScreenState
                     ),
                   );
                 },
-              ),
+              ).fancyEntrance(index: 5),
               SizedBox(height: size.height * 0.024),
               Container(
                 alignment: Alignment.center,
@@ -254,7 +254,7 @@ class _SecurityRegistrationScreenState
                     ],
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 6),
               SizedBox(height: size.height * 0.024),
               AnimatedBuilder(
                 animation: _passwordTextEditingController,
@@ -269,7 +269,7 @@ class _SecurityRegistrationScreenState
                     password: password,
                   );
                 },
-              ),
+              ).fancyEntrance(index: 7),
               SizedBox(height: size.height * 0.024),
             ],
           ),

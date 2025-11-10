@@ -210,7 +210,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ),
                             ],
                           ),
-                        ),
+                        ).fancyEntrance(),
                       ),
                       Positioned(
                         top: size.height * 0.2,
@@ -271,7 +271,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ],
                             ),
                           ),
-                        ),
+                        ).fancyEntrance(index: 1),
                       ),
                       Positioned(
                         top: size.height * 0.28,
@@ -281,7 +281,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           AssetsPath.bellIcon,
                           width: 100,
                           height: 100,
-                        ),
+                        ).fancyEntrance(index: 2),
                       ),
                       Positioned(
                         top: size.height * 0.39,
@@ -306,7 +306,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               color: AppColors.white,
                             ),
                           ),
-                        ),
+                        ).fancyEntrance(index: 3),
                       ),
                       Positioned(
                         top: size.height * 0.45,
@@ -314,77 +314,85 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         right: 15,
                         child:
                             BlocBuilder<
-                              FetchSearchStatsCubit,
-                              FetchSearchStatsState
-                            >(
-                              builder: (context, state) {
-                                return state.maybeWhen(
-                                  orElse: SizedBox.shrink,
-                                  loading: () => AlignedGridView.count(
-                                    crossAxisCount: 2,
-                                    mainAxisSpacing: 8,
-                                    crossAxisSpacing: 8,
-                                    itemCount: 4,
-                                    padding: EdgeInsets.zero,
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemBuilder: (context, index) {
-                                      return ShimmerWidget.rectangular(
-                                        width: size.width,
-                                        height: 172,
-                                      );
-                                    },
-                                  ),
-                                  loaded: (result) => StaggeredGrid.count(
-                                    crossAxisCount: 2,
-                                    mainAxisSpacing: 8,
-                                    crossAxisSpacing: 8,
-                                    children: [
-                                      DashboardCard(
-                                        bgColor: AppColors.containerPinkbg,
-                                        iconBgColor: AppColors.containerPink,
-                                        iconPath: '',
-                                        icon: const Icon(
-                                          Icons.scatter_plot_outlined,
-                                          color: Colors.white,
-                                        ),
-                                        displayText:
-                                            result?.totalSearches.toString() ??
-                                            '0',
-                                        title: 'Total Searches',
+                                  FetchSearchStatsCubit,
+                                  FetchSearchStatsState
+                                >(
+                                  builder: (context, state) {
+                                    return state.maybeWhen(
+                                      orElse: SizedBox.shrink,
+                                      loading: () => AlignedGridView.count(
+                                        crossAxisCount: 2,
+                                        mainAxisSpacing: 8,
+                                        crossAxisSpacing: 8,
+                                        itemCount: 4,
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        itemBuilder: (context, index) {
+                                          return ShimmerWidget.rectangular(
+                                            width: size.width,
+                                            height: 172,
+                                          );
+                                        },
                                       ),
-                                      DashboardCard(
-                                        bgColor: AppColors.containerOrangebg,
-                                        iconBgColor: AppColors.containerOrange,
-                                        iconPath: '',
-                                        icon: const Icon(
-                                          Icons.error_outline,
-                                          color: Colors.white,
-                                        ),
-                                        displayText:
-                                            result?.searchesFailed.toString() ??
-                                            '0',
-                                        title: 'Searches Failed',
+                                      loaded: (result) => StaggeredGrid.count(
+                                        crossAxisCount: 2,
+                                        mainAxisSpacing: 8,
+                                        crossAxisSpacing: 8,
+                                        children: [
+                                          DashboardCard(
+                                            bgColor: AppColors.containerPinkbg,
+                                            iconBgColor:
+                                                AppColors.containerPink,
+                                            iconPath: '',
+                                            icon: const Icon(
+                                              Icons.scatter_plot_outlined,
+                                              color: Colors.white,
+                                            ),
+                                            displayText:
+                                                result?.totalSearches
+                                                    .toString() ??
+                                                '0',
+                                            title: 'Total Searches',
+                                          ),
+                                          DashboardCard(
+                                            bgColor:
+                                                AppColors.containerOrangebg,
+                                            iconBgColor:
+                                                AppColors.containerOrange,
+                                            iconPath: '',
+                                            icon: const Icon(
+                                              Icons.error_outline,
+                                              color: Colors.white,
+                                            ),
+                                            displayText:
+                                                result?.searchesFailed
+                                                    .toString() ??
+                                                '0',
+                                            title: 'Searches Failed',
+                                          ),
+                                          DashboardCard(
+                                            bgColor: AppColors.containerGreenbg,
+                                            iconBgColor:
+                                                AppColors.containerGreen,
+                                            icon: const Icon(
+                                              Icons.check_circle_outline,
+                                              color: Colors.white,
+                                            ),
+                                            iconPath: '',
+                                            displayText:
+                                                result?.searchesPassed
+                                                    .toString() ??
+                                                '0',
+                                            title: 'Searches Passed',
+                                          ),
+                                        ],
                                       ),
-                                      DashboardCard(
-                                        bgColor: AppColors.containerGreenbg,
-                                        iconBgColor: AppColors.containerGreen,
-                                        icon: const Icon(
-                                          Icons.check_circle_outline,
-                                          color: Colors.white,
-                                        ),
-                                        iconPath: '',
-                                        displayText:
-                                            result?.searchesPassed.toString() ??
-                                            '0',
-                                        title: 'Searches Passed',
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
+                                    );
+                                  },
+                                )
+                                .fancyEntrance(index: 4),
                       ),
                     ],
                   ),

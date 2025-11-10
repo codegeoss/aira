@@ -76,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                 ),
-              ),
+              ).fancyEntrance(),
               SizedBox(height: size.height * 0.009),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 60),
@@ -87,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: AppColors.customGrey,
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 1),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
                 textEditingController: _passwordTextEditingController,
@@ -118,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: AppColors.customGrey,
                         ),
                 ),
-              ),
+              ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.02),
               Align(
                 alignment: Alignment.centerRight,
@@ -135,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.04),
               BlocConsumer<LoginUserCubit, LoginUserState>(
                 listener: (context, state) {
@@ -184,7 +184,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   );
                 },
-              ),
+              ).fancyEntrance(index: 4),
               SizedBox(height: size.height * 0.024),
             ],
           ),

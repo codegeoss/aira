@@ -55,129 +55,125 @@ class _MoreScreenState extends State<MoreScreen> {
         ),
         child: Column(
           children: [
-            Column(
-              children: [
-                Container(
-                  width: double.infinity,
-                  height: 80,
-                  margin: const EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(
-                    color: AppColors.containerOrangebg,
-                    borderRadius: const BorderRadius.all(Radius.circular(10)),
-                    border: Border.all(color: AppColors.customGrey),
-                  ),
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Center(
-                      child: ValueListenableBuilder(
-                        valueListenable: Hive.box<dynamic>(
-                          AiraConfig.instance!.values.hiveBoxKey,
-                        ).listenable(),
-                        builder: (context, _, _) {
-                          final activeBusiness = locator<HiveService>()
-                              .retrieveUserDetails();
-                          return ListTile(
-                            leading: const Icon(
-                              Icons.person_outline_rounded,
-                              color: AppColors.darkColor,
-                              size: 28,
-                            ),
-                            title: Text(
-                              activeBusiness?.username ?? '',
-                              style: Theme.of(context).textTheme.displayMedium!
-                                  .copyWith(
-                                    color: AppColors.darkColor,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                            ),
-                            subtitle: Text(
-                              activeBusiness?.email ?? '',
-                              style: Theme.of(context).textTheme.displayMedium!
-                                  .copyWith(
-                                    color: AppColors.darkGray,
-                                    fontSize: 14,
-                                  ),
-                            ),
-                            trailing: const Icon(
-                              Icons.edit,
-                              color: AppColors.customIndigo,
-                            ),
-                          );
-                        },
-                      ),
-                    ),
+            Container(
+              width: double.infinity,
+              height: 80,
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                color: AppColors.containerOrangebg,
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
+                border: Border.all(color: AppColors.customGrey),
+              ),
+              child: GestureDetector(
+                onTap: () {},
+                child: Center(
+                  child: ValueListenableBuilder(
+                    valueListenable: Hive.box<dynamic>(
+                      AiraConfig.instance!.values.hiveBoxKey,
+                    ).listenable(),
+                    builder: (context, _, _) {
+                      final activeBusiness = locator<HiveService>()
+                          .retrieveUserDetails();
+                      return ListTile(
+                        leading: const Icon(
+                          Icons.person_outline_rounded,
+                          color: AppColors.darkColor,
+                          size: 28,
+                        ),
+                        title: Text(
+                          activeBusiness?.username ?? '',
+                          style: Theme.of(context).textTheme.displayMedium!
+                              .copyWith(
+                                color: AppColors.darkColor,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                        ),
+                        subtitle: Text(
+                          activeBusiness?.email ?? '',
+                          style: Theme.of(context).textTheme.displayMedium!
+                              .copyWith(
+                                color: AppColors.darkGray,
+                                fontSize: 14,
+                              ),
+                        ),
+                        trailing: const Icon(
+                          Icons.edit,
+                          color: AppColors.customIndigo,
+                        ),
+                      );
+                    },
                   ),
                 ),
-                MenuOption(
-                  onTap: () =>
-                      GoRouter.of(context).pushNamed(AppRouter.bookmarksRoute),
-                  leading: const Icon(
-                    Icons.bookmark_border_outlined,
-                    size: 30,
-                  ),
-                  title: 'Bookmarks',
-                  trailing: const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 20,
-                  ),
-                ),
-                MenuOption(
-                  onTap: () {},
-                  leading: const Icon(
-                    Icons.dark_mode_outlined,
-                    size: 30,
-                  ),
-                  title: 'Theme',
-                  trailing: const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 20,
-                  ),
-                ),
-                MenuOption(
-                  onTap: () {},
-                  leading: const Icon(
-                    Icons.language_outlined,
-                    size: 30,
-                  ),
-                  title: 'Language',
-                  trailing: const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 20,
-                  ),
-                ),
-                MenuOption(
-                  onTap: () {},
-                  leading: const Icon(
-                    Icons.link_outlined,
-                    size: 30,
-                  ),
-                  title: 'Privacy Policy',
-                  trailing: const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 20,
-                  ),
-                ),
-                MenuOption(
-                  onTap: () {},
-                  leading: const Icon(
-                    Icons.logout_outlined,
-                    size: 30,
-                  ),
-                  title: 'Logout',
-                ),
-                SizedBox(
-                  height: size.height * 0.04,
-                ),
-                const Text(
-                  'Version $packageVersion',
-                  style: TextStyle(
-                    color: AppColors.customIndigo,
-                    fontSize: 15,
-                  ),
-                ),
-              ],
+              ),
+            ).fancyEntrance(),
+            MenuOption(
+              onTap: () =>
+                  GoRouter.of(context).pushNamed(AppRouter.bookmarksRoute),
+              leading: const Icon(
+                Icons.bookmark_border_outlined,
+                size: 30,
+              ),
+              title: 'Bookmarks',
+              trailing: const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 20,
+              ),
+            ).fancyEntrance(index: 1),
+            MenuOption(
+              onTap: () {},
+              leading: const Icon(
+                Icons.dark_mode_outlined,
+                size: 30,
+              ),
+              title: 'Theme',
+              trailing: const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 20,
+              ),
+            ).fancyEntrance(index: 2),
+            MenuOption(
+              onTap: () {},
+              leading: const Icon(
+                Icons.language_outlined,
+                size: 30,
+              ),
+              title: 'Language',
+              trailing: const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 20,
+              ),
+            ).fancyEntrance(index: 3),
+            MenuOption(
+              onTap: () {},
+              leading: const Icon(
+                Icons.link_outlined,
+                size: 30,
+              ),
+              title: 'Privacy Policy',
+              trailing: const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 20,
+              ),
+            ).fancyEntrance(index: 4),
+            MenuOption(
+              onTap: () {},
+              leading: const Icon(
+                Icons.logout_outlined,
+                size: 30,
+              ),
+              title: 'Logout',
+            ).fancyEntrance(index: 5),
+            SizedBox(
+              height: size.height * 0.04,
             ),
+            const Text(
+              'Version $packageVersion',
+              style: TextStyle(
+                color: AppColors.customIndigo,
+                fontSize: 15,
+              ),
+            ).fancyEntrance(index: 6),
           ],
         ),
       ),

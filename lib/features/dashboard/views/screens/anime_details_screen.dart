@@ -127,7 +127,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               borderRadius: 30,
                               imageUrl: characters.first.node.image.medium,
                             ),
-                          ),
+                          ).fancyEntrance(),
                           const SizedBox(height: 16),
                           Center(
                             child: Text(
@@ -139,7 +139,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               ),
                               textAlign: TextAlign.center,
                             ),
-                          ),
+                          ).fancyEntrance(index: 1),
                           const SizedBox(height: 8),
                           Center(
                             child: Text(
@@ -151,7 +151,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 fontSize: 14,
                               ),
                             ),
-                          ),
+                          ).fancyEntrance(index: 2),
                           const SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -250,7 +250,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 ),
                               ),
                             ],
-                          ),
+                          ).fancyEntrance(index: 3),
                           const SizedBox(height: 20),
                           Text(
                             description,
@@ -258,7 +258,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               color: Colors.white70,
                               height: 1.5,
                             ),
-                          ),
+                          ).fancyEntrance(index: 4),
                           const SizedBox(height: 24),
                           if (characters.isNotEmpty) ...[
                             Text(
@@ -268,7 +268,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                               ),
-                            ),
+                            ).fancyEntrance(index: 5),
                             const SizedBox(height: 12),
                             SizedBox(
                               height: 110,
@@ -283,7 +283,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                   );
                                 },
                               ),
-                            ),
+                            ).fancyEntrance(index: 6),
                           ],
 
                           if (creators.isNotEmpty) ...[
@@ -294,7 +294,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                               ),
-                            ),
+                            ).fancyEntrance(index: 7),
                             const SizedBox(height: 12),
                             SizedBox(
                               height: 110,
@@ -309,7 +309,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                   );
                                 },
                               ),
-                            ),
+                            ).fancyEntrance(index: 8),
                           ],
                           const SizedBox(height: 24),
                           Text(
@@ -319,9 +319,11 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                             ),
-                          ),
+                          ).fancyEntrance(index: 9),
                           const SizedBox(height: 12),
-                          EpisodeCard(media: widget.media),
+                          EpisodeCard(
+                            media: widget.media,
+                          ).fancyEntrance(index: 10),
                         ],
                       ),
                     ),
