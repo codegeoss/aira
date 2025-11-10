@@ -13,8 +13,6 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   final _now = DateTime.now();
-  DateTime? dateRangeStart;
-  DateTime? dateRangeEnd;
 
   Future<void> refreshDash() async {
     await Future.wait([
@@ -26,17 +24,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     context.read<FetchUserCubit>().fetchUser();
-    dateRangeEnd = DateTime(
-      _now.year,
-      _now.month,
-      _now.day,
-    );
-    dateRangeStart = DateTime(
-      _now.year,
-      _now.month,
-      _now.day,
-    );
-
     super.initState();
   }
 

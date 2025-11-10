@@ -4,7 +4,6 @@ export 'arc_painter.dart';
 export 'button_icon.dart';
 export 'character_card.dart';
 export 'dashboard_card.dart';
-export 'dashboard_filters.dart';
 export 'episode_card.dart';
 export 'floating_blur_nav_bar_item.dart';
 export 'indicator.dart';
