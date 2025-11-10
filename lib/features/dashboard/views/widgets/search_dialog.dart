@@ -21,15 +21,29 @@ class SearchDialog extends StatefulWidget {
 }
 
 class _SearchDialogState extends State<SearchDialog> {
+  Future<void> incrementStats({required bool isSuccess}) async {
+    await context.read<IncrementStatsCubit>().incrementStats(
+      isSuccess: isSuccess,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return BlocListener<SearchAnimeCubit, SearchAnimeState>(
       listener: (context, state) {
         state.mapOrNull(
-          error: (result) {
+          error: (result) async {
             GoRouter.of(context).pop();
             NotificationHelper.showToast(context, message: result.error);
+            await incrementStats(isSuccess: false);
+          },
+          loaded: (result) async {
+            if (result.response.result.isNotEmpty) {
+              await incrementStats(isSuccess: false);
+            } else {
+              await incrementStats(isSuccess: false);
+            }
           },
         );
       },
