@@ -104,11 +104,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       builder: (context, state) {
                                         return state.maybeWhen(
                                           orElse: SizedBox.shrink,
-                                          loading: () =>
-                                              const ShimmerWidget.rectangular(
-                                                height: 50,
-                                                width: 100,
-                                              ),
+                                          loading: () => const Text(
+                                            'Loading...',
+                                            style: TextStyle(
+                                              color: AppColors.white,
+                                              fontSize: AppSizes.fontSizeMd,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
                                           loaded: (result) {
                                             return Text(
                                               result?.username ?? '',

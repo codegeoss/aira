@@ -16,6 +16,7 @@ class LogoutDialog extends StatefulWidget {
 }
 
 class _LogoutDialogState extends State<LogoutDialog> {
+  HiveService get _hiveService => locator<HiveService>();
   late double radius;
 
   double getApproxCornerRadius(BuildContext context) {
@@ -107,6 +108,7 @@ class _LogoutDialogState extends State<LogoutDialog> {
                           GoRouter.of(
                             context,
                           ).pushNamed(AppRouter.validateEmailRoute);
+                          _hiveService.clearBox();
                         },
                       );
                     },
