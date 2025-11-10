@@ -188,7 +188,7 @@ class _PersonalRegistrationScreenState
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
-                            await Navigator.of(
+                            await GoRouter.of(
                               context,
                             ).pushReplacementNamed(
                               AppRouter.validateEmailRoute,
