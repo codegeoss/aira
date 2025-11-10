@@ -1,3 +1,4 @@
+import 'package:aira/core/core.dart';
 import 'package:flutter/material.dart';
 
 class DashboardCard extends StatelessWidget {
@@ -16,7 +17,7 @@ class DashboardCard extends StatelessWidget {
   final String? iconPath;
   final Icon? icon;
 
-  final String displayText;
+  final int displayText;
   final String title;
 
   @override
@@ -67,13 +68,9 @@ class DashboardCard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-            child: Text(
-              displayText,
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+            child: AnimatedNumber(
+              endValue: displayText,
+              fontSize: 20,
             ),
           ),
           // Title

@@ -336,9 +336,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                               color: Colors.white,
                                             ),
                                             displayText:
-                                                result?.totalSearches
-                                                    .toString() ??
-                                                '0',
+                                                result?.totalSearches ?? 0,
                                             title: 'Total Searches',
                                           ),
                                           DashboardCard(
@@ -352,9 +350,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                               color: Colors.white,
                                             ),
                                             displayText:
-                                                result?.searchesFailed
-                                                    .toString() ??
-                                                '0',
+                                                result?.searchesFailed ?? 0,
                                             title: 'Searches Failed',
                                           ),
                                           DashboardCard(
@@ -367,9 +363,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             ),
                                             iconPath: '',
                                             displayText:
-                                                result?.searchesPassed
-                                                    .toString() ??
-                                                '0',
+                                                result?.searchesPassed ?? 0,
                                             title: 'Searches Passed',
                                           ),
                                         ],
