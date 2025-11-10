@@ -61,6 +61,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             padding: EdgeInsets.zero,
             children: [
               Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Stack(
                     children: [
@@ -225,7 +226,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       ),
                       Positioned(
-                        top: 170,
+                        top: size.height * 0.2,
                         left: 0,
                         right: 0,
                         child: Padding(
@@ -286,7 +287,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       ),
                       Positioned(
-                        top: 230,
+                        top: size.height * 0.28,
                         left: 250,
                         right: 0,
                         child: Image.asset(
@@ -296,66 +297,32 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       ),
                       Positioned(
-                        top: 335,
-                        left: 0,
-                        right: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            left: 15,
-                            right: 15,
+                        top: size.height * 0.39,
+                        left: 15,
+                        right: size.width / 1.5,
+                        child: Container(
+                          margin: const EdgeInsets.only(right: 10),
+                          width: 90,
+                          height: 40,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.customIndigo,
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.cardRadiusSm,
+                            ),
                           ),
-                          child: DashboardFilters(
-                            onTapToday: () async {
-                              setState(() {
-                                dateRangeStart = DateTime(
-                                  _now.year,
-                                  _now.month,
-                                  _now.day,
-                                );
-
-                                dateRangeEnd = DateTime(
-                                  _now.year,
-                                  _now.month,
-                                  _now.day,
-                                );
-                              });
-                            },
-                            onTapYesterday: () async {
-                              setState(() {
-                                dateRangeStart = DateTime(
-                                  _now.year,
-                                  _now.month,
-                                  _now.day - 1,
-                                );
-
-                                dateRangeEnd = DateTime(
-                                  _now.year,
-                                  _now.month,
-                                  _now.day - 1,
-                                );
-                              });
-                            },
-                            onTapOneWeek: () async {
-                              setState(() {
-                                dateRangeStart = DateTime(
-                                  _now.year,
-                                  _now.month,
-                                  _now.day - 7,
-                                );
-
-                                dateRangeEnd = DateTime(
-                                  _now.year,
-                                  _now.month,
-                                  _now.day,
-                                );
-                              });
-                            },
-                            onTapDateRange: () async {},
+                          child: const Text(
+                            'All Time',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.white,
+                            ),
                           ),
                         ),
                       ),
                       Positioned(
-                        top: 400,
+                        top: size.height * 0.45,
                         left: 15,
                         right: 15,
                         child:
@@ -432,24 +399,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               },
                             ),
                       ),
-                      // Positioned(
-                      //   top: size.height * 0.82,
-                      //   left: 15,
-                      //   right: 15,
-                      //   child: const Text(
-                      //     'Stats',
-                      //     style: TextStyle(
-                      //       fontWeight: FontWeight.w600,
-                      //       fontSize: AppSizes.fontSizeLg,
-                      //     ),
-                      //   ),
-                      // ),
-                      // Positioned(
-                      //   top: size.height * 0.82,
-                      //   left: 15,
-                      //   right: 15,
-                      //   child: const StatsPieChart(),
-                      // ),
                     ],
                   ),
                 ],

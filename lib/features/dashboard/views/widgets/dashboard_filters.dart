@@ -4,18 +4,13 @@ import 'package:flutter/material.dart';
 
 class DashboardFilters extends StatefulWidget {
   const DashboardFilters({
-    required this.onTapToday,
-    required this.onTapYesterday,
-    required this.onTapOneWeek,
-    required this.onTapDateRange,
+    required this.allTime,
     this.selectedDate,
     super.key,
   });
 
-  final VoidCallback onTapToday;
-  final VoidCallback onTapYesterday;
-  final VoidCallback onTapOneWeek;
-  final VoidCallback onTapDateRange;
+  final VoidCallback allTime;
+
   final TransactionDate? selectedDate;
 
   @override
@@ -29,7 +24,7 @@ class _DashboardFiltersState extends State<DashboardFilters> {
   @override
   void initState() {
     super.initState();
-    _transactionDate = widget.selectedDate ?? TransactionDate.today;
+    _transactionDate = widget.selectedDate ?? TransactionDate.allTime;
   }
 
   void _onFilterTap(TransactionDate transactionDate, VoidCallback onTap) {
@@ -47,29 +42,21 @@ class _DashboardFiltersState extends State<DashboardFilters> {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               for (final option in filterOptions)
                 GestureDetector(
                   onTap: () {
                     _onFilterTap(option.transactionDate, () async {
                       switch (option.transactionDate) {
-                        case TransactionDate.today:
-                          widget.onTapToday();
-                        case TransactionDate.yesterday:
-                          widget.onTapYesterday();
-                        case TransactionDate.oneWeek:
-                          widget.onTapOneWeek();
-                        case TransactionDate.dateRange:
-                          widget.onTapDateRange();
+                        case TransactionDate.allTime:
+                          widget.allTime();
                       }
                     });
                   },
                   child: Container(
                     margin: const EdgeInsets.only(right: 10),
-                    width: option.transactionDate == TransactionDate.dateRange
-                        ? 140
-                        : 90,
+                    width: 90,
                     height: 40,
                     decoration: BoxDecoration(
                       color: _transactionDate == option.transactionDate

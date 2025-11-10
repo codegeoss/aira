@@ -17,22 +17,13 @@ enum BuildFlavour {
 }
 
 enum TransactionDate {
-  today,
-  yesterday,
-  oneWeek,
-  dateRange;
+  allTime;
 
   @override
   String toString() {
     switch (this) {
-      case TransactionDate.today:
-        return 'Today';
-      case TransactionDate.yesterday:
-        return 'Yesterday';
-      case TransactionDate.oneWeek:
-        return 'One week';
-      case TransactionDate.dateRange:
-        return 'Date range';
+      case TransactionDate.allTime:
+        return 'All Time';
     }
   }
 }
