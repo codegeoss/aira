@@ -56,5 +56,17 @@ class Singletons {
         hiveService: locator<HiveService>(),
       ),
     ),
+    BlocProvider<FetchSearchStatsCubit>(
+      create: (context) => FetchSearchStatsCubit(
+        statsRepository: locator<StatsRepository>(),
+        hiveService: locator<HiveService>(),
+      ),
+    ),
+    BlocProvider<IncrementStatsCubit>(
+      create: (context) => IncrementStatsCubit(
+        statsRepository: locator<StatsRepository>(),
+        hiveService: locator<HiveService>(),
+      ),
+    ),
   ];
 }

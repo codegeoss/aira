@@ -26,7 +26,7 @@ Future<void> main() async {
           graphBaseDomain: 'graphql.anilist.co',
           hiveBoxKey:
               'aira_development_${FunctionHelper.getSluggedBuildNumber()}}',
-          hiveBoxEncryptionKey: 'JxjJXBiUe9JLNk8FIIT0qSO2WQhzlqxj',
+          hiveBoxEncryptionKey: '08jtPZ9dcazhwqXh/Nf6KmAjQ0LSePfKoRT6XsBATas=',
           buildFlavour: BuildFlavour.development,
         ),
       );

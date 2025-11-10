@@ -28,7 +28,7 @@ class ShimmerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Shimmer.fromColors(
     baseColor: shimmerColor!,
-    highlightColor: Colors.grey.shade100,
+    highlightColor: AppColors.gray1,
     period: const Duration(seconds: 2),
     child: AnimatedContainer(
       duration: const Duration(milliseconds: 300),

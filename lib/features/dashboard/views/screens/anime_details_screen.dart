@@ -27,6 +27,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: AppColors.customIndigo.withValues(alpha: 0.6),
       appBar: AppBar(
         title: const Text('Search', style: TextStyle(color: Colors.white70)),
         backgroundColor: Colors.transparent,

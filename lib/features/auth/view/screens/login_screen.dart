@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +13,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _passwordTextEditingController = TextEditingController();
+  final _passwordTextEditingController = TextEditingController(
+    text: kDebugMode ? 'Denzel@123' : '',
+  );
   final _formKey = GlobalKey<FormState>();
   bool _isObscured = true;
 
