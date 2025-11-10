@@ -40,7 +40,7 @@ class _SearchDialogState extends State<SearchDialog> {
           },
           loaded: (result) async {
             if (result.response.result.isNotEmpty) {
-              await incrementStats(isSuccess: false);
+              await incrementStats(isSuccess: true);
             } else {
               await incrementStats(isSuccess: false);
             }

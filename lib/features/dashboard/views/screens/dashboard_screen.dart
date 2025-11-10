@@ -432,24 +432,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               },
                             ),
                       ),
-                      Positioned(
-                        top: size.height * 0.82,
-                        left: 15,
-                        right: 15,
-                        child: const Text(
-                          'Stats',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: AppSizes.fontSizeLg,
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        top: size.height * 0.82,
-                        left: 15,
-                        right: 15,
-                        child: const StatsPieChart(),
-                      ),
+                      // Positioned(
+                      //   top: size.height * 0.82,
+                      //   left: 15,
+                      //   right: 15,
+                      //   child: const Text(
+                      //     'Stats',
+                      //     style: TextStyle(
+                      //       fontWeight: FontWeight.w600,
+                      //       fontSize: AppSizes.fontSizeLg,
+                      //     ),
+                      //   ),
+                      // ),
+                      // Positioned(
+                      //   top: size.height * 0.82,
+                      //   left: 15,
+                      //   right: 15,
+                      //   child: const StatsPieChart(),
+                      // ),
                     ],
                   ),
                 ],

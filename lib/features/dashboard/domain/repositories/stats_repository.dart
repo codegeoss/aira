@@ -13,9 +13,7 @@ class StatsRepository {
     try {
       final response = await _supabase
           .from(_statsTable)
-          .upsert(
-            stats.toJson(),
-          )
+          .upsert(stats.toJson(), onConflict: 'user_id')
           .select();
 
       return response.isNotEmpty;
