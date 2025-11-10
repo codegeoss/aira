@@ -157,7 +157,15 @@ class _MoreScreenState extends State<MoreScreen> {
               ),
             ).fancyEntrance(index: 4),
             MenuOption(
-              onTap: () {},
+              onTap: () => showModalBottomSheet<Widget>(
+                context: context,
+                isScrollControlled: true,
+                builder: (context) => const Wrap(
+                  children: [
+                    LogoutDialog(),
+                  ],
+                ),
+              ),
               leading: const Icon(
                 Icons.logout_outlined,
                 size: 30,
