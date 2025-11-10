@@ -52,7 +52,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 children: [
                   Stack(
                     children: [
-                      Container(height: size.height * 1.5),
+                      Container(height: size.height * 1.1),
                       Positioned(
                         top: 0,
                         left: 0,
@@ -104,11 +104,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       builder: (context, state) {
                                         return state.maybeWhen(
                                           orElse: SizedBox.shrink,
-                                          loading: () =>
-                                              const ShimmerWidget.rectangular(
-                                                height: 50,
-                                                width: 100,
-                                              ),
+                                          loading: () => const Text(
+                                            'Loading...',
+                                            style: TextStyle(
+                                              color: AppColors.white,
+                                              fontSize: AppSizes.fontSizeMd,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
                                           loaded: (result) {
                                             return Text(
                                               result?.username ?? '',
@@ -336,9 +339,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                               color: Colors.white,
                                             ),
                                             displayText:
-                                                result?.totalSearches
-                                                    .toString() ??
-                                                '0',
+                                                result?.totalSearches ?? 0,
                                             title: 'Total Searches',
                                           ),
                                           DashboardCard(
@@ -352,9 +353,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                               color: Colors.white,
                                             ),
                                             displayText:
-                                                result?.searchesFailed
-                                                    .toString() ??
-                                                '0',
+                                                result?.searchesFailed ?? 0,
                                             title: 'Searches Failed',
                                           ),
                                           DashboardCard(
@@ -367,9 +366,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             ),
                                             iconPath: '',
                                             displayText:
-                                                result?.searchesPassed
-                                                    .toString() ??
-                                                '0',
+                                                result?.searchesPassed ?? 0,
                                             title: 'Searches Passed',
                                           ),
                                         ],

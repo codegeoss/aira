@@ -41,6 +41,7 @@ class _BlockButtonWidgetState extends State<BlockButtonWidget> {
       disabledTextColor: AppColors.customGrey,
       textColor: Colors.white,
       shape: RoundedRectangleBorder(
+        side: const BorderSide(color: AppColors.borderColor),
         borderRadius: BorderRadius.circular(10),
       ),
       elevation: 0,

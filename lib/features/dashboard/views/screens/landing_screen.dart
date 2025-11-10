@@ -13,7 +13,7 @@ class LandingScreen extends StatefulWidget {
 class _LandingScreenState extends State<LandingScreen> {
   int _selectedIndex = 0;
 
-  final List<StatefulWidget> _pages = const [
+  final List<Widget> _pages = const [
     DashboardScreen(),
     MoreScreen(),
   ];

@@ -17,6 +17,20 @@ class ScanActionsSheet extends StatefulWidget {
 }
 
 class _ScanActionsSheetState extends State<ScanActionsSheet> {
+  late double radius;
+
+  double getApproxCornerRadius(BuildContext context) {
+    if (!Platform.isIOS) return 30;
+
+    final size = MediaQuery.sizeOf(context);
+    final shortestSide = size.shortestSide;
+
+    if (shortestSide < 380) return 38; // iPhone mini
+    if (shortestSide < 400) return 41; // iPhone XR/11
+    if (shortestSide < 440) return 47; // iPhone 12/13/14
+    return 55; // iPhone Pro Max
+  }
+
   Future<XFile?> _pickImage(ImageSource source) async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: source, imageQuality: 80);
@@ -36,116 +50,127 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 20,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Scan actions',
-                style: TextStyle(
-                  fontSize: 16,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => GoRouter.of(context).pop(),
-                child: const Icon(
-                  Icons.close_rounded,
-                  color: AppColors.customIndigo,
-                  size: 30,
-                ),
-              ),
-            ],
-          ).fancyEntrance(),
-          SizedBox(
-            height: size.height * 0.012,
+    radius = getApproxCornerRadius(context);
+    final vp = MediaQuery.viewPaddingOf(context).bottom;
+    return Material(
+      type: MaterialType.transparency,
+      child: Container(
+        margin: const EdgeInsets.all(
+          20,
+        ).copyWith(bottom: Platform.isIOS ? null : vp + 2),
+        padding: const EdgeInsets.all(AppSizes.sm).copyWith(bottom: vp + 2),
+        decoration: ShapeDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          shape: RoundedSuperellipseBorder(
+            borderRadius: BorderRadius.circular(radius),
           ),
-          ListTile(
-            onTap: () async {
-              final pickedFile = await _pickImage(ImageSource.camera);
-              if (!context.mounted) return;
-              GoRouter.of(context).pop();
-              if (pickedFile != null) {
-                _showImageOverlay(
-                  context,
-                  selectedImage: File(pickedFile.path),
-                );
-                await context.read<SearchAnimeCubit>().searchAnime(
-                  pickedFile.path,
-                );
-              }
-            },
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.camera_alt_outlined),
-            title: const Text(
-              'Take a Photo',
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-              ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Scan actions',
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => GoRouter.of(context).pop(),
+                  child: const Icon(
+                    Icons.close_rounded,
+                    color: AppColors.customIndigo,
+                    size: 30,
+                  ),
+                ),
+              ],
+            ).fancyEntrance(),
+            SizedBox(
+              height: size.height * 0.012,
             ),
-            subtitle: const Text(
-              'Use your phone camera to take a picture',
-              style: TextStyle(
-                color: AppColors.customGrey,
-                fontSize: 12,
+            ListTile(
+              onTap: () async {
+                final pickedFile = await _pickImage(ImageSource.camera);
+                if (!context.mounted) return;
+                GoRouter.of(context).pop();
+                if (pickedFile != null) {
+                  _showImageOverlay(
+                    context,
+                    selectedImage: File(pickedFile.path),
+                  );
+                  await context.read<SearchAnimeCubit>().searchAnime(
+                    pickedFile.path,
+                  );
+                }
+              },
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.camera_alt_outlined),
+              title: const Text(
+                'Take a Photo',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            trailing: Icon(
-              Icons.arrow_forward_ios_rounded,
+              subtitle: const Text(
+                'Use your phone camera to take a picture',
+                style: TextStyle(
+                  color: AppColors.customGrey,
+                  fontSize: 12,
+                ),
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: Colors.grey.shade300,
+                size: 15,
+                weight: 10,
+              ),
+            ).fancyEntrance(index: 1),
+            Divider(
               color: Colors.grey.shade300,
-              size: 15,
-              weight: 10,
-            ),
-          ).fancyEntrance(index: 1),
-          Divider(
-            color: Colors.grey.shade300,
-          ).fancyEntrance(index: 2),
-          ListTile(
-            onTap: () async {
-              final pickedFile = await _pickImage(ImageSource.gallery);
-              if (!context.mounted) return;
-              GoRouter.of(context).pop();
-              if (pickedFile != null) {
-                _showImageOverlay(
-                  context,
-                  selectedImage: File(pickedFile.path),
-                );
-                await context.read<SearchAnimeCubit>().searchAnime(
-                  pickedFile.path,
-                );
-              }
-            },
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.photo_library_outlined),
-            title: const Text(
-              'Pick from Gallery',
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
+            ).fancyEntrance(index: 2),
+            ListTile(
+              onTap: () async {
+                final pickedFile = await _pickImage(ImageSource.gallery);
+                if (!context.mounted) return;
+                GoRouter.of(context).pop();
+                if (pickedFile != null) {
+                  _showImageOverlay(
+                    context,
+                    selectedImage: File(pickedFile.path),
+                  );
+                  await context.read<SearchAnimeCubit>().searchAnime(
+                    pickedFile.path,
+                  );
+                }
+              },
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text(
+                'Pick from Gallery',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            subtitle: const Text(
-              'Select an image from your device',
-              style: TextStyle(
-                color: AppColors.customGrey,
-                fontSize: 12,
+              subtitle: const Text(
+                'Select an image from your device',
+                style: TextStyle(
+                  color: AppColors.customGrey,
+                  fontSize: 12,
+                ),
               ),
-            ),
-            trailing: Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: Colors.grey.shade300,
-              size: 15,
-              weight: 10,
-            ),
-          ).fancyEntrance(index: 3),
-        ],
+              trailing: Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: Colors.grey.shade300,
+                size: 15,
+                weight: 10,
+              ),
+            ).fancyEntrance(index: 3),
+          ],
+        ),
       ),
     );
   }
