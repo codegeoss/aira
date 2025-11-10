@@ -52,7 +52,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 children: [
                   Stack(
                     children: [
-                      Container(height: size.height * 1.5),
+                      Container(height: size.height * 1.1),
                       Positioned(
                         top: 0,
                         left: 0,
