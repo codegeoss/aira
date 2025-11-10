@@ -7,22 +7,14 @@ class StatsRepository {
   late final SupabaseClient _supabase;
   static const String _statsTable = 'search_stats';
 
-  Future<bool> updateSearchStats({
-    required String userId,
-    required int total,
-    required int failed,
-    required int passed,
-  }) async {
+  Future<bool> updateSearchStats(
+    SearchStatsDto stats,
+  ) async {
     try {
       final response = await _supabase
           .from(_statsTable)
           .upsert(
-            SearchStatsDto(
-              userId: userId,
-              totalSearches: total,
-              searchesFailed: failed,
-              searchesPassed: passed,
-            ).toJson(),
+            stats.toJson(),
           )
           .select();
 
@@ -46,6 +38,44 @@ class StatsRepository {
           );
 
       return stats;
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  Future<bool> incrementStats({
+    required String userId,
+    required bool isSuccess,
+  }) async {
+    try {
+      final response = await _supabase
+          .from(_statsTable)
+          .select()
+          .eq('user_id', userId)
+          .maybeSingle();
+
+      final currentStats = response != null
+          ? SearchStatsDto.fromJson(response)
+          : SearchStatsDto(
+              userId: userId,
+              totalSearches: 0,
+              searchesFailed: 0,
+              searchesPassed: 0,
+            );
+
+      final updatedStats = currentStats.copyWith(
+        totalSearches: currentStats.totalSearches + 1,
+        searchesPassed: isSuccess
+            ? currentStats.searchesPassed + 1
+            : currentStats.searchesPassed,
+        searchesFailed: isSuccess
+            ? currentStats.searchesFailed
+            : currentStats.searchesFailed + 1,
+      );
+
+      final isUpdated = await updateSearchStats(updatedStats);
+
+      return isUpdated;
     } catch (_) {
       rethrow;
     }
