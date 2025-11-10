@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:aira/core/core.dart';
+import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class LogoutDialog extends StatefulWidget {
@@ -93,20 +95,47 @@ class _LogoutDialogState extends State<LogoutDialog> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: BlockButtonWidget(
-                    onPressed: () {},
-                    color: AppColors.error,
-                    child: const Text(
-                      'Logout',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: AppSizes.fontSizeMd,
-                      ),
-                    ),
+                  child: BlocConsumer<LogoutUserCubit, LogoutUserState>(
+                    listener: (context, state) {
+                      state.mapOrNull(
+                        error: (result) => NotificationHelper.showToast(
+                          context,
+                          message: result.error,
+                        ),
+                        loaded: (result) {
+                          GoRouter.of(context).pop();
+                          GoRouter.of(
+                            context,
+                          ).pushNamed(AppRouter.validateEmailRoute);
+                        },
+                      );
+                    },
+                    builder: (context, state) {
+                      return BlockButtonWidget(
+                        onPressed: state.maybeWhen(
+                          loading: () => null,
+                          orElse: () =>
+                              () async =>
+                                  context.read<LogoutUserCubit>().logout(),
+                        ),
+                        color: AppColors.error,
+                        child: state.maybeWhen(
+                          loading: LoadingIndicator.new,
+                          orElse: () => const Text(
+                            'Logout',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: AppSizes.fontSizeMd,
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ],
             ).fancyEntrance(index: 3),
+            const SizedBox(height: 16),
           ],
         ),
       ),
