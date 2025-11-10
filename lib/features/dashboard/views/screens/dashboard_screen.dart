@@ -320,22 +320,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   builder: (context, state) {
                                     return state.maybeWhen(
                                       orElse: SizedBox.shrink,
-                                      loading: () => AlignedGridView.count(
-                                        crossAxisCount: 2,
-                                        mainAxisSpacing: 8,
-                                        crossAxisSpacing: 8,
-                                        itemCount: 4,
-                                        padding: EdgeInsets.zero,
-                                        shrinkWrap: true,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
-                                        itemBuilder: (context, index) {
-                                          return ShimmerWidget.rectangular(
-                                            width: size.width,
-                                            height: 172,
-                                          );
-                                        },
-                                      ),
+                                      loading: StatsLoadingSkeleton.new,
                                       loaded: (result) => StaggeredGrid.count(
                                         crossAxisCount: 2,
                                         mainAxisSpacing: 8,
