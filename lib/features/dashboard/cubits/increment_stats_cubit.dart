@@ -32,6 +32,8 @@ class IncrementStatsCubit extends Cubit<IncrementStatsState> {
       emit(IncrementStatsState.loaded(hasUpdated: isUpdated));
     } on PostgrestException catch (e) {
       emit(IncrementStatsState.error(error: e.message));
+    } on RealtimeSubscribeException catch (e) {
+      emit(IncrementStatsState.error(error: e.status.name));
     } on Exception catch (e) {
       emit(IncrementStatsState.error(error: e.toString()));
     }
