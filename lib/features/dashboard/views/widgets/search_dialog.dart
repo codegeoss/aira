@@ -68,7 +68,7 @@ class _SearchDialogState extends State<SearchDialog> {
                       color: AppColors.white,
                       size: 30,
                     ),
-                  ),
+                  ).fancyEntrance(),
                 ),
               );
             },
@@ -103,7 +103,7 @@ class _SearchDialogState extends State<SearchDialog> {
                 );
               },
             ),
-          ),
+          ).fancyEntrance(index: 1),
           BlocBuilder<SearchAnimeCubit, SearchAnimeState>(
             builder: (context, state) {
               return state.maybeWhen(
@@ -133,7 +133,7 @@ class _SearchDialogState extends State<SearchDialog> {
                           return SearchCard(
                             image: item.image,
                             media: item,
-                          );
+                          ).fancyEntrance(index: index);
                         },
                       ),
                     ),

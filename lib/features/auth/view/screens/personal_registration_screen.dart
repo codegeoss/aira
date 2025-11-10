@@ -87,7 +87,7 @@ class _PersonalRegistrationScreenState
                 selectedColor: Color(0xFFFF4A00),
                 unselectedColor: Color(0xFFDEE3EB),
                 roundedEdges: Radius.circular(10),
-              ),
+              ).fancyEntrance(),
               SizedBox(height: size.height * 0.025),
               Text(
                 'Personal details',
@@ -95,7 +95,7 @@ class _PersonalRegistrationScreenState
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
-              ),
+              ).fancyEntrance(index: 1),
               SizedBox(height: size.height * 0.009),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 70),
@@ -106,7 +106,7 @@ class _PersonalRegistrationScreenState
                     color: AppColors.customGrey,
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
                 hintText: 'Enter username',
@@ -114,7 +114,7 @@ class _PersonalRegistrationScreenState
                 textEditingController: _usernameTextEditingController,
                 keyBoard: TextInputType.text,
                 validator: InputValidation.validateName,
-              ),
+              ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.03),
               CustomTextField(
                 label: 'Email address*',
@@ -132,7 +132,7 @@ class _PersonalRegistrationScreenState
                   return null;
                 },
                 textEditingController: _emailTextEditingController,
-              ),
+              ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.04),
               BlockButtonWidget(
                 onPressed:
@@ -163,7 +163,7 @@ class _PersonalRegistrationScreenState
                         : Colors.white,
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 4),
               const SizedBox(
                 height: 24,
               ),
@@ -198,7 +198,7 @@ class _PersonalRegistrationScreenState
                     ],
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 4),
               SizedBox(height: size.height * 0.024),
             ],
           ),

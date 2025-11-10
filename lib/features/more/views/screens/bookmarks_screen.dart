@@ -78,7 +78,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
               },
               onChanged: (value) =>
                   context.read<FetchAnimesCubit>().searchAnime(value),
-            ),
+            ).fancyEntrance(),
             SizedBox(height: size.height * 0.025),
             const Text(
               'Anime',
@@ -86,7 +86,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                 fontWeight: FontWeight.w600,
                 fontSize: AppSizes.fontSizeLg,
               ),
-            ),
+            ).fancyEntrance(index: 1),
             SizedBox(height: size.height * 0.0125),
             BlocBuilder<FetchAnimesCubit, FetchAnimesState>(
               builder: (context, state) {
@@ -110,7 +110,10 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                       itemCount: result.length,
                       itemBuilder: (context, index) {
                         final item = result[index];
-                        return SearchCard(image: item.image, media: item);
+                        return SearchCard(
+                          image: item.image,
+                          media: item,
+                        ).fancyEntrance(index: index);
                       },
                       separatorBuilder: (context, index) =>
                           SizedBox(height: size.height * 0.02),

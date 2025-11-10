@@ -13,8 +13,9 @@ void setUpLocator() {
     ..registerSingleton<HiveService>(
       HiveServiceImplementation(),
     )
+    ..registerSingleton<SupabaseClient>(Supabase.instance.client)
     ..registerSingleton<AuthRepository>(
-      AuthRepository(supabase: Supabase.instance.client),
+      AuthRepository(supabase: locator<SupabaseClient>()),
     )
     ..registerSingleton(
       DashRepository(
@@ -23,9 +24,9 @@ void setUpLocator() {
       ),
     )
     ..registerSingleton<MoreRepository>(
-      MoreRepository(supabase: Supabase.instance.client),
+      MoreRepository(supabase: locator<SupabaseClient>()),
     )
     ..registerSingleton<StatsRepository>(
-      StatsRepository(supabase: Supabase.instance.client),
+      StatsRepository(supabase: locator<SupabaseClient>()),
     );
 }

@@ -77,7 +77,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                 ),
-              ),
+              ).fancyEntrance(),
               SizedBox(height: size.height * 0.009),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 60),
@@ -88,7 +88,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     color: AppColors.customGrey,
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 1),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
                 label: 'Email address*',
@@ -106,7 +106,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   return null;
                 },
                 textEditingController: _emailAddressTextEditingController,
-              ),
+              ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.03),
               BlocConsumer<UserExistsCubit, UserExistsState>(
                 listener: (context, state) {
@@ -165,7 +165,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     ),
                   );
                 },
-              ),
+              ).fancyEntrance(index: 3),
               SizedBox(
                 height: size.height * 0.024,
               ),
@@ -206,7 +206,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     ],
                   ),
                 ),
-              ),
+              ).fancyEntrance(index: 4),
               SizedBox(height: size.height * 0.024),
             ],
           ),

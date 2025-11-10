@@ -1,9 +1,12 @@
+import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AppRouter {
   static GoRouter get router => _router;
+  static SupabaseClient get _supabase => locator<SupabaseClient>();
 
   static const String validateEmailRoute = '/validate-email-route';
   static const String loginRoute = '/login-route';
@@ -21,7 +24,11 @@ class AppRouter {
       GlobalKey<NavigatorState>();
 
   static final _router = GoRouter(
-    initialLocation: validateEmailRoute,
+    initialLocation:
+        _supabase.auth.currentUser != null &&
+            _supabase.auth.currentSession != null
+        ? landingRoute
+        : validateEmailRoute,
     navigatorKey: globalNavigatorKey,
     routes: [
       GoRoute(
