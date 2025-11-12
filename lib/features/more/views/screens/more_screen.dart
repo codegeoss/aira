@@ -2,8 +2,10 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/versioning/build_version.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
+import 'package:pull_down_button/pull_down_button.dart';
 
 class MoreScreen extends StatefulWidget {
   const MoreScreen({
@@ -17,12 +19,8 @@ class MoreScreen extends StatefulWidget {
 class _MoreScreenState extends State<MoreScreen> {
   @override
   void initState() {
+    context.read<SwitchThemeCubit>().retrieveTheme();
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 
   @override
@@ -38,7 +36,7 @@ class _MoreScreenState extends State<MoreScreen> {
             Text(
               'More',
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                color: Colors.white,
+                color: context.isDarkMode ? Colors.black : Colors.white,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -50,7 +48,6 @@ class _MoreScreenState extends State<MoreScreen> {
         padding: const EdgeInsets.only(
           left: 10,
           right: 10,
-          top: 10,
           bottom: 50,
         ),
         child: Column(
@@ -120,17 +117,55 @@ class _MoreScreenState extends State<MoreScreen> {
                 size: 20,
               ),
             ).fancyEntrance(index: 1),
-            MenuOption(
-              onTap: () {},
-              leading: const Icon(
-                Icons.dark_mode_outlined,
-                size: 30,
-              ),
-              title: 'Theme',
-              trailing: const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 20,
-              ),
+            BlocBuilder<SwitchThemeCubit, SwitchThemeState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  orElse: SizedBox.shrink,
+                  loaded: (result) {
+                    final theme = result ?? UserTheme.light;
+
+                    return MenuOption(
+                      onTap: () => showPullDownMenu(
+                        context: context,
+                        position: Rect.fromCenter(
+                          center: Offset(size.width / 1, size.width / 1.3),
+                          width: 0,
+                          height: 0,
+                        ),
+                        items: [
+                          PullDownMenuItem.selectable(
+                            onTap: () =>
+                                context.read<SwitchThemeCubit>().switchTheme(
+                                  UserTheme.light,
+                                ),
+                            selected: theme == UserTheme.light,
+                            title: 'Light Mode',
+                            icon: Icons.light_mode_outlined,
+                          ),
+                          PullDownMenuItem.selectable(
+                            onTap: () =>
+                                context.read<SwitchThemeCubit>().switchTheme(
+                                  UserTheme.dark,
+                                ),
+                            selected: theme == UserTheme.dark,
+                            title: 'Dark Mode',
+                            icon: Icons.dark_mode_outlined,
+                          ),
+                        ],
+                      ),
+                      leading: const Icon(
+                        Icons.invert_colors_on_outlined,
+                        size: 30,
+                      ),
+                      title: 'Theme',
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 20,
+                      ),
+                    );
+                  },
+                );
+              },
             ).fancyEntrance(index: 2),
             MenuOption(
               onTap: () {},

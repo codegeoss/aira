@@ -29,7 +29,7 @@ class _SearchCardState extends State<SearchCard> {
           bottom: 12,
         ),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.isDarkMode ? Colors.black : AppColors.white,
           border: Border.all(
             color: Colors.grey,
             width: 0.5,
@@ -58,7 +58,6 @@ class _SearchCardState extends State<SearchCard> {
                             widget.media.anilist.title.romaji!,
                             style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(
-                                  color: AppColors.primaryBlack,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14,
                                   overflow: TextOverflow.ellipsis,

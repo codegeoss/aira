@@ -68,7 +68,6 @@ class _LogoutDialogState extends State<LogoutDialog> {
               'Logout',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
               ),
             ).fancyEntrance(index: 1),
             const SizedBox(height: 8),

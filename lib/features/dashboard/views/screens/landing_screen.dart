@@ -27,6 +27,20 @@ class _LandingScreenState extends State<LandingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        elevation: 0,
+        shape: const CircleBorder(),
+        onPressed: () => showModalBottomSheet<Widget>(
+          context: context,
+          isScrollControlled: true,
+          builder: (context) => const Wrap(
+            children: [
+              ScanActionsSheet(),
+            ],
+          ),
+        ),
+        child: const Icon(Icons.document_scanner_outlined),
+      ).fancyEntrance(index: 5),
       extendBody: true,
       body: IndexedStack(
         index: _selectedIndex,
@@ -49,6 +63,9 @@ class _LandingScreenState extends State<LandingScreen> {
         backgroundColor: AppColors.customIndigo.withValues(alpha: 0.8),
         indicatorHeight: 3,
         indicatorWidth: 12,
+        indicatorColor: context.isDarkMode ? Colors.black : AppColors.white,
+        selectedColor: context.isDarkMode ? Colors.black : AppColors.white,
+        unselectedColor: context.isDarkMode ? Colors.black54 : Colors.white60,
       ),
     );
   }

@@ -19,6 +19,8 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
         preferredSize.height,
       ),
       child: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         automaticallyImplyLeading: false,
         toolbarHeight: 120,
         flexibleSpace: Container(
