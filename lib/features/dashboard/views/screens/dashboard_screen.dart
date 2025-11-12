@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -31,8 +32,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      extendBody: true,
-
+      floatingActionButton: SizedBox(
+        height: 75,
+        width: 75,
+        child: FloatingActionButton(
+          backgroundColor: AppColors.customIndigo,
+          elevation: 0,
+          shape: RoundedSuperellipseBorder(
+            borderRadius: BorderRadius.circular(100),
+          ),
+          onPressed: () => showModalBottomSheet<Widget>(
+            context: context,
+            isScrollControlled: true,
+            builder: (context) => const Wrap(
+              children: [
+                ScanActionsSheet(),
+              ],
+            ),
+          ),
+          child: const Icon(
+            CupertinoIcons.upload_circle,
+            size: 30,
+          ),
+        ).fancyEntrance(index: 5),
+      ),
       body: BlocListener<FetchUserCubit, FetchUserState>(
         listener: (context, state) {
           state.maybeWhen(
@@ -54,7 +77,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 children: [
                   Stack(
                     children: [
-                      Container(height: size.height * 1.1),
+                      Container(height: size.height * 1),
                       Positioned(
                         top: 0,
                         left: 0,

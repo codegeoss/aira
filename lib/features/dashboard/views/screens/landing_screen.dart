@@ -27,21 +27,7 @@ class _LandingScreenState extends State<LandingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        elevation: 0,
-        shape: const CircleBorder(),
-        onPressed: () => showModalBottomSheet<Widget>(
-          context: context,
-          isScrollControlled: true,
-          builder: (context) => const Wrap(
-            children: [
-              ScanActionsSheet(),
-            ],
-          ),
-        ),
-        child: const Icon(Icons.document_scanner_outlined),
-      ).fancyEntrance(index: 5),
-      extendBody: true,
+      // extendBody: true,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
