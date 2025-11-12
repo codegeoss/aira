@@ -51,7 +51,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           child: const Icon(
-            CupertinoIcons.upload_circle,
+            CupertinoIcons.arrow_up_circle,
             size: 30,
           ),
         ).fancyEntrance(index: 5),
