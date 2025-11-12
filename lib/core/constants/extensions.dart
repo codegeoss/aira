@@ -87,3 +87,10 @@ extension FancyColumnAnimations on Widget {
         .blurXY(begin: 4, end: 0);
   }
 }
+
+extension DarkMode on BuildContext {
+  bool get isDarkMode {
+    final brightness = Theme.of(this).brightness;
+    return brightness == Brightness.dark;
+  }
+}
