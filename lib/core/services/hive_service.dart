@@ -11,6 +11,8 @@ abstract class HiveService {
   UserDto? retrieveUserDetails();
   void persistAnime({required List<TraceMoeResultDto> anime});
   List<TraceMoeResultDto>? retrieveAnime();
+  void persistTheme(UserTheme theme);
+  UserTheme? retrieveTheme();
   void clearBox();
 }
 
@@ -37,7 +39,8 @@ class HiveServiceImplementation implements HiveService {
 
     Hive
       ..registerAdapter(UserDetailsAdapter())
-      ..registerAdapter(TraceMoeAdapter());
+      ..registerAdapter(TraceMoeAdapter())
+      ..registerAdapter(ThemeAdapter());
 
     await Hive.openBox<dynamic>(
       AiraConfig.instance!.values.hiveBoxKey,
@@ -83,5 +86,20 @@ class HiveServiceImplementation implements HiveService {
     final anime = box.get('anime') as List<TraceMoeResultDto>?;
     if (anime == null) return null;
     return anime;
+  }
+
+  @override
+  void persistTheme(UserTheme theme) {
+    Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).put('theme', theme);
+  }
+
+  @override
+  UserTheme? retrieveTheme() {
+    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
+    final theme = box.get('theme') as UserTheme?;
+    if (theme == null) return null;
+    return theme;
   }
 }

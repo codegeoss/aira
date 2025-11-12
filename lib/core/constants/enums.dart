@@ -28,4 +28,4 @@ enum TransactionDate {
   }
 }
 
-enum SwitchTheme { light, dark }
+enum UserTheme { light, dark }
