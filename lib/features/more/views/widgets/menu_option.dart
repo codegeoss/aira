@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 
 class MenuOption extends StatelessWidget {
   const MenuOption({
-    required this.onTap,
     required this.leading,
     required this.title,
+    this.onTap,
     this.trailing,
     super.key,
   });
 
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget leading;
   final String title;
   final Widget? trailing;
@@ -25,7 +25,9 @@ class MenuOption extends StatelessWidget {
           width: double.infinity,
           height: 60,
           decoration: BoxDecoration(
-            color: AppColors.gray1.withValues(alpha: 0.5),
+            color: context.isDarkMode
+                ? Colors.black
+                : AppColors.gray1.withValues(alpha: 0.5),
             borderRadius: const BorderRadius.all(Radius.circular(10)),
           ),
           child: Center(
@@ -33,9 +35,14 @@ class MenuOption extends StatelessWidget {
               leading: leading,
               title: Text(
                 title,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelLarge!.copyWith(color: AppColors.darkColor),
+                style:
+                    Theme.of(
+                      context,
+                    ).textTheme.labelLarge!.copyWith(
+                      color: context.isDarkMode
+                          ? AppColors.white
+                          : AppColors.darkColor,
+                    ),
               ),
               trailing: trailing ?? const SizedBox.shrink(),
             ),

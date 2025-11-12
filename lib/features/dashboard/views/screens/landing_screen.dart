@@ -27,7 +27,7 @@ class _LandingScreenState extends State<LandingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
+      // extendBody: true,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
@@ -49,6 +49,9 @@ class _LandingScreenState extends State<LandingScreen> {
         backgroundColor: AppColors.customIndigo.withValues(alpha: 0.8),
         indicatorHeight: 3,
         indicatorWidth: 12,
+        indicatorColor: context.isDarkMode ? Colors.black : AppColors.white,
+        selectedColor: context.isDarkMode ? Colors.black : AppColors.white,
+        unselectedColor: context.isDarkMode ? Colors.black54 : Colors.white60,
       ),
     );
   }

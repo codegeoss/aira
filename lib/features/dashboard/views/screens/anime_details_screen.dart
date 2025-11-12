@@ -27,13 +27,20 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: AppColors.customIndigo.withValues(alpha: 0.6),
       appBar: AppBar(
-        title: const Text('Search', style: TextStyle(color: Colors.white70)),
+        title: Text(
+          'Search',
+          style: TextStyle(
+            color: context.isDarkMode ? Colors.black87 : Colors.white70,
+          ),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white70),
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            color: context.isDarkMode ? Colors.black87 : Colors.white70,
+          ),
           onPressed: () => GoRouter.of(context).pop(),
         ),
       ),
@@ -100,7 +107,6 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
               final creators = media.staff?.edges ?? [];
 
               return SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
                 child: Stack(
                   children: [
                     Positioned.fill(
@@ -132,8 +138,10 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                           Center(
                             child: Text(
                               title,
-                              style: GoogleFonts.poppins(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: context.isDarkMode
+                                    ? Colors.black
+                                    : AppColors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -146,8 +154,10 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               '$status • '
                               '${media.staff?.edges.first.node.name.full ?? ''
                                       ''}',
-                              style: const TextStyle(
-                                color: Colors.white70,
+                              style: TextStyle(
+                                color: context.isDarkMode
+                                    ? Colors.black87
+                                    : Colors.white70,
                                 fontSize: 14,
                               ),
                             ),
@@ -167,13 +177,19 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                     vertical: 12,
                                   ),
                                 ),
-                                icon: const Icon(
+                                icon: Icon(
                                   Icons.play_circle_fill_rounded,
-                                  color: Colors.white,
+                                  color: context.isDarkMode
+                                      ? Colors.black
+                                      : Colors.white,
                                 ),
-                                label: const Text(
+                                label: Text(
                                   'Watch Now',
-                                  style: TextStyle(color: Colors.white),
+                                  style: TextStyle(
+                                    color: context.isDarkMode
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
                                 ),
                                 onPressed: () async =>
                                     CommonHelper.launchInBrowser(
@@ -254,8 +270,10 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                           const SizedBox(height: 20),
                           Text(
                             description,
-                            style: const TextStyle(
-                              color: Colors.white70,
+                            style: TextStyle(
+                              color: context.isDarkMode
+                                  ? Colors.black87
+                                  : Colors.white70,
                               height: 1.5,
                             ),
                           ).fancyEntrance(index: 4),
@@ -264,7 +282,9 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             Text(
                               'Characters',
                               style: GoogleFonts.poppins(
-                                color: Colors.white,
+                                color: context.isDarkMode
+                                    ? Colors.black
+                                    : Colors.white,
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -290,7 +310,9 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             Text(
                               'Creators',
                               style: GoogleFonts.poppins(
-                                color: Colors.white,
+                                color: context.isDarkMode
+                                    ? Colors.black
+                                    : Colors.white,
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -315,7 +337,9 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                           Text(
                             'Episode',
                             style: GoogleFonts.poppins(
-                              color: Colors.white,
+                              color: context.isDarkMode
+                                  ? Colors.black
+                                  : Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                             ),

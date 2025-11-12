@@ -63,9 +63,9 @@ class _SearchDialogState extends State<SearchDialog> {
                   right: 40,
                   child: GestureDetector(
                     onTap: () => GoRouter.of(context).pop(),
-                    child: const Icon(
+                    child: Icon(
                       Icons.close,
-                      color: AppColors.white,
+                      color: context.isDarkMode ? Colors.black : Colors.white,
                       size: 30,
                     ),
                   ).fancyEntrance(),

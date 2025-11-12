@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -31,6 +32,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
+      floatingActionButton: SizedBox(
+        height: 75,
+        width: 75,
+        child: FloatingActionButton(
+          backgroundColor: AppColors.customIndigo,
+          elevation: 0,
+          shape: RoundedSuperellipseBorder(
+            borderRadius: BorderRadius.circular(100),
+          ),
+          onPressed: () => showModalBottomSheet<Widget>(
+            context: context,
+            isScrollControlled: true,
+            builder: (context) => const Wrap(
+              children: [
+                ScanActionsSheet(),
+              ],
+            ),
+          ),
+          child: const Icon(
+            CupertinoIcons.arrow_up_circle,
+            size: 30,
+          ),
+        ).fancyEntrance(index: 5),
+      ),
       body: BlocListener<FetchUserCubit, FetchUserState>(
         listener: (context, state) {
           state.maybeWhen(
@@ -52,7 +77,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 children: [
                   Stack(
                     children: [
-                      Container(height: size.height * 1.1),
+                      Container(height: size.height * 1),
                       Positioned(
                         top: 0,
                         left: 0,
@@ -79,16 +104,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 leading: Container(
                                   width: 45,
                                   height: 45,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.all(
+                                  decoration: BoxDecoration(
+                                    color: context.isDarkMode
+                                        ? Colors.grey.shade900
+                                        : Colors.white,
+                                    borderRadius: const BorderRadius.all(
                                       Radius.circular(10),
                                     ),
                                   ),
                                   child: const Center(
                                     child: Icon(
                                       Icons.person_outline_rounded,
-                                      color: Colors.black,
                                       size: 32,
                                     ),
                                   ),
@@ -96,18 +122,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 title: Text(
                                   'Hello,',
                                   softWrap: true,
-                                  style: Theme.of(context).textTheme.labelLarge!
-                                      .copyWith(color: Colors.white),
+                                  style:
+                                      Theme.of(
+                                        context,
+                                      ).textTheme.labelLarge!.copyWith(
+                                        color: context.isDarkMode
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
                                 ),
                                 subtitle:
                                     BlocBuilder<FetchUserCubit, FetchUserState>(
                                       builder: (context, state) {
                                         return state.maybeWhen(
                                           orElse: SizedBox.shrink,
-                                          loading: () => const Text(
+                                          loading: () => Text(
                                             'Loading...',
                                             style: TextStyle(
-                                              color: AppColors.white,
+                                              color: context.isDarkMode
+                                                  ? Colors.black
+                                                  : Colors.white,
                                               fontSize: AppSizes.fontSizeMd,
                                               fontWeight: FontWeight.w600,
                                             ),
@@ -120,7 +154,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                   .textTheme
                                                   .titleLarge!
                                                   .copyWith(
-                                                    color: Colors.white,
+                                                    color: context.isDarkMode
+                                                        ? Colors.black
+                                                        : Colors.white,
                                                     fontWeight: FontWeight.w600,
                                                   ),
                                               maxLines: 1,
@@ -129,23 +165,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                         );
                                       },
                                     ),
-                                trailing: GestureDetector(
-                                  onTap: () => showModalBottomSheet<Widget>(
-                                    context: context,
-                                    isScrollControlled: true,
-
-                                    builder: (context) => const Wrap(
-                                      children: [
-                                        ScanActionsSheet(),
-                                      ],
-                                    ),
-                                  ),
-                                  child: const Icon(
-                                    Icons.document_scanner_outlined,
-                                    size: 25,
-                                    color: AppColors.white,
-                                  ),
-                                ),
                               ),
                               const SizedBox(
                                 height: 10,
@@ -157,8 +176,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   left: 15,
                                   right: 15,
                                 ),
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
+                                decoration: BoxDecoration(
+                                  color: context.isDarkMode
+                                      ? Colors.grey.shade900
+                                      : Colors.white,
                                 ),
                               ),
                               const SizedBox(
@@ -174,8 +195,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 padding: const EdgeInsets.only(
                                   left: 10,
                                 ),
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
+                                decoration: BoxDecoration(
+                                  color: context.isDarkMode
+                                      ? Colors.grey.shade900
+                                      : Colors.white,
                                 ),
                                 child: Row(
                                   children: [
@@ -191,7 +214,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       _now.formattedDate,
                                       softWrap: true,
                                       style: const TextStyle(
-                                        color: Colors.black,
                                         fontSize: 17,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -207,8 +229,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   left: 15,
                                   right: 15,
                                 ),
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
+                                decoration: BoxDecoration(
+                                  color: context.isDarkMode
+                                      ? Colors.grey.shade900
+                                      : Colors.white,
                                 ),
                               ),
                             ],

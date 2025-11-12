@@ -49,14 +49,14 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: context.isDarkMode ? Colors.black : Colors.white,
               ),
             ),
             Text(
               "Let's log you in",
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
-                color: Colors.white,
+                color: context.isDarkMode ? Colors.black : Colors.white,
               ),
             ),
           ],
@@ -75,7 +75,6 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
-                  color: Colors.black,
                 ),
               ).fancyEntrance(),
               SizedBox(height: size.height * 0.009),

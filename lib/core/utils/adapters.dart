@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -38,5 +39,20 @@ class TraceMoeAdapter extends TypeAdapter<TraceMoeResultDto> {
   @override
   void write(BinaryWriter writer, TraceMoeResultDto obj) {
     writer.write(json.encode(obj.toJson()));
+  }
+}
+
+class ThemeAdapter extends TypeAdapter<UserTheme> {
+  @override
+  final typeId = 3;
+
+  @override
+  UserTheme read(BinaryReader reader) {
+    return UserTheme.values[reader.readInt()];
+  }
+
+  @override
+  void write(BinaryWriter writer, UserTheme obj) {
+    writer.writeInt(obj.index);
   }
 }

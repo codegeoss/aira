@@ -40,9 +40,9 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
               children: [
                 GestureDetector(
                   onTap: () => GoRouter.of(context).pop(),
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_back,
-                    color: Colors.white,
+                    color: context.isDarkMode ? Colors.black : Colors.white,
                     size: 28,
                   ),
                 ),
@@ -52,9 +52,9 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                 Text(
                   'Bookmarks',
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
+                    color: context.isDarkMode ? Colors.black : Colors.white,
                     fontWeight: FontWeight.w600,
                     fontSize: 24,
-                    color: Colors.white,
                   ),
                 ),
               ],

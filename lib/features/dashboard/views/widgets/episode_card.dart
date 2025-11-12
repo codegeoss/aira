@@ -37,7 +37,9 @@ class _EpisodeCardState extends State<EpisodeCard> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.1),
+          color: context.isDarkMode
+              ? Colors.black.withValues(alpha: 0.1)
+              : Colors.white.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -53,8 +55,8 @@ class _EpisodeCardState extends State<EpisodeCard> {
               child: Text(
                 '${widget.media.episode?.value}',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: context.isDarkMode ? Colors.black : Colors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -65,7 +67,9 @@ class _EpisodeCardState extends State<EpisodeCard> {
               child: Text(
                 'From ${widget.media.from.toMmSs()} min → '
                 '${widget.media.to.toMmSs()} min',
-                style: const TextStyle(color: Colors.white70),
+                style: TextStyle(
+                  color: context.isDarkMode ? Colors.black87 : Colors.white70,
+                ),
               ),
             ),
           ],

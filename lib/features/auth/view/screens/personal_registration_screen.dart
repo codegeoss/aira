@@ -57,14 +57,14 @@ class _PersonalRegistrationScreenState
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: context.isDarkMode ? Colors.black : Colors.white,
               ),
             ),
             Text(
               "Let's log you in",
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
-                color: Colors.white,
+                color: context.isDarkMode ? Colors.black : Colors.white,
               ),
             ),
           ],

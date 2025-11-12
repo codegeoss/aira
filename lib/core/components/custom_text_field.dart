@@ -52,9 +52,9 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      style: const TextStyle(
+      style: TextStyle(
         height: 1,
-        color: Colors.black,
+        color: context.isDarkMode ? AppColors.white : Colors.black,
         fontWeight: FontWeight.w400,
         fontSize: 15,
       ),
@@ -74,7 +74,7 @@ class CustomTextField extends StatelessWidget {
       autovalidateMode: autovalidateMode,
       decoration: InputDecoration(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: context.isDarkMode ? Colors.black : Colors.white,
         floatingLabelBehavior: FloatingLabelBehavior.always,
         labelText: label,
         suffixIcon: suffixIcon,
@@ -88,9 +88,9 @@ class CustomTextField extends StatelessWidget {
         prefixIconColor: AppColors.customGrey,
         suffixIconColor: AppColors.customGrey,
         hintText: hintText,
-        labelStyle: const TextStyle(
+        labelStyle: TextStyle(
           fontSize: 16,
-          color: Colors.black,
+          color: context.isDarkMode ? AppColors.white : Colors.black,
         ),
         hintStyle: AppStyles.kTextFieldLabelStyle.copyWith(
           fontWeight: FontWeight.w400,

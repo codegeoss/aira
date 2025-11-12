@@ -27,3 +27,5 @@ enum TransactionDate {
     }
   }
 }
+
+enum UserTheme { light, dark }

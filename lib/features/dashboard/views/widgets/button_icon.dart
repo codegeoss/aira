@@ -1,3 +1,4 @@
+import 'package:aira/core/core.dart';
 import 'package:flutter/material.dart';
 
 class ButtonIcon extends StatelessWidget {
@@ -14,12 +15,17 @@ class ButtonIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.1),
+        color: context.isDarkMode
+            ? Colors.black.withValues(alpha: 0.1)
+            : Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: IconButton(
         onPressed: onPressed,
-        icon: Icon(icon, color: Colors.white),
+        icon: Icon(
+          icon,
+          color: context.isDarkMode ? Colors.black : Colors.white,
+        ),
       ),
     );
   }

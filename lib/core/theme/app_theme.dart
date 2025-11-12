@@ -11,4 +11,14 @@ class AppTheme {
       primary: Colors.indigoAccent,
     ),
   );
+
+  static final ThemeData darkTheme = ThemeData(
+    scaffoldBackgroundColor: Colors.grey.shade900,
+    primaryColor: Colors.indigo,
+    visualDensity: VisualDensity.adaptivePlatformDensity,
+    fontFamily: GoogleFonts.inter().fontFamily,
+    colorScheme: const ColorScheme.dark(
+      primary: Colors.indigoAccent,
+    ),
+  );
 }

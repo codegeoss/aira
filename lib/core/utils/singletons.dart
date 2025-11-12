@@ -68,5 +68,9 @@ class Singletons {
         hiveService: locator<HiveService>(),
       ),
     ),
+    BlocProvider<SwitchThemeCubit>(
+      create: (context) =>
+          SwitchThemeCubit(hiveService: locator<HiveService>()),
+    ),
   ];
 }

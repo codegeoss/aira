@@ -110,7 +110,6 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               title: const Text(
                 'Take a Photo',
                 style: TextStyle(
-                  color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -151,7 +150,6 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               title: const Text(
                 'Pick from Gallery',
                 style: TextStyle(
-                  color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
               ),
