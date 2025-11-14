@@ -381,6 +381,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No bookmarks yet 😊'**
   String get noBookmarksYet;
+
+  /// No description provided for @areYouSureYouWantToLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get areYouSureYouWantToLogout;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate

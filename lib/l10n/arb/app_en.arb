@@ -47,9 +47,10 @@
     "darkMode": "Dark Mode",
     "english": "English",
     "swahili": "Swahili",
-
     "search": "Search",
     "anime": "Anime",
     "searchAnime": "Search anime",
-    "noBookmarksYet": "No bookmarks yet 😊"
+    "noBookmarksYet": "No bookmarks yet 😊",
+    "areYouSureYouWantToLogout": "Are you sure you want to logout?",
+    "cancel": "Cancel"
 }
