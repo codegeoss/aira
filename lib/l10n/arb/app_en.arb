@@ -1,7 +1,15 @@
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
-    }
+
+    "welcome": "Welcome!",
+    "letsLogYouIn": "Let's log you in",
+    "yourEmailAddress": "Your email address",
+    "proceed": "Proceed",
+    "dontHaveAnAccount": "Don't have an account? ",
+    "register": "Register",
+    "pleaseEnterAndConfirmYourEmail": "Please enter and confirm your email address",
+    "enterEmail": "Enter email address",
+    "emailAddress": "Email address*",
+    "inputEmail": "Input email address",
+    "inputValidEmail": "Input a valid email address"
 }

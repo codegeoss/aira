@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -45,7 +47,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
           children: [
             const Spacer(),
             Text(
-              'Welcome!',
+              l10n.welcome,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
@@ -53,7 +55,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
               ),
             ),
             Text(
-              "Let's log you in",
+              l10n.letsLogYouIn,
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 color: context.isDarkMode ? Colors.black : Colors.white,
@@ -70,8 +72,8 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
           child: Column(
             children: [
               SizedBox(height: size.height * 0.025),
-              const Text(
-                'Your email address',
+              Text(
+                l10n.yourEmailAddress,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -81,7 +83,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 60),
                 child: Text(
-                  'Please enter and confirm your email address',
+                  l10n.pleaseEnterAndConfirmYourEmail,
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColors.customGrey,
@@ -90,17 +92,17 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
               ).fancyEntrance(index: 1),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
-                label: 'Email address*',
-                hintText: 'Enter email address',
+                label: l10n.emailAddress,
+                hintText: l10n.enterEmail,
                 keyBoard: TextInputType.emailAddress,
                 textCapitalization: TextCapitalization.none,
                 textInputAction: TextInputAction.done,
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
-                    return 'Input email address';
+                    return l10n.inputEmail;
                   } else if (!InputValidation.validateEmail(value)) {
-                    return 'Input a valid email address';
+                    return l10n.inputValidEmail;
                   }
                   return null;
                 },
@@ -154,7 +156,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     child: state.maybeWhen(
                       loading: LoadingIndicator.new,
                       orElse: () => Text(
-                        'Proceed',
+                        l10n.proceed,
                         style: AppStyles.kTextFieldLabelStyle.copyWith(
                           color: _emailAddressTextEditingController.text.isEmpty
                               ? AppColors.customGrey
@@ -172,7 +174,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 alignment: Alignment.center,
                 child: Text.rich(
                   TextSpan(
-                    text: "Don't have an account? ",
+                    text: '${l10n.dontHaveAnAccount} ',
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.customGrey,
@@ -180,7 +182,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     ),
                     children: <TextSpan>[
                       TextSpan(
-                        text: 'Register',
+                        text: l10n.register,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
