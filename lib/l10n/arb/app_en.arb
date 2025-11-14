@@ -52,5 +52,15 @@
     "searchAnime": "Search anime",
     "noBookmarksYet": "No bookmarks yet 😊",
     "areYouSureYouWantToLogout": "Are you sure you want to logout?",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+
+    "hello": "Hello",
+    "loading": "Loading...",
+    "viewPremiumFeatures": "View premium features",
+    "allTime": "All Time",
+    "upgradeToPremium": "Upgrade to premium to unlock more\nfeatures!",
+    "totalSearches": "Total Searches",
+    "searchesFailed": "Searches Failed",
+    "searchesPassed": "Searches Passed"
+
 }

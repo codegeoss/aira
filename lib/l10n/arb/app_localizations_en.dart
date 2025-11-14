@@ -162,4 +162,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get hello => 'Hello';
+
+  @override
+  String get loading => 'Loading...';
+
+  @override
+  String get viewPremiumFeatures => 'View premium features';
+
+  @override
+  String get allTime => 'All Time';
+
+  @override
+  String get upgradeToPremium => 'Upgrade to premium to unlock more\nfeatures!';
+
+  @override
+  String get totalSearches => 'Total Searches';
+
+  @override
+  String get searchesFailed => 'Searches Failed';
+
+  @override
+  String get searchesPassed => 'Searches Passed';
 }

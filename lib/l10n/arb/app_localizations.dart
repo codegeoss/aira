@@ -393,6 +393,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get hello;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loading;
+
+  /// No description provided for @viewPremiumFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'View premium features'**
+  String get viewPremiumFeatures;
+
+  /// No description provided for @allTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All Time'**
+  String get allTime;
+
+  /// No description provided for @upgradeToPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to premium to unlock more\nfeatures!'**
+  String get upgradeToPremium;
+
+  /// No description provided for @totalSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Searches'**
+  String get totalSearches;
+
+  /// No description provided for @searchesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Searches Failed'**
+  String get searchesFailed;
+
+  /// No description provided for @searchesPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Searches Passed'**
+  String get searchesPassed;
 }
 
 class _AppLocalizationsDelegate
