@@ -11,5 +11,13 @@
     "enterEmail": "Enter email address",
     "emailAddress": "Email address*",
     "inputEmail": "Input email address",
-    "inputValidEmail": "Input a valid email address"
+    "inputValidEmail": "Input a valid email address",
+    "yourPassword": "Your password",
+    "pleaseEnterYourPassword": "Please enter your password to log in",
+    "password": "Password*",
+    "inputPassword": "Input password",
+    "enterPassword": "Enter password",
+    "forgotPassword": "Forgot password",
+    "login": "Login",
+    "somethingWentWrong": "Something went wrong. Try again later"
 }

@@ -74,7 +74,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
               SizedBox(height: size.height * 0.025),
               Text(
                 l10n.yourEmailAddress,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),

@@ -159,6 +159,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Input a valid email address'**
   String get inputValidEmail;
+
+  /// No description provided for @yourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get yourPassword;
+
+  /// No description provided for @pleaseEnterYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password to log in'**
+  String get pleaseEnterYourPassword;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password*'**
+  String get password;
+
+  /// No description provided for @inputPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Input password'**
+  String get inputPassword;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter password'**
+  String get enterPassword;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get forgotPassword;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again later'**
+  String get somethingWentWrong;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,6 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -44,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             const Spacer(),
             Text(
-              'Welcome!',
+              l10n.welcome,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
@@ -52,7 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             Text(
-              "Let's log you in",
+              l10n.letsLogYouIn,
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 color: context.isDarkMode ? Colors.black : Colors.white,
@@ -69,9 +71,9 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             children: [
               SizedBox(height: size.height * 0.025),
-              const Text(
-                'Your password',
-                style: TextStyle(
+              Text(
+                l10n.yourPassword,
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
@@ -80,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 60),
                 child: Text(
-                  'Please enter your password to log in',
+                  l10n.pleaseEnterYourPassword,
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColors.customGrey,
@@ -92,15 +94,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 textEditingController: _passwordTextEditingController,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
-                    return 'Input password';
+                    return l10n.inputPassword;
                   }
                   return null;
                 },
                 onChanged: (value) {},
                 keyBoard: TextInputType.visiblePassword,
                 obscure: _isObscured,
-                label: 'Password',
-                hintText: 'Enter password',
+                label: l10n.password,
+                hintText: l10n.enterPassword,
                 suffixIcon: IconButton(
                   onPressed: () {
                     setState(() {
@@ -126,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     context,
                   ).pushNamed(AppRouter.forgotPasswordRoute),
                   child: Text(
-                    'Forgot password',
+                    l10n.forgotPassword,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       color: AppColors.customIndigo,
                       fontSize: 14,
@@ -150,7 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       } else {
                         NotificationHelper.showToast(
                           context,
-                          message: 'Something went wrong. Try again later',
+                          message: l10n.somethingWentWrong,
                         );
                       }
                     },
@@ -173,7 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: state.maybeWhen(
                       loading: LoadingIndicator.new,
                       orElse: () => Text(
-                        'Login',
+                        l10n.login,
                         style: AppStyles.kTextFieldLabelStyle.copyWith(
                           color: _passwordTextEditingController.text.isEmpty
                               ? AppColors.customGrey

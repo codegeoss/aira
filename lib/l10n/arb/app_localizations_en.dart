@@ -41,4 +41,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inputValidEmail => 'Input a valid email address';
+
+  @override
+  String get yourPassword => 'Your password';
+
+  @override
+  String get pleaseEnterYourPassword => 'Please enter your password to log in';
+
+  @override
+  String get password => 'Password*';
+
+  @override
+  String get inputPassword => 'Input password';
+
+  @override
+  String get enterPassword => 'Enter password';
+
+  @override
+  String get forgotPassword => 'Forgot password';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Try again later';
 }
