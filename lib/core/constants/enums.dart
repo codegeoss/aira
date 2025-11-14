@@ -29,3 +29,5 @@ enum TransactionDate {
 }
 
 enum UserTheme { light, dark }
+
+enum Language { english, swahili }
