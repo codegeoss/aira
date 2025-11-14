@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +32,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -50,7 +52,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                   width: 20,
                 ),
                 Text(
-                  'Bookmarks',
+                  l10n.bookmarks,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: context.isDarkMode ? Colors.black : Colors.white,
                     fontWeight: FontWeight.w600,
@@ -69,8 +71,8 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
           children: [
             SizedBox(height: size.height * 0.0125),
             CustomTextField(
-              label: 'Search',
-              hintText: 'Search anime',
+              label: l10n.search,
+              hintText: l10n.searchAnime,
               textEditingController: _emailAddressTextEditingController,
               keyBoard: TextInputType.emailAddress,
               validator: (value) {
@@ -80,9 +82,9 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                   context.read<FetchAnimesCubit>().searchAnime(value),
             ).fancyEntrance(),
             SizedBox(height: size.height * 0.025),
-            const Text(
-              'Anime',
-              style: TextStyle(
+            Text(
+              l10n.anime,
+              style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: AppSizes.fontSizeLg,
               ),
@@ -98,8 +100,8 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                   loading: LoadingIndicator.new,
                   loaded: (result) {
                     if (result.isEmpty) {
-                      return const Center(
-                        child: Text('No bookmarks yet 😊'),
+                      return Center(
+                        child: Text(l10n.noBookmarksYet),
                       );
                     }
 

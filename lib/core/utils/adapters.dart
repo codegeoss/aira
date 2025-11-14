@@ -56,3 +56,18 @@ class ThemeAdapter extends TypeAdapter<UserTheme> {
     writer.writeInt(obj.index);
   }
 }
+
+class LanguageAdapter extends TypeAdapter<Language> {
+  @override
+  final typeId = 4;
+
+  @override
+  Language read(BinaryReader reader) {
+    return Language.values[reader.readInt()];
+  }
+
+  @override
+  void write(BinaryWriter writer, Language obj) {
+    writer.writeInt(obj.index);
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,6 +46,7 @@ class _PersonalRegistrationScreenState
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -53,7 +55,7 @@ class _PersonalRegistrationScreenState
           children: [
             const Spacer(),
             Text(
-              'Welcome!',
+              l10n.welcome,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
@@ -61,7 +63,7 @@ class _PersonalRegistrationScreenState
               ),
             ),
             Text(
-              "Let's log you in",
+              l10n.letsLogYouIn,
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 color: context.isDarkMode ? Colors.black : Colors.white,
@@ -90,7 +92,7 @@ class _PersonalRegistrationScreenState
               ).fancyEntrance(),
               SizedBox(height: size.height * 0.025),
               Text(
-                'Personal details',
+                l10n.personalDetails,
                 style: AppStyles.kTextFieldLabelStyle.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -100,7 +102,7 @@ class _PersonalRegistrationScreenState
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 70),
                 child: Text(
-                  'Input your personal details to complete registration',
+                  l10n.inputYourPersonalDetails,
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColors.customGrey,
@@ -109,25 +111,25 @@ class _PersonalRegistrationScreenState
               ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
-                hintText: 'Enter username',
-                label: 'Username*',
+                hintText: l10n.enterUsername,
+                label: l10n.username,
                 textEditingController: _usernameTextEditingController,
                 keyBoard: TextInputType.text,
                 validator: InputValidation.validateName,
               ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.03),
               CustomTextField(
-                label: 'Email address*',
-                hintText: 'Enter email address',
+                label: l10n.emailAddress,
+                hintText: l10n.enterEmail,
                 keyBoard: TextInputType.emailAddress,
                 textCapitalization: TextCapitalization.none,
                 textInputAction: TextInputAction.done,
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
-                    return 'Input email address';
+                    return l10n.inputEmail;
                   } else if (!InputValidation.validateEmail(value)) {
-                    return 'Input a valid email address';
+                    return l10n.inputValidEmail;
                   }
                   return null;
                 },
@@ -154,7 +156,7 @@ class _PersonalRegistrationScreenState
                         }
                       },
                 child: Text(
-                  'Next',
+                  l10n.next,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color:
                         _usernameTextEditingController.text.isEmpty &&
@@ -171,7 +173,7 @@ class _PersonalRegistrationScreenState
                 alignment: Alignment.center,
                 child: Text.rich(
                   TextSpan(
-                    text: 'Already have an account? ',
+                    text: l10n.alreadyHaveAnAccount,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.customGrey,
@@ -179,7 +181,7 @@ class _PersonalRegistrationScreenState
                     ),
                     children: <TextSpan>[
                       TextSpan(
-                        text: 'Login',
+                        text: l10n.login,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,

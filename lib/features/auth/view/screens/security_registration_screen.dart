@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,6 +46,7 @@ class _SecurityRegistrationScreenState
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -53,7 +55,7 @@ class _SecurityRegistrationScreenState
           children: [
             const Spacer(),
             Text(
-              'Welcome!',
+              l10n.welcome,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
@@ -61,7 +63,7 @@ class _SecurityRegistrationScreenState
               ),
             ),
             Text(
-              "Let's log you in",
+              l10n.letsLogYouIn,
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 color: Colors.white,
@@ -88,7 +90,7 @@ class _SecurityRegistrationScreenState
               ).fancyEntrance(),
               SizedBox(height: size.height * 0.025),
               Text(
-                'Security details',
+                l10n.securityDetails,
                 style: AppStyles.kTextFieldLabelStyle.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -98,7 +100,7 @@ class _SecurityRegistrationScreenState
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 70),
                 child: Text(
-                  'Input your security details to complete registration',
+                  l10n.inputYourSecurityDetails,
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColors.customGrey,
@@ -110,9 +112,9 @@ class _SecurityRegistrationScreenState
                 textEditingController: _passwordTextEditingController,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
-                    return 'Input password';
+                    return l10n.inputPassword;
                   } else if (!_isStrong) {
-                    return 'Password does not meet requirements';
+                    return l10n.passwordDoesNotMeetRequirements;
                   }
                   return null;
                 },
@@ -134,17 +136,17 @@ class _SecurityRegistrationScreenState
                           color: AppColors.customGrey,
                         ),
                 ),
-                label: 'Password',
-                hintText: 'Enter password',
+                label: l10n.password,
+                hintText: l10n.enterPassword,
               ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.03),
               CustomTextField(
                 validator: (value) {
                   if (value!.trim().isEmpty) {
-                    return 'Input confirm password';
+                    return l10n.inputConfirmPassword;
                   } else if (value.trim() !=
                       _passwordTextEditingController.text) {
-                    return 'Password does not match';
+                    return l10n.passwordDoesNotMatch;
                   }
                   return null;
                 },
@@ -165,8 +167,8 @@ class _SecurityRegistrationScreenState
                           color: AppColors.customGrey,
                         ),
                 ),
-                label: 'Confirm Password',
-                hintText: 'Re-enter password',
+                label: l10n.confirmPassword,
+                hintText: l10n.reenterPassword,
               ).fancyEntrance(index: 4),
               SizedBox(height: size.height * 0.04),
               BlocConsumer<RegisterUserCubit, RegisterUserState>(
@@ -183,7 +185,7 @@ class _SecurityRegistrationScreenState
                       } else {
                         NotificationHelper.showToast(
                           context,
-                          message: 'Something went wrong. Try again later',
+                          message: l10n.somethingWentWrong,
                         );
                       }
                     },
@@ -211,7 +213,7 @@ class _SecurityRegistrationScreenState
                     child: state.maybeWhen(
                       loading: LoadingIndicator.new,
                       orElse: () => Text(
-                        'Register',
+                        l10n.register,
                         style: AppStyles.kTextFieldLabelStyle.copyWith(
                           color:
                               _passwordTextEditingController.text.isEmpty &&
@@ -231,14 +233,14 @@ class _SecurityRegistrationScreenState
                 alignment: Alignment.center,
                 child: Text.rich(
                   TextSpan(
-                    text: 'Already have an account? ',
+                    text: l10n.alreadyHaveAnAccount,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.customGrey,
                     ),
                     children: <TextSpan>[
                       TextSpan(
-                        text: 'Login',
+                        text: l10n.login,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,

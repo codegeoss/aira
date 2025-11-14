@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:aira/versioning/build_version.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,25 +8,13 @@ import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:pull_down_button/pull_down_button.dart';
 
-class MoreScreen extends StatefulWidget {
-  const MoreScreen({
-    super.key,
-  });
-
-  @override
-  State<MoreScreen> createState() => _MoreScreenState();
-}
-
-class _MoreScreenState extends State<MoreScreen> {
-  @override
-  void initState() {
-    context.read<SwitchThemeCubit>().retrieveTheme();
-    super.initState();
-  }
+class MoreScreen extends StatelessWidget {
+  const MoreScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -34,7 +23,7 @@ class _MoreScreenState extends State<MoreScreen> {
           children: [
             const Spacer(),
             Text(
-              'More',
+              l10n.more,
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
                 color: context.isDarkMode ? Colors.black : Colors.white,
                 fontWeight: FontWeight.w600,
@@ -111,7 +100,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 Icons.bookmark_border_outlined,
                 size: 30,
               ),
-              title: 'Bookmarks',
+              title: l10n.bookmarks,
               trailing: const Icon(
                 Icons.arrow_forward_ios_rounded,
                 size: 20,
@@ -128,7 +117,7 @@ class _MoreScreenState extends State<MoreScreen> {
                       onTap: () => showPullDownMenu(
                         context: context,
                         position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.3),
+                          center: Offset(size.width / 1, size.width / 1.25),
                           width: 0,
                           height: 0,
                         ),
@@ -139,7 +128,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                   UserTheme.light,
                                 ),
                             selected: theme == UserTheme.light,
-                            title: 'Light Mode',
+                            title: l10n.lightMode,
                             icon: Icons.light_mode_outlined,
                           ),
                           PullDownMenuItem.selectable(
@@ -148,7 +137,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                   UserTheme.dark,
                                 ),
                             selected: theme == UserTheme.dark,
-                            title: 'Dark Mode',
+                            title: l10n.darkMode,
                             icon: Icons.dark_mode_outlined,
                           ),
                         ],
@@ -157,7 +146,7 @@ class _MoreScreenState extends State<MoreScreen> {
                         Icons.invert_colors_on_outlined,
                         size: 30,
                       ),
-                      title: 'Theme',
+                      title: l10n.theme,
                       trailing: const Icon(
                         Icons.arrow_forward_ios_rounded,
                         size: 20,
@@ -167,17 +156,53 @@ class _MoreScreenState extends State<MoreScreen> {
                 );
               },
             ).fancyEntrance(index: 2),
-            MenuOption(
-              onTap: () {},
-              leading: const Icon(
-                Icons.language_outlined,
-                size: 30,
-              ),
-              title: 'Language',
-              trailing: const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 20,
-              ),
+            BlocBuilder<ChangeLanguageCubit, ChangeLanguageState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  orElse: SizedBox.shrink,
+                  loaded: (result) {
+                    final language = result ?? Language.english;
+
+                    return MenuOption(
+                      onTap: () => showPullDownMenu(
+                        context: context,
+                        position: Rect.fromCenter(
+                          center: Offset(size.width / 1, size.width / 1.025),
+                          width: 0,
+                          height: 0,
+                        ),
+                        items: [
+                          PullDownMenuItem.selectable(
+                            onTap: () => context
+                                .read<ChangeLanguageCubit>()
+                                .changeLanguage(Language.english),
+                            selected: language == Language.english,
+                            title: l10n.english,
+                            icon: Icons.translate_outlined,
+                          ),
+                          PullDownMenuItem.selectable(
+                            onTap: () => context
+                                .read<ChangeLanguageCubit>()
+                                .changeLanguage(Language.swahili),
+                            selected: language == Language.swahili,
+                            title: l10n.swahili,
+                            icon: Icons.translate_outlined,
+                          ),
+                        ],
+                      ),
+                      leading: const Icon(
+                        Icons.language_outlined,
+                        size: 30,
+                      ),
+                      title: l10n.language,
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 20,
+                      ),
+                    );
+                  },
+                );
+              },
             ).fancyEntrance(index: 3),
             MenuOption(
               onTap: () {},
@@ -185,7 +210,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 Icons.link_outlined,
                 size: 30,
               ),
-              title: 'Privacy Policy',
+              title: l10n.privacyPolicy,
               trailing: const Icon(
                 Icons.arrow_forward_ios_rounded,
                 size: 20,
@@ -205,14 +230,14 @@ class _MoreScreenState extends State<MoreScreen> {
                 Icons.logout_outlined,
                 size: 30,
               ),
-              title: 'Logout',
+              title: l10n.logout,
             ).fancyEntrance(index: 5),
             SizedBox(
               height: size.height * 0.04,
             ),
-            const Text(
-              'Version $packageVersion',
-              style: TextStyle(
+            Text(
+              '${l10n.version} $packageVersion',
+              style: const TextStyle(
                 color: AppColors.customIndigo,
                 fontSize: 15,
               ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -35,6 +36,7 @@ class _LogoutDialogState extends State<LogoutDialog> {
   Widget build(BuildContext context) {
     radius = getApproxCornerRadius(context);
     final vp = MediaQuery.viewPaddingOf(context).bottom;
+    final l10n = context.l10n;
     return Material(
       type: MaterialType.transparency,
       child: Container(
@@ -65,14 +67,14 @@ class _LogoutDialogState extends State<LogoutDialog> {
             ).fancyEntrance(),
             const SizedBox(height: 16),
             Text(
-              'Logout',
+              l10n.logout,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ).fancyEntrance(index: 1),
             const SizedBox(height: 8),
             Text(
-              'Are you sure you want to logout?',
+              l10n.areYouSureYouWantToLogout,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
             ).fancyEntrance(index: 2),
@@ -84,9 +86,9 @@ class _LogoutDialogState extends State<LogoutDialog> {
                     onPressed: () => GoRouter.of(context).pop(),
                     color: Colors.transparent,
                     borderColor: AppColors.customGrey,
-                    child: const Text(
-                      'Cancel',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.cancel,
+                      style: const TextStyle(
                         color: AppColors.customIndigo,
                         fontSize: AppSizes.fontSizeMd,
                       ),
@@ -122,9 +124,9 @@ class _LogoutDialogState extends State<LogoutDialog> {
                         color: AppColors.error,
                         child: state.maybeWhen(
                           loading: LoadingIndicator.new,
-                          orElse: () => const Text(
-                            'Logout',
-                            style: TextStyle(
+                          orElse: () => Text(
+                            l10n.logout,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: AppSizes.fontSizeMd,
                             ),

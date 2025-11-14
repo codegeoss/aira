@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +32,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       floatingActionButton: SizedBox(
         height: 75,
@@ -120,7 +122,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                                 ),
                                 title: Text(
-                                  'Hello,',
+                                  '${l10n.hello},',
                                   softWrap: true,
                                   style:
                                       Theme.of(
@@ -137,7 +139,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                         return state.maybeWhen(
                                           orElse: SizedBox.shrink,
                                           loading: () => Text(
-                                            'Loading...',
+                                            l10n.loading,
                                             style: TextStyle(
                                               color: context.isDarkMode
                                                   ? Colors.black
@@ -257,12 +259,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Padding(
-                                  padding: EdgeInsets.fromLTRB(10, 20, 30, 0),
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    10,
+                                    20,
+                                    30,
+                                    0,
+                                  ),
                                   child: Text(
-                                    'Upgrade to premium to unlock '
-                                    'more\nfeatures!',
-                                    style: TextStyle(
+                                    l10n.upgradeToPremium,
+                                    style: const TextStyle(
                                       color: Colors.black,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w500,
@@ -281,11 +287,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                                   child: GestureDetector(
                                     onTap: () {},
-                                    child: const Text(
-                                      'View premium features',
+                                    child: Text(
+                                      l10n.viewPremiumFeatures,
                                       maxLines: 2,
                                       softWrap: false,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         decoration: TextDecoration.underline,
                                         decorationColor: Colors.orange,
                                         color: Colors.orange,
@@ -325,9 +331,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               AppSizes.cardRadiusSm,
                             ),
                           ),
-                          child: const Text(
-                            'All Time',
-                            style: TextStyle(
+                          child: Text(
+                            l10n.allTime,
+                            style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                               color: AppColors.white,
@@ -364,7 +370,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             ),
                                             displayText:
                                                 result?.totalSearches ?? 0,
-                                            title: 'Total Searches',
+                                            title: l10n.totalSearches,
                                           ),
                                           DashboardCard(
                                             bgColor:
@@ -378,7 +384,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             ),
                                             displayText:
                                                 result?.searchesFailed ?? 0,
-                                            title: 'Searches Failed',
+                                            title: l10n.searchesFailed,
                                           ),
                                           DashboardCard(
                                             bgColor: AppColors.containerGreenbg,
@@ -391,7 +397,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             iconPath: '',
                                             displayText:
                                                 result?.searchesPassed ?? 0,
-                                            title: 'Searches Passed',
+                                            title: l10n.searchesPassed,
                                           ),
                                         ],
                                       ),

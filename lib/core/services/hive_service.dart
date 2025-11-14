@@ -13,6 +13,8 @@ abstract class HiveService {
   List<TraceMoeResultDto>? retrieveAnime();
   void persistTheme(UserTheme theme);
   UserTheme? retrieveTheme();
+  void persistLanguage(Language language);
+  Language? retrieveLanguage();
   void clearBox();
 }
 
@@ -40,7 +42,8 @@ class HiveServiceImplementation implements HiveService {
     Hive
       ..registerAdapter(UserDetailsAdapter())
       ..registerAdapter(TraceMoeAdapter())
-      ..registerAdapter(ThemeAdapter());
+      ..registerAdapter(ThemeAdapter())
+      ..registerAdapter(LanguageAdapter());
 
     await Hive.openBox<dynamic>(
       AiraConfig.instance!.values.hiveBoxKey,
@@ -101,5 +104,20 @@ class HiveServiceImplementation implements HiveService {
     final theme = box.get('theme') as UserTheme?;
     if (theme == null) return null;
     return theme;
+  }
+
+  @override
+  void persistLanguage(Language language) {
+    Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).put('language', language);
+  }
+
+  @override
+  Language? retrieveLanguage() {
+    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
+    final language = box.get('language') as Language?;
+    if (language == null) return null;
+    return language;
   }
 }

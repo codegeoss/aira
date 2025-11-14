@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -26,6 +27,7 @@ class _LandingScreenState extends State<LandingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       // extendBody: true,
       body: IndexedStack(
@@ -33,14 +35,14 @@ class _LandingScreenState extends State<LandingScreen> {
         children: _pages,
       ),
       bottomNavigationBar: FloatingBlurNavBar(
-        items: const [
+        items: [
           FloatingBlurNavBarItem(
             icon: Icons.dashboard,
-            title: 'Dashboard',
+            title: l10n.dashboard,
           ),
           FloatingBlurNavBarItem(
             icon: FontAwesomeIcons.linesLeaning,
-            title: 'More',
+            title: l10n.more,
           ),
         ],
         currentIndex: _selectedIndex,
