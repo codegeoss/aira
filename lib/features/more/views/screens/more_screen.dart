@@ -117,7 +117,7 @@ class MoreScreen extends StatelessWidget {
                       onTap: () => showPullDownMenu(
                         context: context,
                         position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.3),
+                          center: Offset(size.width / 1, size.width / 1.25),
                           width: 0,
                           height: 0,
                         ),
@@ -167,7 +167,7 @@ class MoreScreen extends StatelessWidget {
                       onTap: () => showPullDownMenu(
                         context: context,
                         position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.3),
+                          center: Offset(size.width / 1, size.width / 1.025),
                           width: 0,
                           height: 0,
                         ),
