@@ -186,4 +186,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchesPassed => 'Searches Passed';
+
+  @override
+  String get unknownTitle => 'Unknown Title';
+
+  @override
+  String get noDescriptionAvailable => 'No description available.';
+
+  @override
+  String get unknownStatus => 'Unknown';
+
+  @override
+  String get watchNow => 'Watch Now';
+
+  @override
+  String get animeAddedToBookmarks => 'Anime added to bookmarks';
+
+  @override
+  String get animeCouldNotBeAdded => 'Anime could not be added';
+
+  @override
+  String get characters => 'Characters';
+
+  @override
+  String get creators => 'Creators';
+
+  @override
+  String get episode => 'Episode';
 }

@@ -441,6 +441,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searches Passed'**
   String get searchesPassed;
+
+  /// No description provided for @unknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Title'**
+  String get unknownTitle;
+
+  /// No description provided for @noDescriptionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No description available.'**
+  String get noDescriptionAvailable;
+
+  /// No description provided for @unknownStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknownStatus;
+
+  /// No description provided for @watchNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Now'**
+  String get watchNow;
+
+  /// No description provided for @animeAddedToBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Anime added to bookmarks'**
+  String get animeAddedToBookmarks;
+
+  /// No description provided for @animeCouldNotBeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Anime could not be added'**
+  String get animeCouldNotBeAdded;
+
+  /// No description provided for @characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get characters;
+
+  /// No description provided for @creators.
+  ///
+  /// In en, this message translates to:
+  /// **'Creators'**
+  String get creators;
+
+  /// No description provided for @episode.
+  ///
+  /// In en, this message translates to:
+  /// **'Episode'**
+  String get episode;
 }
 
 class _AppLocalizationsDelegate

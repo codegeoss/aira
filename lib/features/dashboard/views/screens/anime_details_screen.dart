@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -25,11 +26,12 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text(
-          'Search',
+          l10n.search,
           style: TextStyle(
             color: context.isDarkMode ? Colors.black87 : Colors.white70,
           ),
@@ -99,10 +101,10 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                   media.title.english ??
                   media.title.romaji ??
                   media.title.native ??
-                  'Unknown Title';
+                  l10n.unknownTitle;
               final description =
-                  media.description?.parseDesc() ?? 'No description available.';
-              final status = media.status ?? 'Unknown';
+                  media.description?.parseDesc() ?? l10n.noDescriptionAvailable;
+              final status = media.status ?? l10n.unknownStatus;
               final characters = media.characters?.edges ?? [];
               final creators = media.staff?.edges ?? [];
 
@@ -184,7 +186,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                       : Colors.white,
                                 ),
                                 label: Text(
-                                  'Watch Now',
+                                  l10n.watchNow,
                                   style: TextStyle(
                                     color: context.isDarkMode
                                         ? Colors.black
@@ -210,13 +212,13 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                       if (result.isSaved) {
                                         NotificationHelper.showToast(
                                           context,
-                                          message: 'Anime added to bookmarks',
+                                          message: l10n.animeAddedToBookmarks,
                                           type: ToastificationType.info,
                                         );
                                       } else {
                                         NotificationHelper.showToast(
                                           context,
-                                          message: 'Anime could not be added',
+                                          message: l10n.animeCouldNotBeAdded,
                                         );
                                       }
                                     },
@@ -280,7 +282,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                           const SizedBox(height: 24),
                           if (characters.isNotEmpty) ...[
                             Text(
-                              'Characters',
+                              l10n.characters,
                               style: GoogleFonts.poppins(
                                 color: context.isDarkMode
                                     ? Colors.black
@@ -308,7 +310,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
 
                           if (creators.isNotEmpty) ...[
                             Text(
-                              'Creators',
+                              l10n.creators,
                               style: GoogleFonts.poppins(
                                 color: context.isDarkMode
                                     ? Colors.black
@@ -335,7 +337,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                           ],
                           const SizedBox(height: 24),
                           Text(
-                            'Episode',
+                            l10n.episode,
                             style: GoogleFonts.poppins(
                               color: context.isDarkMode
                                   ? Colors.black

@@ -61,6 +61,15 @@
     "upgradeToPremium": "Upgrade to premium to unlock more\nfeatures!",
     "totalSearches": "Total Searches",
     "searchesFailed": "Searches Failed",
-    "searchesPassed": "Searches Passed"
+    "searchesPassed": "Searches Passed",
+    "unknownTitle": "Unknown Title",
+    "noDescriptionAvailable": "No description available.",
+    "unknownStatus": "Unknown",
+    "watchNow": "Watch Now",
+    "animeAddedToBookmarks": "Anime added to bookmarks",
+    "animeCouldNotBeAdded": "Anime could not be added",
+    "characters": "Characters",
+    "creators": "Creators",
+    "episode": "Episode"
 
 }
