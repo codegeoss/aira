@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class EpisodeCard extends StatefulWidget {
@@ -31,6 +32,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () => _showVideoOverlay(context),
       child: Container(
@@ -65,7 +67,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
             const SizedBox(width: 16),
             Expanded(
               child: Text(
-                'From ${widget.media.from.toMmSs()} min → '
+                '${l10n.from} ${widget.media.from.toMmSs()} min → '
                 '${widget.media.to.toMmSs()} min',
                 style: TextStyle(
                   color: context.isDarkMode ? Colors.black87 : Colors.white70,

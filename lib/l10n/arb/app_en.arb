@@ -70,6 +70,12 @@
     "animeCouldNotBeAdded": "Anime could not be added",
     "characters": "Characters",
     "creators": "Creators",
-    "episode": "Episode"
-
+    "episode": "Episode",
+    "scans": "SCANS",
+    "from": "From",
+    "scanActions": "Scan Actions",
+    "takeAPhoto": "Take a Photo",
+    "pickFromGallery": "Pick from Gallery",
+    "useYourPhoneCameraToTakeAPicture": "Use your phone camera to take a picture",
+    "selectAnImageFromYourDevice": "Select an image from your device"
 }

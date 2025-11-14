@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -52,6 +53,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
     final size = MediaQuery.sizeOf(context);
     radius = getApproxCornerRadius(context);
     final vp = MediaQuery.viewPaddingOf(context).bottom;
+    final l10n = context.l10n;
     return Material(
       type: MaterialType.transparency,
       child: Container(
@@ -71,9 +73,9 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Scan actions',
-                  style: TextStyle(
+                Text(
+                  l10n.scanActions,
+                  style: const TextStyle(
                     fontSize: 16,
                   ),
                 ),
@@ -107,15 +109,15 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               },
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.camera_alt_outlined),
-              title: const Text(
-                'Take a Photo',
-                style: TextStyle(
+              title: Text(
+                l10n.takeAPhoto,
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              subtitle: const Text(
-                'Use your phone camera to take a picture',
-                style: TextStyle(
+              subtitle: Text(
+                l10n.useYourPhoneCameraToTakeAPicture,
+                style: const TextStyle(
                   color: AppColors.customGrey,
                   fontSize: 12,
                 ),
@@ -147,15 +149,15 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               },
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text(
-                'Pick from Gallery',
-                style: TextStyle(
+              title: Text(
+                l10n.pickFromGallery,
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              subtitle: const Text(
-                'Select an image from your device',
-                style: TextStyle(
+              subtitle: Text(
+                l10n.selectAnImageFromYourDevice,
+                style: const TextStyle(
                   color: AppColors.customGrey,
                   fontSize: 12,
                 ),

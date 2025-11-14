@@ -213,4 +213,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get episode => 'Episode';
+
+  @override
+  String get scans => 'SCANS';
+
+  @override
+  String get from => 'From';
+
+  @override
+  String get scanActions => 'Scan Actions';
+
+  @override
+  String get takeAPhoto => 'Take a Photo';
+
+  @override
+  String get pickFromGallery => 'Pick from Gallery';
+
+  @override
+  String get useYourPhoneCameraToTakeAPicture =>
+      'Use your phone camera to take a picture';
+
+  @override
+  String get selectAnImageFromYourDevice => 'Select an image from your device';
 }

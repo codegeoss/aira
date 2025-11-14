@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,6 +17,7 @@ class _SearchCardState extends State<SearchCard> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () => GoRouter.of(context).pushNamed(
         AppRouter.animeDetailsRoute,
@@ -83,7 +85,7 @@ class _SearchCardState extends State<SearchCard> {
                           ),
                           child: Center(
                             child: Text(
-                              'Episode: ${widget.media.episode!.value}',
+                              '${l10n.episode}: ${widget.media.episode!.value}',
                               style:
                                   Theme.of(
                                     context,

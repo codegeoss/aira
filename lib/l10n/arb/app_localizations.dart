@@ -495,6 +495,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Episode'**
   String get episode;
+
+  /// No description provided for @scans.
+  ///
+  /// In en, this message translates to:
+  /// **'SCANS'**
+  String get scans;
+
+  /// No description provided for @from.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get from;
+
+  /// No description provided for @scanActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Actions'**
+  String get scanActions;
+
+  /// No description provided for @takeAPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a Photo'**
+  String get takeAPhoto;
+
+  /// No description provided for @pickFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from Gallery'**
+  String get pickFromGallery;
+
+  /// No description provided for @useYourPhoneCameraToTakeAPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your phone camera to take a picture'**
+  String get useYourPhoneCameraToTakeAPicture;
+
+  /// No description provided for @selectAnImageFromYourDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an image from your device'**
+  String get selectAnImageFromYourDevice;
 }
 
 class _AppLocalizationsDelegate

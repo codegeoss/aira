@@ -1,4 +1,5 @@
 import 'package:aira/core/core.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class DashboardCard extends StatelessWidget {
@@ -22,6 +23,7 @@ class DashboardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       height: 172,
@@ -55,11 +57,11 @@ class DashboardCard extends StatelessWidget {
             ),
           ),
           // Display Text
-          const Padding(
-            padding: EdgeInsets.fromLTRB(10, 15, 0, 0),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 15, 0, 0),
             child: Text(
-              'SCANS',
-              style: TextStyle(
+              l10n.scans,
+              style: const TextStyle(
                 color: Colors.black,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
