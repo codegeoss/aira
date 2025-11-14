@@ -235,4 +235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAnImageFromYourDevice => 'Select an image from your device';
+
+  @override
+  String get dashboard => 'Dashboard';
 }

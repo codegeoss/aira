@@ -77,5 +77,6 @@
     "takeAPhoto": "Take a Photo",
     "pickFromGallery": "Pick from Gallery",
     "useYourPhoneCameraToTakeAPicture": "Use your phone camera to take a picture",
-    "selectAnImageFromYourDevice": "Select an image from your device"
+    "selectAnImageFromYourDevice": "Select an image from your device",
+    "dashboard": "Dashboard"
 }
