@@ -46,5 +46,10 @@
     "lightMode": "Light Mode",
     "darkMode": "Dark Mode",
     "english": "English",
-    "swahili": "Swahili"
+    "swahili": "Swahili",
+
+    "search": "Search",
+    "anime": "Anime",
+    "searchAnime": "Search anime",
+    "noBookmarksYet": "No bookmarks yet 😊"
 }

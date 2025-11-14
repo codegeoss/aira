@@ -357,6 +357,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swahili'**
   String get swahili;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @anime.
+  ///
+  /// In en, this message translates to:
+  /// **'Anime'**
+  String get anime;
+
+  /// No description provided for @searchAnime.
+  ///
+  /// In en, this message translates to:
+  /// **'Search anime'**
+  String get searchAnime;
+
+  /// No description provided for @noBookmarksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet 😊'**
+  String get noBookmarksYet;
 }
 
 class _AppLocalizationsDelegate

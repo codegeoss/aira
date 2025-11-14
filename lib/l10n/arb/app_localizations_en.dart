@@ -144,4 +144,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swahili => 'Swahili';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get anime => 'Anime';
+
+  @override
+  String get searchAnime => 'Search anime';
+
+  @override
+  String get noBookmarksYet => 'No bookmarks yet 😊';
 }
