@@ -72,5 +72,9 @@ class Singletons {
       create: (context) =>
           SwitchThemeCubit(hiveService: locator<HiveService>()),
     ),
+    BlocProvider<ChangeLanguageCubit>(
+      create: (context) =>
+          ChangeLanguageCubit(hiveService: locator<HiveService>()),
+    ),
   ];
 }
