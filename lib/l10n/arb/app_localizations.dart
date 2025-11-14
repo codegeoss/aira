@@ -243,6 +243,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account? '**
   String get alreadyHaveAnAccount;
+
+  /// No description provided for @securityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Security details'**
+  String get securityDetails;
+
+  /// No description provided for @inputYourSecurityDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Input your security details to complete registration'**
+  String get inputYourSecurityDetails;
+
+  /// No description provided for @passwordDoesNotMeetRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Password does not meet requirements'**
+  String get passwordDoesNotMeetRequirements;
+
+  /// No description provided for @passwordDoesNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Password does not match'**
+  String get passwordDoesNotMatch;
+
+  /// No description provided for @inputConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Input confirm password'**
+  String get inputConfirmPassword;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password*'**
+  String get confirmPassword;
+
+  /// No description provided for @reenterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter password'**
+  String get reenterPassword;
 }
 
 class _AppLocalizationsDelegate

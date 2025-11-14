@@ -25,5 +25,12 @@
     "enterUsername": "Enter username",
     "inputYourPersonalDetails": "Input your personal details to complete registration",
     "next": "Next",
-    "alreadyHaveAnAccount": "Already have an account? "
+    "alreadyHaveAnAccount": "Already have an account? ",
+    "securityDetails": "Security details",
+    "inputYourSecurityDetails": "Input your security details to complete registration",
+    "passwordDoesNotMeetRequirements": "Password does not meet requirements",
+    "passwordDoesNotMatch": "Password does not match",
+    "inputConfirmPassword": "Input confirm password",
+    "confirmPassword": "Confirm Password*",
+    "reenterPassword": "Re-enter password"
 }

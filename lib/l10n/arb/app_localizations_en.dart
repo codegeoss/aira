@@ -84,4 +84,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alreadyHaveAnAccount => 'Already have an account? ';
+
+  @override
+  String get securityDetails => 'Security details';
+
+  @override
+  String get inputYourSecurityDetails =>
+      'Input your security details to complete registration';
+
+  @override
+  String get passwordDoesNotMeetRequirements =>
+      'Password does not meet requirements';
+
+  @override
+  String get passwordDoesNotMatch => 'Password does not match';
+
+  @override
+  String get inputConfirmPassword => 'Input confirm password';
+
+  @override
+  String get confirmPassword => 'Confirm Password*';
+
+  @override
+  String get reenterPassword => 'Re-enter password';
 }
