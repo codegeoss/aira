@@ -65,4 +65,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get somethingWentWrong => 'Something went wrong. Try again later';
+
+  @override
+  String get personalDetails => 'Personal details';
+
+  @override
+  String get username => 'Username*';
+
+  @override
+  String get enterUsername => 'Enter username';
+
+  @override
+  String get inputYourPersonalDetails =>
+      'Input your personal details to complete registration';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get alreadyHaveAnAccount => 'Already have an account? ';
 }

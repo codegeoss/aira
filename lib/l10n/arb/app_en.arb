@@ -19,5 +19,11 @@
     "enterPassword": "Enter password",
     "forgotPassword": "Forgot password",
     "login": "Login",
-    "somethingWentWrong": "Something went wrong. Try again later"
+    "somethingWentWrong": "Something went wrong. Try again later",
+    "personalDetails": "Personal details",
+    "username": "Username*",
+    "enterUsername": "Enter username",
+    "inputYourPersonalDetails": "Input your personal details to complete registration",
+    "next": "Next",
+    "alreadyHaveAnAccount": "Already have an account? "
 }

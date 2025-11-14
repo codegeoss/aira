@@ -174,7 +174,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 alignment: Alignment.center,
                 child: Text.rich(
                   TextSpan(
-                    text: '${l10n.dontHaveAnAccount} ',
+                    text: l10n.dontHaveAnAccount,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.customGrey,
