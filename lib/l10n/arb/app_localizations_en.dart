@@ -111,4 +111,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wellSendAValidationLinkToThisEmail =>
       'We\'ll send a validation link to this email';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get lightMode => 'Light Mode';
+
+  @override
+  String get darkMode => 'Dark Mode';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get swahili => 'Swahili';
 }

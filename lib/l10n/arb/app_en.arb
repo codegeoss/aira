@@ -34,5 +34,17 @@
     "confirmPassword": "Confirm Password*",
     "reenterPassword": "Re-enter password",
     "forgotPassword": "Forgot password",
-    "wellSendAValidationLinkToThisEmail": "We'll send a validation link to this email"
+    "wellSendAValidationLinkToThisEmail": "We'll send a validation link to this email",
+
+    "more": "More",
+    "bookmarks": "Bookmarks",
+    "theme": "Theme",
+    "language": "Language",
+    "privacyPolicy": "Privacy Policy",
+    "version": "Version",
+    "logout": "Logout",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
+    "english": "English",
+    "swahili": "Swahili"
 }
