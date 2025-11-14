@@ -285,6 +285,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Re-enter password'**
   String get reenterPassword;
+
+  /// No description provided for @wellSendAValidationLinkToThisEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a validation link to this email'**
+  String get wellSendAValidationLinkToThisEmail;
 }
 
 class _AppLocalizationsDelegate

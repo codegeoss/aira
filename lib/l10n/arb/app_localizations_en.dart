@@ -107,4 +107,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reenterPassword => 'Re-enter password';
+
+  @override
+  String get wellSendAValidationLinkToThisEmail =>
+      'We\'ll send a validation link to this email';
 }

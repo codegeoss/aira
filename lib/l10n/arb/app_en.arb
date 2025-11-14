@@ -32,5 +32,7 @@
     "passwordDoesNotMatch": "Password does not match",
     "inputConfirmPassword": "Input confirm password",
     "confirmPassword": "Confirm Password*",
-    "reenterPassword": "Re-enter password"
+    "reenterPassword": "Re-enter password",
+    "forgotPassword": "Forgot password",
+    "wellSendAValidationLinkToThisEmail": "We'll send a validation link to this email"
 }

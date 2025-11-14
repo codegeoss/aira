@@ -1,5 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,6 +32,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -50,7 +52,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   width: 20,
                 ),
                 Text(
-                  'Forgot password',
+                  l10n.forgotPassword,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 24,
@@ -71,7 +73,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             children: [
               SizedBox(height: size.height * 0.025),
               Text(
-                'Forgot password',
+                l10n.forgotPassword,
                 style: AppStyles.kTextFieldLabelStyle.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -81,7 +83,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 80),
                 child: Text(
-                  "We'll send a validation link to this email",
+                  l10n.wellSendAValidationLinkToThisEmail,
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColors.customGrey,
@@ -90,15 +92,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               SizedBox(height: size.height * 0.04),
               CustomTextField(
-                label: 'Email address*',
-                hintText: 'Enter email address',
+                label: l10n.emailAddress,
+                hintText: l10n.enterEmail,
                 textEditingController: _emailAddressTextEditingController,
                 keyBoard: TextInputType.emailAddress,
                 validator: (value) {
                   if (value!.trim().isEmpty) {
-                    return 'Input email address';
+                    return l10n.inputEmail;
                   } else if (!InputValidation.validateEmail(value)) {
-                    return 'Input a valid email address';
+                    return l10n.inputValidEmail;
                   }
                   return null;
                 },
@@ -114,7 +116,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         if (_formKey.currentState!.validate()) {}
                       },
                 child: Text(
-                  'Proceed',
+                  l10n.proceed,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: _emailAddressTextEditingController.text.isEmpty
                         ? AppColors.customGrey
