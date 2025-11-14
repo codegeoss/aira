@@ -15,6 +15,7 @@ class _AppState extends State<App> {
   @override
   void initState() {
     context.read<SwitchThemeCubit>().retrieveTheme();
+    context.read<ChangeLanguageCubit>().retrieveLanguage();
     super.initState();
   }
 
@@ -29,21 +30,30 @@ class _AppState extends State<App> {
           FocusManager.instance.primaryFocus?.unfocus();
         }
       },
-      child: BlocBuilder<SwitchThemeCubit, SwitchThemeState>(
-        builder: (context, state) {
-          return MaterialApp.router(
-            theme: state.maybeWhen(
-              orElse: () => AppTheme.lightTheme,
-              loaded: (result) => switch (result) {
-                UserTheme.light => AppTheme.lightTheme,
-                UserTheme.dark => AppTheme.darkTheme,
-                null => AppTheme.lightTheme,
-              },
-            ),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            debugShowCheckedModeBanner: false,
-            routerConfig: locator<AppRouter>().config(),
+      child: BlocBuilder<ChangeLanguageCubit, ChangeLanguageState>(
+        builder: (context, langState) {
+          return BlocBuilder<SwitchThemeCubit, SwitchThemeState>(
+            builder: (context, themeState) {
+              return MaterialApp.router(
+                theme: themeState.maybeWhen(
+                  orElse: () => AppTheme.lightTheme,
+                  loaded: (result) => switch (result) {
+                    UserTheme.light => AppTheme.lightTheme,
+                    UserTheme.dark => AppTheme.darkTheme,
+                    null => AppTheme.lightTheme,
+                  },
+                ),
+                locale: langState.maybeWhen(
+                  orElse: () => Locale(Language.english.toString()),
+                  loaded: (locale) =>
+                      Locale(locale?.toString() ?? Language.english.toString()),
+                ),
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                debugShowCheckedModeBanner: false,
+                routerConfig: locator<AppRouter>().config(),
+              );
+            },
           );
         },
       ),

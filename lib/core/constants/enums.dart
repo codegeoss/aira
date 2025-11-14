@@ -30,4 +30,17 @@ enum TransactionDate {
 
 enum UserTheme { light, dark }
 
-enum Language { english, swahili }
+enum Language {
+  english,
+  swahili;
+
+  @override
+  String toString() {
+    switch (this) {
+      case Language.english:
+        return 'en';
+      case Language.swahili:
+        return 'sw';
+    }
+  }
+}

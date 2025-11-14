@@ -8,21 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:pull_down_button/pull_down_button.dart';
 
-class MoreScreen extends StatefulWidget {
-  const MoreScreen({
-    super.key,
-  });
-
-  @override
-  State<MoreScreen> createState() => _MoreScreenState();
-}
-
-class _MoreScreenState extends State<MoreScreen> {
-  @override
-  void initState() {
-    context.read<SwitchThemeCubit>().retrieveTheme();
-    super.initState();
-  }
+class MoreScreen extends StatelessWidget {
+  const MoreScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -169,17 +156,53 @@ class _MoreScreenState extends State<MoreScreen> {
                 );
               },
             ).fancyEntrance(index: 2),
-            MenuOption(
-              onTap: () {},
-              leading: const Icon(
-                Icons.language_outlined,
-                size: 30,
-              ),
-              title: l10n.language,
-              trailing: const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 20,
-              ),
+            BlocBuilder<ChangeLanguageCubit, ChangeLanguageState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  orElse: SizedBox.shrink,
+                  loaded: (result) {
+                    final language = result ?? Language.english;
+
+                    return MenuOption(
+                      onTap: () => showPullDownMenu(
+                        context: context,
+                        position: Rect.fromCenter(
+                          center: Offset(size.width / 1, size.width / 1.3),
+                          width: 0,
+                          height: 0,
+                        ),
+                        items: [
+                          PullDownMenuItem.selectable(
+                            onTap: () => context
+                                .read<ChangeLanguageCubit>()
+                                .changeLanguage(Language.english),
+                            selected: language == Language.english,
+                            title: l10n.english,
+                            icon: Icons.translate_outlined,
+                          ),
+                          PullDownMenuItem.selectable(
+                            onTap: () => context
+                                .read<ChangeLanguageCubit>()
+                                .changeLanguage(Language.swahili),
+                            selected: language == Language.swahili,
+                            title: l10n.swahili,
+                            icon: Icons.translate_outlined,
+                          ),
+                        ],
+                      ),
+                      leading: const Icon(
+                        Icons.language_outlined,
+                        size: 30,
+                      ),
+                      title: l10n.language,
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 20,
+                      ),
+                    );
+                  },
+                );
+              },
             ).fancyEntrance(index: 3),
             MenuOption(
               onTap: () {},
