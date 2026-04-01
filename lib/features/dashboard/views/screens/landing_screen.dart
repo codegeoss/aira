@@ -2,7 +2,6 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
@@ -41,7 +40,7 @@ class _LandingScreenState extends State<LandingScreen> {
             title: l10n.dashboard,
           ),
           FloatingBlurNavBarItem(
-            icon: FontAwesomeIcons.linesLeaning,
+            icon: Icons.more_horiz_rounded,
             title: l10n.more,
           ),
         ],
