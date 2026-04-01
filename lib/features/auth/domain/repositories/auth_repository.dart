@@ -66,10 +66,9 @@ class AuthRepository {
           .from(profileTable)
           .select('id')
           .eq('email', email)
-          .limit(1)
-          .maybeSingle();
+          .limit(1);
 
-      return userExists != null;
+      return userExists.isNotEmpty;
     } catch (_) {
       rethrow;
     }
