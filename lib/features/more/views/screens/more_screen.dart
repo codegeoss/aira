@@ -1,7 +1,6 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:aira/versioning/build_version.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -236,7 +235,7 @@ class MoreScreen extends StatelessWidget {
               height: size.height * 0.04,
             ),
             Text(
-              '${l10n.version} $packageVersion',
+              '${l10n.version} ${CommonHelper.fetchAppVersion()}',
               style: const TextStyle(
                 color: AppColors.customIndigo,
                 fontSize: 15,
