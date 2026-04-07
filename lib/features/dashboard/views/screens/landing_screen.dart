@@ -40,7 +40,7 @@ class _LandingScreenState extends State<LandingScreen> {
             title: l10n.dashboard,
           ),
           FloatingBlurNavBarItem(
-            icon: Icons.more_horiz_rounded,
+            icon: Icons.line_weight_rounded,
             title: l10n.more,
           ),
         ],
