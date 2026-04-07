@@ -5,7 +5,7 @@ class AuthRepository {
   AuthRepository({required SupabaseClient supabase}) : _supabase = supabase;
 
   late final SupabaseClient _supabase;
-  static const String profileTable = 'profiles';
+  static const String profilesTable = 'profiles';
 
   Future<AuthResponse> signInWithEmailAndPassword({
     required String email,
@@ -36,7 +36,7 @@ class AuthRepository {
 
       if (response.user != null) {
         await _supabase
-            .from(profileTable)
+            .from(profilesTable)
             .insert(
               UserDto(
                 id: response.user!.id,
@@ -63,7 +63,7 @@ class AuthRepository {
   Future<bool> checkUserExists(String email) async {
     try {
       final userExists = await _supabase
-          .from(profileTable)
+          .from(profilesTable)
           .select('id')
           .eq('email', email)
           .limit(1);
