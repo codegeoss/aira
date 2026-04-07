@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
@@ -118,11 +120,15 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                     ),
                     loaded: (result) {
                       if (result.userExists) {
-                        GoRouter.of(context).pushNamed(AppRouter.loginRoute);
+                        unawaited(
+                          GoRouter.of(context).pushNamed(AppRouter.loginRoute),
+                        );
                       } else {
-                        GoRouter.of(context).pushNamed(
-                          AppRouter.personalRegisterRoute,
-                          extra: _emailAddressTextEditingController.text,
+                        unawaited(
+                          GoRouter.of(context).pushNamed(
+                            AppRouter.personalRegisterRoute,
+                            extra: _emailAddressTextEditingController.text,
+                          ),
                         );
                       }
                     },
@@ -199,8 +205,10 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                                         _emailAddressTextEditingController.text,
                                   ),
                                 );
-                            GoRouter.of(context).pushNamed(
-                              AppRouter.personalRegisterRoute,
+                            unawaited(
+                              GoRouter.of(context).pushNamed(
+                                AppRouter.personalRegisterRoute,
+                              ),
                             );
                           },
                       ),

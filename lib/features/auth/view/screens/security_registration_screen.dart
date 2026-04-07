@@ -264,10 +264,9 @@ class _SecurityRegistrationScreenState
                   final password = _passwordTextEditingController.text;
 
                   return PasswordStrengthChecker(
-                    onStrengthChanged: ({required bool isStrong}) =>
-                        setState(() {
-                          _isStrong = isStrong;
-                        }),
+                    onStrengthChanged: ({required isStrong}) => setState(() {
+                      _isStrong = isStrong;
+                    }),
                     password: password,
                   );
                 },

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
@@ -25,7 +27,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void initState() {
-    context.read<FetchUserCubit>().fetchUser();
+    unawaited(context.read<FetchUserCubit>().fetchUser());
     super.initState();
   }
 
@@ -60,13 +62,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
       body: BlocListener<FetchUserCubit, FetchUserState>(
         listener: (context, state) {
-          state.maybeWhen(
-            orElse: () {},
-            loaded: (result) async {
-              if (result != null) {
-                await refreshDash();
-              }
-            },
+          unawaited(
+            state.maybeWhen(
+              orElse: () => null,
+              loaded: (result) async {
+                if (result != null) {
+                  await refreshDash();
+                }
+              },
+            ),
           );
         },
         child: LiquidPull(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:aira/core/core.dart';
@@ -106,9 +107,11 @@ class _LogoutDialogState extends State<LogoutDialog> {
                         ),
                         loaded: (result) {
                           GoRouter.of(context).pop();
-                          GoRouter.of(
-                            context,
-                          ).pushNamed(AppRouter.validateEmailRoute);
+                          unawaited(
+                            GoRouter.of(
+                              context,
+                            ).pushNamed(AppRouter.validateEmailRoute),
+                          );
                           _hiveService.clearBox();
                         },
                       );
