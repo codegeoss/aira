@@ -62,14 +62,17 @@ class AuthRepository {
 
   Future<bool> checkUserExists(String email) async {
     try {
-      final userExists = await _supabase
-          .from(profilesTable)
-          .select('id')
-          .eq('email', email)
-          .limit(1);
-
-      return userExists.isNotEmpty;
-    } catch (_) {
+      await _supabase.auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: false,
+      );
+      return true;
+    } on AuthApiException catch (error) {
+      if (error.statusCode == '422') {
+        return false;
+      }
+      rethrow;
+    } on Exception catch (_) {
       rethrow;
     }
   }

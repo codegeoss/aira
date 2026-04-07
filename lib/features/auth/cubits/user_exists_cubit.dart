@@ -25,7 +25,7 @@ class UserExistsCubit extends Cubit<UserExistsState> {
       final user = _hiveService.retrieveUserDetails()!;
       final userExists = await _authRepository.checkUserExists(user.email!);
       emit(UserExistsState.loaded(userExists: userExists));
-    } on PostgrestException catch (e) {
+    } on AuthApiException catch (e) {
       emit(UserExistsState.error(error: e.message));
     } on Exception catch (e) {
       emit(UserExistsState.error(error: e.toString()));
