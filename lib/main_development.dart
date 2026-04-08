@@ -10,6 +10,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -31,17 +32,15 @@ Future<void> main() async {
         ),
       );
 
+      await dotenv.load();
+
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
       );
 
       await Supabase.initialize(
-        url: 'https://jdtwtwggxoamjbmyqkhq.supabase.co',
-        anonKey:
-            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ'
-            'iI6ImpkdHd0d2dneG9hbWpibXlxa2hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE'
-            '3NjEyNDQ3ODIsImV4cCI6MjA3NjgyMDc4Mn0.ZeCgVmEUHeA509TvQJK9zS1qS'
-            'KO-L72Y9hciO1_yfuE',
+        url: dotenv.env['SUPABASE_URL']!,
+        anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
       );
 
       await initHiveForFlutter();
@@ -73,11 +72,15 @@ Future<void> main() async {
         log(error.toString(), stackTrace: stack);
       } else {
         FlutterError.onError = (errorDetails) {
-          FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+          unawaited(
+            FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails),
+          );
         };
 
         PlatformDispatcher.instance.onError = (error, stack) {
-          FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+          unawaited(
+            FirebaseCrashlytics.instance.recordError(error, stack, fatal: true),
+          );
           return true;
         };
       }

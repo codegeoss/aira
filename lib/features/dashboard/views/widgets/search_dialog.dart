@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 
@@ -32,19 +33,21 @@ class _SearchDialogState extends State<SearchDialog> {
     final size = MediaQuery.sizeOf(context);
     return BlocListener<SearchAnimeCubit, SearchAnimeState>(
       listener: (context, state) {
-        state.mapOrNull(
-          error: (result) async {
-            GoRouter.of(context).pop();
-            NotificationHelper.showToast(context, message: result.error);
-            await incrementStats(isSuccess: false);
-          },
-          loaded: (result) async {
-            if (result.response.result.isNotEmpty) {
-              await incrementStats(isSuccess: true);
-            } else {
+        unawaited(
+          state.mapOrNull(
+            error: (result) async {
+              GoRouter.of(context).pop();
+              NotificationHelper.showToast(context, message: result.error);
               await incrementStats(isSuccess: false);
-            }
-          },
+            },
+            loaded: (result) async {
+              if (result.response.result.isNotEmpty) {
+                await incrementStats(isSuccess: true);
+              } else {
+                await incrementStats(isSuccess: false);
+              }
+            },
+          ),
         );
       },
       child: Stack(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aira/core/core.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/cupertino.dart';
@@ -38,7 +40,7 @@ class _StartAnimeVideoState extends State<StartAnimeVideo> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    unawaited(_controller.dispose());
     _chewieController.dispose();
     super.dispose();
   }

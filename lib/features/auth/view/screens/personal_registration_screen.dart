@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
@@ -150,8 +152,10 @@ class _PersonalRegistrationScreenState
                                 email: _emailTextEditingController.text,
                               );
 
-                          GoRouter.of(context).pushNamed(
-                            AppRouter.securityRegisterRoute,
+                          unawaited(
+                            GoRouter.of(context).pushNamed(
+                              AppRouter.securityRegisterRoute,
+                            ),
                           );
                         }
                       },

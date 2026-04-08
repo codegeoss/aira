@@ -1,3 +1,4 @@
+import 'package:aira/versioning/build_version.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -38,4 +39,6 @@ abstract class CommonHelper {
       ),
     );
   }
+
+  static String fetchAppVersion() => packageVersion;
 }

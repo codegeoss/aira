@@ -36,7 +36,7 @@ class NetworkUtil {
 
           return handler.next(options);
         },
-        onError: (DioException e, ErrorInterceptorHandler handler) async {
+        onError: (e, handler) async {
           return handler.next(e);
         },
       ),
@@ -81,7 +81,7 @@ class NetworkUtil {
           contentType: 'multipart/form-data',
           headers: <String, dynamic>{'Accept': '*/*'},
         ),
-        onSendProgress: (int send, int total) {},
+        onSendProgress: (send, total) {},
       );
 
       final responseBody = response.data as Map<String, dynamic>;

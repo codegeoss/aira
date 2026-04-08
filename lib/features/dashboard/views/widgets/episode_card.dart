@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:aira/core/core.dart';
@@ -18,14 +19,16 @@ class _EpisodeCardState extends State<EpisodeCard> {
   void _showVideoOverlay(
     BuildContext context,
   ) {
-    showGeneralDialog(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: MaterialLocalizations.of(context).dialogLabel,
-      barrierColor: Colors.black.withValues(alpha: 0.2),
-      pageBuilder: (_, _, _) => BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-        child: StartAnimeVideo(video: widget.media.video),
+    unawaited(
+      showGeneralDialog(
+        context: context,
+        barrierDismissible: true,
+        barrierLabel: MaterialLocalizations.of(context).dialogLabel,
+        barrierColor: Colors.black.withValues(alpha: 0.2),
+        pageBuilder: (_, _, _) => BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+          child: StartAnimeVideo(video: widget.media.video),
+        ),
       ),
     );
   }

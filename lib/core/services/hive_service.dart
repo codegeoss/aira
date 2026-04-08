@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:aira/core/core.dart';
@@ -53,19 +54,23 @@ class HiveServiceImplementation implements HiveService {
 
   @override
   void clearBox() {
-    Hive.box<dynamic>(
-      AiraConfig.instance!.values.hiveBoxKey,
-    ).deleteAll([
-      'userDetails',
-      'anime',
-    ]);
+    unawaited(
+      Hive.box<dynamic>(
+        AiraConfig.instance!.values.hiveBoxKey,
+      ).deleteAll([
+        'userDetails',
+        'anime',
+      ]),
+    );
   }
 
   @override
   void persistUserDetails({required UserDto userDetails}) {
-    Hive.box<dynamic>(
-      AiraConfig.instance!.values.hiveBoxKey,
-    ).put('userDetails', userDetails);
+    unawaited(
+      Hive.box<dynamic>(
+        AiraConfig.instance!.values.hiveBoxKey,
+      ).put('userDetails', userDetails),
+    );
   }
 
   @override
@@ -78,9 +83,11 @@ class HiveServiceImplementation implements HiveService {
 
   @override
   void persistAnime({required List<TraceMoeResultDto> anime}) {
-    Hive.box<dynamic>(
-      AiraConfig.instance!.values.hiveBoxKey,
-    ).put('anime', anime);
+    unawaited(
+      Hive.box<dynamic>(
+        AiraConfig.instance!.values.hiveBoxKey,
+      ).put('anime', anime),
+    );
   }
 
   @override
@@ -93,9 +100,11 @@ class HiveServiceImplementation implements HiveService {
 
   @override
   void persistTheme(UserTheme theme) {
-    Hive.box<dynamic>(
-      AiraConfig.instance!.values.hiveBoxKey,
-    ).put('theme', theme);
+    unawaited(
+      Hive.box<dynamic>(
+        AiraConfig.instance!.values.hiveBoxKey,
+      ).put('theme', theme),
+    );
   }
 
   @override
@@ -108,9 +117,11 @@ class HiveServiceImplementation implements HiveService {
 
   @override
   void persistLanguage(Language language) {
-    Hive.box<dynamic>(
-      AiraConfig.instance!.values.hiveBoxKey,
-    ).put('language', language);
+    unawaited(
+      Hive.box<dynamic>(
+        AiraConfig.instance!.values.hiveBoxKey,
+      ).put('language', language),
+    );
   }
 
   @override

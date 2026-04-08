@@ -49,11 +49,15 @@ Future<void> main() async {
         log(error.toString(), stackTrace: stack);
       } else {
         FlutterError.onError = (errorDetails) {
-          FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+          unawaited(
+            FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails),
+          );
         };
 
         PlatformDispatcher.instance.onError = (error, stack) {
-          FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+          unawaited(
+            FirebaseCrashlytics.instance.recordError(error, stack, fatal: true),
+          );
           return true;
         };
       }

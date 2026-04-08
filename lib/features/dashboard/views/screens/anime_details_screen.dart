@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:aira/core/core.dart';
@@ -20,7 +21,11 @@ class AnimeDetailScreen extends StatefulWidget {
 class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
   @override
   void initState() {
-    context.read<FetchAnimeByIdCubit>().fetchAnimeById(widget.media.anilist.id);
+    unawaited(
+      context.read<FetchAnimeByIdCubit>().fetchAnimeById(
+        widget.media.anilist.id,
+      ),
+    );
     super.initState();
   }
 
