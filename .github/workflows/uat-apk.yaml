@@ -24,6 +24,11 @@ jobs:
       - name: Flutter version
         run: flutter --version
 
+      - name: Create .env with Supabase secrets
+        run: |
+          echo "SUPABASE_URL=${{ secrets.SUPABASE_URL }}" >> .env
+          echo "SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}" >> .env
+
       - name: Install Dependencies
         run: flutter packages get
 
@@ -35,11 +40,6 @@ jobs:
 
       - name: Analyze
         run: flutter analyze lib
-
-      - name: Create .env with Supabase secrets
-        run: |
-          echo "SUPABASE_URL=${{ secrets.SUPABASE_URL }}" >> .env
-          echo "SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}" >> .env
 
       - name: Download Android keystore
         id: android_keystore
