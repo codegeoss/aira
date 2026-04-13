@@ -14,7 +14,7 @@ dependencies:
   dio: ^5.9.2
   extended_image: ^10.0.1
   firebase_core: ^4.6.0
-  firebase_crashlytics: ^5.1.0
+  firebase_crashlytics: ^5.2.0
   flutter:
     sdk: flutter
   flutter_animate: ^4.5.2
