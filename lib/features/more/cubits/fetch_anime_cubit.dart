@@ -4,14 +4,14 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-part 'fetch_animes_cubit.freezed.dart';
-part 'fetch_animes_state.dart';
+part 'fetch_anime_cubit.freezed.dart';
+part 'fetch_anime_state.dart';
 
-class FetchAnimesCubit extends Cubit<FetchAnimesState> {
-  FetchAnimesCubit({
+class FetchAnimeCubit extends Cubit<FetchAnimeState> {
+  FetchAnimeCubit({
     required MoreRepository moreRepository,
     required HiveService hiveService,
-  }) : super(const FetchAnimesState.initial()) {
+  }) : super(const FetchAnimeState.initial()) {
     _moreRepository = moreRepository;
     _hiveService = hiveService;
   }
@@ -19,28 +19,28 @@ class FetchAnimesCubit extends Cubit<FetchAnimesState> {
   late MoreRepository _moreRepository;
   late HiveService _hiveService;
 
-  Future<void> fetchAnimes() async {
+  Future<void> fetchAnime() async {
     try {
-      emit(const FetchAnimesState.loading());
+      emit(const FetchAnimeState.loading());
       final user = _hiveService.retrieveUserDetails()!;
 
-      _moreRepository.fetchAnimes(user.id!).listen((animes) {
+      _moreRepository.fetchAnime(user.id!).listen((animes) {
         _hiveService.persistAnime(anime: animes);
-        emit(FetchAnimesState.loaded(animes: animes));
+        emit(FetchAnimeState.loaded(animes: animes));
       });
     } on RealtimeSubscribeException catch (e) {
-      emit(FetchAnimesState.error(error: e.status.name));
+      emit(FetchAnimeState.error(error: e.status.name));
     } on PostgrestException catch (e) {
-      emit(FetchAnimesState.error(error: e.message));
+      emit(FetchAnimeState.error(error: e.message));
     } on Exception catch (e) {
-      emit(FetchAnimesState.error(error: e.toString()));
+      emit(FetchAnimeState.error(error: e.toString()));
     }
   }
 
   void searchAnime(String query) {
     final anime = _hiveService.retrieveAnime()!;
     if (query.isEmpty) {
-      emit(FetchAnimesState.loaded(animes: anime));
+      emit(FetchAnimeState.loaded(animes: anime));
       return;
     }
 
@@ -51,7 +51,7 @@ class FetchAnimesCubit extends Cubit<FetchAnimesState> {
         return name.contains(q);
       }).toList();
 
-      emit(FetchAnimesState.loaded(animes: filteredAnime));
+      emit(FetchAnimeState.loaded(animes: filteredAnime));
     }
   }
 }

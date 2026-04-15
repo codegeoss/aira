@@ -20,7 +20,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> refreshDash() async {
     await Future.wait([
-      context.read<FetchAnimesCubit>().fetchAnimes(),
+      context.read<FetchAnimeCubit>().fetchAnime(),
       context.read<FetchSearchStatsCubit>().fetchSearchStats(),
     ]);
   }
