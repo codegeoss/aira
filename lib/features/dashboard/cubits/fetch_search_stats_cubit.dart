@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
@@ -18,18 +20,40 @@ class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
 
   late StatsRepository _statsRepository;
   late HiveService _hiveService;
+  StreamSubscription<SearchStatsDto?>? _statsSubscription;
 
   Future<void> fetchSearchStats() async {
     try {
       emit(const FetchSearchStatsState.loading());
       final user = _hiveService.retrieveUserDetails()!;
-      _statsRepository.fetchSearchStats(userId: user.id!).listen((stats) {
-        emit(FetchSearchStatsState.loaded(searchStats: stats));
-      });
+
+      await _statsSubscription?.cancel();
+      _statsSubscription = _statsRepository
+          .fetchSearchStats(userId: user.id!)
+          .listen(
+            (stats) {
+              emit(FetchSearchStatsState.loaded(searchStats: stats));
+            },
+            onError: (dynamic e) {
+              emit(
+                FetchSearchStatsState.error(
+                  error: e.toString(),
+                ),
+              );
+            },
+          );
+    } on RealtimeSubscribeException catch (e) {
+      emit(FetchSearchStatsState.error(error: e.status.name));
     } on PostgrestException catch (e) {
       emit(FetchSearchStatsState.error(error: e.message));
     } on Exception catch (e) {
       emit(FetchSearchStatsState.error(error: e.toString()));
     }
+  }
+
+  @override
+  Future<void> close() async {
+    await _statsSubscription?.cancel();
+    return super.close();
   }
 }
