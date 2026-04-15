@@ -7,12 +7,12 @@ final GetIt locator = GetIt.instance;
 
 void setUpLocator() {
   locator
-    ..registerSingleton<AppRouter>(AppRouter())
-    ..registerSingleton<NetworkUtil>(NetworkUtil())
-    ..registerSingleton<GraphqlUtil>(GraphqlUtil())
     ..registerSingleton<HiveService>(
       HiveServiceImplementation(),
     )
+    ..registerSingleton<AppRouter>(AppRouter())
+    ..registerSingleton<NetworkUtil>(NetworkUtil())
+    ..registerSingleton<GraphqlUtil>(GraphqlUtil())
     ..registerSingleton<SupabaseClient>(Supabase.instance.client)
     ..registerSingleton<AuthRepository>(
       AuthRepository(supabase: locator<SupabaseClient>()),
