@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
@@ -18,16 +20,25 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
 
   late MoreRepository _moreRepository;
   late HiveService _hiveService;
+  StreamSubscription<List<TraceMoeResultDto>>? _animeSubscription;
 
   Future<void> fetchAnime() async {
     try {
       emit(const FetchAnimeState.loading());
       final user = _hiveService.retrieveUserDetails()!;
 
-      _moreRepository.fetchAnime(user.id!).listen((animes) {
-        _hiveService.persistAnime(anime: animes);
-        emit(FetchAnimeState.loaded(animes: animes));
-      });
+      await _animeSubscription?.cancel();
+      _animeSubscription = _moreRepository
+          .fetchAnime(user.id!)
+          .listen(
+            (anime) {
+              _hiveService.persistAnime(anime: anime);
+              emit(FetchAnimeState.loaded(animes: anime));
+            },
+            onError: (dynamic e) {
+              emit(FetchAnimeState.error(error: e.toString()));
+            },
+          );
     } on RealtimeSubscribeException catch (e) {
       emit(FetchAnimeState.error(error: e.status.name));
     } on PostgrestException catch (e) {
@@ -53,5 +64,11 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
 
       emit(FetchAnimeState.loaded(animes: filteredAnime));
     }
+  }
+
+  @override
+  Future<void> close() async {
+    await _animeSubscription?.cancel();
+    return super.close();
   }
 }

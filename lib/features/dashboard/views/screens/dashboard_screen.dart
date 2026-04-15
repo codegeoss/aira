@@ -34,6 +34,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void dispose() {
     unawaited(context.read<FetchSearchStatsCubit>().close());
+    unawaited(context.read<FetchAnimeCubit>().close());
     super.dispose();
   }
 
