@@ -97,7 +97,19 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                     onRetry: () async =>
                         context.read<FetchAnimeCubit>().fetchAnime(),
                   ),
-                  loading: LoadingIndicator.new,
+                  loading: () => ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      return const ShimmerWidget.rectangular(
+                        height: 90,
+                      ).fancyEntrance(index: index);
+                    },
+                    separatorBuilder: (context, index) =>
+                        SizedBox(height: size.height * 0.02),
+                    itemCount: 10,
+                  ),
                   loaded: (result) {
                     if (result.isEmpty) {
                       return Center(
