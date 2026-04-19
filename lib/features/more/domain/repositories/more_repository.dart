@@ -54,7 +54,7 @@ class MoreRepository {
     }
   }
 
-  Stream<List<TraceMoeResultDto>> fetchAnimes(String userId) {
+  Stream<List<TraceMoeResultDto>> fetchAnime(String userId) {
     try {
       final animes = _supabase
           .from(_historiesTable)

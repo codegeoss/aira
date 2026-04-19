@@ -44,8 +44,8 @@ class Singletons {
         hiveService: locator<HiveService>(),
       ),
     ),
-    BlocProvider<FetchAnimesCubit>(
-      create: (context) => FetchAnimesCubit(
+    BlocProvider<FetchAnimeCubit>(
+      create: (context) => FetchAnimeCubit(
         moreRepository: locator<MoreRepository>(),
         hiveService: locator<HiveService>(),
       ),

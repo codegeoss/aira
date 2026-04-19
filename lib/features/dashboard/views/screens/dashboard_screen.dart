@@ -20,7 +20,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> refreshDash() async {
     await Future.wait([
-      context.read<FetchAnimesCubit>().fetchAnimes(),
+      context.read<FetchAnimeCubit>().fetchAnime(),
       context.read<FetchSearchStatsCubit>().fetchSearchStats(),
     ]);
   }
@@ -29,6 +29,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void initState() {
     unawaited(context.read<FetchUserCubit>().fetchUser());
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    unawaited(context.read<FetchSearchStatsCubit>().close());
+    unawaited(context.read<FetchAnimeCubit>().close());
+    super.dispose();
   }
 
   @override
