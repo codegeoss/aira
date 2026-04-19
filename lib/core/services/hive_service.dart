@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 
 abstract class HiveService {
@@ -17,7 +16,6 @@ abstract class HiveService {
   UserTheme? retrieveTheme();
   void persistLanguage(Language language);
   Language? retrieveLanguage();
-  Store? cacheStore();
   void clearBox();
 }
 
@@ -132,13 +130,5 @@ class HiveServiceImplementation implements HiveService {
     final language = box.get('language') as Language?;
     if (language == null) return null;
     return language;
-  }
-
-  @override
-  Store? cacheStore() {
-    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
-    final store = box.get('store') as Store?;
-    if (store == null) return null;
-    return store;
   }
 }

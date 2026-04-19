@@ -25,7 +25,7 @@ class GraphqlUtil {
 
     return GraphQLClient(
       link: link,
-      cache: GraphQLCache(store: HiveServiceImplementation().cacheStore()),
+      cache: GraphQLCache(store: HiveStore()),
     );
   }
 
