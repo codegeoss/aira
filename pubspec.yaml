@@ -1,6 +1,6 @@
 name: aira
 description: Anime Image Recognition App.
-version: 1.2.0+20
+version: 1.2.1+21
 publish_to: none
 
 environment:
