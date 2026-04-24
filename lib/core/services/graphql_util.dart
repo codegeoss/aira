@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:aira/common/common.dart';
-import 'package:aira/core/core.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:logger/logger.dart';
 
