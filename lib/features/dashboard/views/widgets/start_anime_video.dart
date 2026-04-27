@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:aira/core/core.dart';
+import 'package:aira/common/common.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

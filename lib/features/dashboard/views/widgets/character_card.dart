@@ -1,4 +1,4 @@
-import 'package:aira/core/core.dart';
+import 'package:aira/common/common.dart';
 import 'package:flutter/material.dart';
 
 class CharacterCard extends StatelessWidget {
