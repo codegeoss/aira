@@ -7,7 +7,6 @@ class AppRouter {
   static GoRouter get router => _router;
   static FirebaseAuth get _firebase => FirebaseAuth.instance;
 
-  static const String validateEmailRoute = '/validate-email-route';
   static const String loginRoute = '/login-route';
   static const String personalRegisterRoute = '/personal-register-route';
   static const String securityRegisterRoute = '/security-register-route';
@@ -26,11 +25,6 @@ class AppRouter {
     initialLocation: _firebase.currentUser != null ? landingRoute : loginRoute,
     navigatorKey: globalNavigatorKey,
     routes: [
-      GoRoute(
-        path: validateEmailRoute,
-        name: validateEmailRoute,
-        builder: (context, state) => const ValidateEmailScreen(),
-      ),
       GoRoute(
         path: loginRoute,
         name: loginRoute,

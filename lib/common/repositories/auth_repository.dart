@@ -1,12 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 
 class AuthRepository {
-  new({required this._supabase, required this._firebaseAuth});
+  new({required this._firebaseAuth});
 
-  late final SupabaseClient _supabase;
   late final FirebaseAuth _firebaseAuth;
-  static const String profilesTable = 'profiles';
 
   Future<User?> signInWithEmailAndPassword({
     required String email,
@@ -46,21 +43,6 @@ class AuthRepository {
   Future<void> signOut() async {
     try {
       await _firebaseAuth.signOut();
-    } catch (_) {
-      rethrow;
-    }
-  }
-
-  Future<bool> checkUserExists(String email) async {
-    try {
-      final userExists = await _supabase
-          .from(profilesTable)
-          .select('id')
-          .eq('email', email)
-          .limit(1)
-          .maybeSingle();
-
-      return userExists != null;
     } catch (_) {
       rethrow;
     }

@@ -106,7 +106,7 @@ class _LogoutDialogState extends State<LogoutDialog> {
                           GoRouter.of(context).pop();
                           unawaited(
                             GoRouter.of(context)
-                                .pushNamed(AppRouter.validateEmailRoute),
+                                .pushNamed(AppRouter.loginRoute),
                           );
                           _hiveService.clearBox();
                         },

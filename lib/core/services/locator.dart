@@ -14,10 +14,7 @@ void setUpLocator() {
     ..registerSingleton<GraphqlUtil>(GraphqlUtil())
     ..registerSingleton<SupabaseClient>(Supabase.instance.client)
     ..registerSingleton<AuthRepository>(
-      AuthRepository(
-        supabase: locator<SupabaseClient>(),
-        firebaseAuth: FirebaseAuth.instance,
-      ),
+      AuthRepository(firebaseAuth: FirebaseAuth.instance),
     )
     ..registerSingleton(
       DashRepository(

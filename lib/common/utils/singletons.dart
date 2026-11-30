@@ -21,12 +21,6 @@ class Singletons {
       create: (context) =>
           LogoutUserCubit(authRepository: locator<AuthRepository>()),
     ),
-    BlocProvider<UserExistsCubit>(
-      create: (context) => UserExistsCubit(
-        authRepository: locator<AuthRepository>(),
-        hiveService: locator<HiveService>(),
-      ),
-    ),
     BlocProvider<UpdateUserDetailsCubit>(
       create: (context) =>
           UpdateUserDetailsCubit(hiveService: locator<HiveService>()),

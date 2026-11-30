@@ -255,9 +255,8 @@ class _SecurityRegistrationScreenState
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
-                              await GoRouter.of(context).pushReplacementNamed(
-                                AppRouter.validateEmailRoute,
-                              );
+                              await GoRouter.of(context)
+                                  .pushReplacementNamed(AppRouter.loginRoute);
                             },
                         ),
                       ],
