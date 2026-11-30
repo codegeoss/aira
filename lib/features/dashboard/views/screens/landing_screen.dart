@@ -1,10 +1,10 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LandingScreen extends StatefulWidget {
-  const LandingScreen({super.key});
+  const new({super.key});
 
   @override
   State<LandingScreen> createState() => _LandingScreenState();
@@ -13,10 +13,7 @@ class LandingScreen extends StatefulWidget {
 class _LandingScreenState extends State<LandingScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _pages = const [
-    DashboardScreen(),
-    MoreScreen(),
-  ];
+  final List<Widget> _pages = const [DashboardScreen(), MoreScreen()];
 
   void _onItemTapped(int index) {
     if (_selectedIndex != index) {
@@ -29,16 +26,10 @@ class _LandingScreenState extends State<LandingScreen> {
     final l10n = context.l10n;
     return Scaffold(
       // extendBody: true,
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: FloatingBlurNavBar(
         items: [
-          FloatingBlurNavBarItem(
-            icon: Icons.dashboard,
-            title: l10n.dashboard,
-          ),
+          FloatingBlurNavBarItem(icon: Icons.dashboard, title: l10n.dashboard),
           FloatingBlurNavBarItem(
             icon: Icons.line_weight_rounded,
             title: l10n.more,

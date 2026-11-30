@@ -1,7 +1,7 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AppRouter {
@@ -64,9 +64,8 @@ class AppRouter {
       GoRoute(
         path: animeDetailsRoute,
         name: animeDetailsRoute,
-        builder: (context, state) => AnimeDetailScreen(
-          media: state.extra! as TraceMoeResultDto,
-        ),
+        builder: (context, state) =>
+            AnimeDetailScreen(media: state.extra! as TraceMoeResultDto),
       ),
       GoRoute(
         path: landingRoute,

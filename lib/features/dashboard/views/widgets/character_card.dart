@@ -1,12 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CharacterCard extends StatelessWidget {
-  const CharacterCard({
-    required this.image,
-    required this.name,
-    super.key,
-  });
+  const new({required this.image, required this.name, super.key});
 
   final String image;
   final String name;
@@ -20,10 +16,7 @@ class CharacterCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(40),
-            child: InternetImage(
-              imageUrl: image,
-              size: 65,
-            ),
+            child: InternetImage(imageUrl: image, size: 65),
           ),
           const SizedBox(height: 8),
           Text(

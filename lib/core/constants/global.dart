@@ -1,7 +1,7 @@
 import 'package:aira/core/core.dart';
 
 class AiraValues {
-  AiraValues({
+  new({
     required this.urlScheme,
     required this.restBaseDomain,
     required this.hiveBoxKey,
@@ -22,11 +22,11 @@ class AiraValues {
 }
 
 class AiraConfig {
-  factory AiraConfig({required AiraValues values}) {
+  factory({required AiraValues values}) {
     return _instance ??= AiraConfig._internal(values);
   }
 
-  AiraConfig._internal(this.values);
+  new _internal(this.values);
 
   final AiraValues values;
   static AiraConfig? _instance;

@@ -1,12 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MainAppBar({
-    required this.child,
-    super.key,
-    this.actionIcon,
-  });
+  const new({required this.child, super.key, this.actionIcon});
 
   final Widget child;
   final Widget? actionIcon;
@@ -14,10 +10,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return PreferredSize(
-      preferredSize: Size(
-        double.infinity,
-        preferredSize.height,
-      ),
+      preferredSize: Size(double.infinity, preferredSize.height),
       child: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -43,12 +36,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
             children: [
               child,
               if (actionIcon != null)
-                Column(
-                  children: [
-                    const Spacer(),
-                    actionIcon!,
-                  ],
-                ),
+                Column(children: [const Spacer(), actionIcon!]),
             ],
           ),
         ),

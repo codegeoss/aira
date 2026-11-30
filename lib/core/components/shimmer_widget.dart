@@ -1,9 +1,9 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ShimmerWidget extends StatelessWidget {
-  const ShimmerWidget.rectangular({
+  const new rectangular({
     required this.height,
     super.key,
     this.width = double.infinity,
@@ -12,7 +12,7 @@ class ShimmerWidget extends StatelessWidget {
          borderRadius: BorderRadius.all(Radius.circular(AppSizes.md)),
        );
 
-  const ShimmerWidget.circular({
+  const new circular({
     required this.width,
     required this.height,
     super.key,

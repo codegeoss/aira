@@ -1,11 +1,11 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key});
+  const new({super.key});
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
@@ -48,9 +48,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     size: 28,
                   ),
                 ),
-                const SizedBox(
-                  width: 20,
-                ),
+                const SizedBox(width: 20),
                 Text(
                   l10n.forgotPassword,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(

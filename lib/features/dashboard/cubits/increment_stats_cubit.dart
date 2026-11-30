@@ -8,7 +8,7 @@ part 'increment_stats_cubit.freezed.dart';
 part 'increment_stats_state.dart';
 
 class IncrementStatsCubit extends Cubit<IncrementStatsState> {
-  IncrementStatsCubit({
+  new({
     required StatsRepository statsRepository,
     required HiveService hiveService,
   }) : super(const IncrementStatsState.initial()) {
@@ -19,9 +19,7 @@ class IncrementStatsCubit extends Cubit<IncrementStatsState> {
   late final StatsRepository _statsRepository;
   late final HiveService _hiveService;
 
-  Future<void> incrementStats({
-    required bool isSuccess,
-  }) async {
+  Future<void> incrementStats({required bool isSuccess}) async {
     try {
       emit(const IncrementStatsState.loading());
       final user = _hiveService.retrieveUserDetails()!;

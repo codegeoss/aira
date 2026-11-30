@@ -4,14 +4,14 @@ import 'dart:ui';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 
 class AnimeDetailScreen extends StatefulWidget {
-  const AnimeDetailScreen({required this.media, super.key});
+  const new({required this.media, super.key});
   final TraceMoeResultDto media;
 
   @override
@@ -58,9 +58,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
             error: (result) => Stack(
               children: [
                 Positioned.fill(
-                  child: InternetImage(
-                    imageUrl: widget.media.image,
-                  ),
+                  child: InternetImage(imageUrl: widget.media.image),
                 ),
                 Positioned.fill(
                   child: BackdropFilter(
@@ -73,10 +71,9 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                 Center(
                   child: AnimeErrorState(
                     message: result,
-                    onRetry: () async =>
-                        context.read<FetchAnimeByIdCubit>().fetchAnimeById(
-                          widget.media.anilist.id,
-                        ),
+                    onRetry: () async => await context
+                        .read<FetchAnimeByIdCubit>()
+                        .fetchAnimeById(widget.media.anilist.id),
                   ),
                 ),
               ],
@@ -85,9 +82,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
               fit: StackFit.expand,
               children: [
                 Positioned.fill(
-                  child: InternetImage(
-                    imageUrl: widget.media.image,
-                  ),
+                  child: InternetImage(imageUrl: widget.media.image),
                 ),
                 Positioned.fill(
                   child: BackdropFilter(
@@ -199,7 +194,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                   ),
                                 ),
                                 onPressed: () async =>
-                                    CommonHelper.launchInBrowser(
+                                    await CommonHelper.launchInBrowser(
                                       '${AppLinks.crunchyRollWatch}q='
                                       '${Uri.encodeComponent(title)}',
                                     ),
@@ -258,7 +253,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               ButtonIcon(
                                 icon: Icons.send_rounded,
                                 onPressed: () async {
-                                  return CommonHelper.launchInBrowser(
+                                  return await CommonHelper.launchInBrowser(
                                     '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
                                   );
                                 },
@@ -266,11 +261,13 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               const SizedBox(width: 8),
                               ButtonIcon(
                                 icon: Icons.share_rounded,
-                                onPressed: () async => CommonHelper.shareUrl(
-                                  context,
-                                  url:
-                                      '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
-                                ),
+                                onPressed: () async {
+                                  await CommonHelper.shareUrl(
+                                    context,
+                                    url:
+                                        '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
+                                  );
+                                },
                               ),
                             ],
                           ).fancyEntrance(index: 3),
@@ -352,9 +349,8 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                             ),
                           ).fancyEntrance(index: 9),
                           const SizedBox(height: 12),
-                          EpisodeCard(
-                            media: widget.media,
-                          ).fancyEntrance(index: 10),
+                          EpisodeCard(media: widget.media)
+                              .fancyEntrance(index: 10),
                         ],
                       ),
                     ),

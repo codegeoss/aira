@@ -8,7 +8,7 @@ part 'user_exists_cubit.freezed.dart';
 part 'user_exists_state.dart';
 
 class UserExistsCubit extends Cubit<UserExistsState> {
-  UserExistsCubit({
+  new({
     required AuthRepository authRepository,
     required HiveService hiveService,
   }) : super(const UserExistsState.initial()) {

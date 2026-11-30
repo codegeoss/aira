@@ -8,7 +8,7 @@ part 'save_anime_cubit.freezed.dart';
 part 'save_anime_state.dart';
 
 class SaveAnimeCubit extends Cubit<SaveAnimeState> {
-  SaveAnimeCubit({
+  new({
     required MoreRepository moreRepository,
     required HiveService hiveService,
   }) : super(const SaveAnimeState.initial()) {

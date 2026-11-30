@@ -4,16 +4,13 @@ import 'dart:ui';
 
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchDialog extends StatefulWidget {
-  const SearchDialog({
-    required this.selectedImage,
-    super.key,
-  });
+  const new({required this.selectedImage, super.key});
 
   final File selectedImage;
 

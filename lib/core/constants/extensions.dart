@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension StringExtension on String {
   String slugify() => toLowerCase()
@@ -78,9 +78,7 @@ extension FancyColumnAnimations on Widget {
     Duration baseDelay = const Duration(milliseconds: 100),
     Duration duration = const Duration(milliseconds: 400),
   }) {
-    return animate(
-          delay: baseDelay * index,
-        )
+    return animate(delay: baseDelay * index)
         .fadeIn(duration: duration, curve: Curves.easeOut)
         .slideY(begin: 0.2, end: 0, duration: duration, curve: Curves.easeOut)
         .scale(begin: const Offset(0.95, 0.95), end: const Offset(1, 1))

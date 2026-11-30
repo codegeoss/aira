@@ -1,12 +1,12 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BookmarksScreen extends StatefulWidget {
-  const BookmarksScreen({super.key});
+  const new({super.key});
 
   @override
   State<BookmarksScreen> createState() => _BookmarksScreenState();
@@ -48,9 +48,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                     size: 28,
                   ),
                 ),
-                const SizedBox(
-                  width: 20,
-                ),
+                const SizedBox(width: 20),
                 Text(
                   l10n.bookmarks,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
@@ -95,16 +93,15 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                 return state.maybeWhen(
                   orElse: () => AnimeErrorState(
                     onRetry: () async =>
-                        context.read<FetchAnimeCubit>().fetchAnime(),
+                        await context.read<FetchAnimeCubit>().fetchAnime(),
                   ),
                   loading: () => ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
-                      return const ShimmerWidget.rectangular(
-                        height: 90,
-                      ).fancyEntrance(index: index);
+                      return const ShimmerWidget.rectangular(height: 90)
+                          .fancyEntrance(index: index);
                     },
                     separatorBuilder: (context, index) =>
                         SizedBox(height: size.height * 0.02),
@@ -112,9 +109,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                   ),
                   loaded: (result) {
                     if (result.isEmpty) {
-                      return Center(
-                        child: Text(l10n.noBookmarksYet),
-                      );
+                      return Center(child: Text(l10n.noBookmarksYet));
                     }
 
                     return ListView.separated(

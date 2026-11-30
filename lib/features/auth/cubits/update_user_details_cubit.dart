@@ -7,7 +7,7 @@ part 'update_user_details_cubit.freezed.dart';
 part 'update_user_details_state.dart';
 
 class UpdateUserDetailsCubit extends Cubit<UpdateUserDetailsState> {
-  UpdateUserDetailsCubit({required HiveService hiveService})
+  new({required HiveService hiveService})
     : super(const UpdateUserDetailsState.initial()) {
     _hiveService = hiveService;
   }

@@ -8,7 +8,7 @@ part 'register_user_cubit.freezed.dart';
 part 'register_user_state.dart';
 
 class RegisterUserCubit extends Cubit<RegisterUserState> {
-  RegisterUserCubit({
+  new({
     required AuthRepository authRepository,
     required HiveService hiveService,
   }) : super(const RegisterUserState.initial()) {
@@ -19,9 +19,7 @@ class RegisterUserCubit extends Cubit<RegisterUserState> {
   late AuthRepository _authRepository;
   late HiveService _hiveService;
 
-  Future<void> registerUser({
-    required String password,
-  }) async {
+  Future<void> registerUser({required String password}) async {
     try {
       emit(const RegisterUserState.loading());
       final user = _hiveService.retrieveUserDetails()!;

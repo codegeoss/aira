@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
@@ -7,9 +7,7 @@ class AppTheme {
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     fontFamily: GoogleFonts.inter().fontFamily,
-    colorScheme: const ColorScheme.light(
-      primary: Colors.indigoAccent,
-    ),
+    colorScheme: const ColorScheme.light(primary: Colors.indigoAccent),
   );
 
   static final ThemeData darkTheme = ThemeData(
@@ -17,8 +15,6 @@ class AppTheme {
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     fontFamily: GoogleFonts.inter().fontFamily,
-    colorScheme: const ColorScheme.dark(
-      primary: Colors.indigoAccent,
-    ),
+    colorScheme: const ColorScheme.dark(primary: Colors.indigoAccent),
   );
 }

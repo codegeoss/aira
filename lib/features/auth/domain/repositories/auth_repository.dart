@@ -2,7 +2,7 @@ import 'package:aira/features/features.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthRepository {
-  AuthRepository({required SupabaseClient supabase}) : _supabase = supabase;
+  new({required this._supabase});
 
   late final SupabaseClient _supabase;
   static const String profilesTable = 'profiles';

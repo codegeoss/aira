@@ -12,6 +12,7 @@ dependencies:
   build_version: ^2.2.1
   chewie: ^1.18.1
   cupertino_icons: ^1.0.9
+  cupertino_ui: ^1.1.7
   dio: ^5.11.1
   extended_image: ^10.1.0
   firebase_core: ^5.2.0
@@ -40,6 +41,7 @@ dependencies:
   json_serializable: ^6.15.2
   liquid_pull_to_refresh: ^3.0.1
   logger: ^2.8.0
+  material_ui: ^1.11.1
   pretty_dio_logger: ^1.4.0
   pull_down_button: ^0.10.2
   share_plus: ^13.3.1

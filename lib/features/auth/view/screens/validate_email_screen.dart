@@ -5,13 +5,13 @@ import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ValidateEmailScreen extends StatefulWidget {
-  const ValidateEmailScreen({super.key});
+  const new({super.key});
 
   @override
   State<ValidateEmailScreen> createState() => _ValidateEmailScreenState();
@@ -173,9 +173,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                   );
                 },
               ).fancyEntrance(index: 3),
-              SizedBox(
-                height: size.height * 0.024,
-              ),
+              SizedBox(height: size.height * 0.024),
               Container(
                 alignment: Alignment.center,
                 child: Text.rich(
@@ -206,9 +204,8 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                                   ),
                                 );
                             unawaited(
-                              GoRouter.of(context).pushNamed(
-                                AppRouter.personalRegisterRoute,
-                              ),
+                              GoRouter.of(context)
+                                  .pushNamed(AppRouter.personalRegisterRoute),
                             );
                           },
                       ),

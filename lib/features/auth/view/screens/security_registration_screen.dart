@@ -2,13 +2,13 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class SecurityRegistrationScreen extends StatefulWidget {
-  const SecurityRegistrationScreen({super.key});
+  const new({super.key});
 
   @override
   State<SecurityRegistrationScreen> createState() =>

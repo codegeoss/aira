@@ -1,6 +1,8 @@
+// dart format off
+// coverage:ignore-file
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -28,8 +30,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get register => 'Register';
 
   @override
-  String get pleaseEnterAndConfirmYourEmail =>
-      'Please enter and confirm your email address';
+  String get pleaseEnterAndConfirmYourEmail => 'Please enter and confirm your email address';
 
   @override
   String get enterEmail => 'Enter email address';
@@ -77,8 +78,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterUsername => 'Enter username';
 
   @override
-  String get inputYourPersonalDetails =>
-      'Input your personal details to complete registration';
+  String get inputYourPersonalDetails => 'Input your personal details to complete registration';
 
   @override
   String get next => 'Next';
@@ -90,12 +90,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityDetails => 'Security details';
 
   @override
-  String get inputYourSecurityDetails =>
-      'Input your security details to complete registration';
+  String get inputYourSecurityDetails => 'Input your security details to complete registration';
 
   @override
-  String get passwordDoesNotMeetRequirements =>
-      'Password does not meet requirements';
+  String get passwordDoesNotMeetRequirements => 'Password does not meet requirements';
 
   @override
   String get passwordDoesNotMatch => 'Password does not match';
@@ -110,8 +108,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reenterPassword => 'Re-enter password';
 
   @override
-  String get wellSendAValidationLinkToThisEmail =>
-      'We\'ll send a validation link to this email';
+  String get wellSendAValidationLinkToThisEmail => 'We\'ll send a validation link to this email';
 
   @override
   String get more => 'More';
@@ -231,8 +228,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickFromGallery => 'Pick from Gallery';
 
   @override
-  String get useYourPhoneCameraToTakeAPicture =>
-      'Use your phone camera to take a picture';
+  String get useYourPhoneCameraToTakeAPicture => 'Use your phone camera to take a picture';
 
   @override
   String get selectAnImageFromYourDevice => 'Select an image from your device';

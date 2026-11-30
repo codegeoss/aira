@@ -10,7 +10,7 @@ part 'fetch_search_stats_cubit.freezed.dart';
 part 'fetch_search_stats_state.dart';
 
 class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
-  FetchSearchStatsCubit({
+  new({
     required StatsRepository statsRepository,
     required HiveService hiveService,
   }) : super(const FetchSearchStatsState.initial()) {
@@ -35,11 +35,7 @@ class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
               emit(FetchSearchStatsState.loaded(searchStats: stats));
             },
             onError: (dynamic e) {
-              emit(
-                FetchSearchStatsState.error(
-                  error: e.toString(),
-                ),
-              );
+              emit(FetchSearchStatsState.error(error: e.toString()));
             },
           );
     } on RealtimeSubscribeException catch (e) {
@@ -54,6 +50,6 @@ class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
   @override
   Future<void> close() async {
     await _statsSubscription?.cancel();
-    return super.close();
+    return await super.close();
   }
 }

@@ -10,7 +10,7 @@ part 'fetch_anime_cubit.freezed.dart';
 part 'fetch_anime_state.dart';
 
 class FetchAnimeCubit extends Cubit<FetchAnimeState> {
-  FetchAnimeCubit({
+  new({
     required MoreRepository moreRepository,
     required HiveService hiveService,
   }) : super(const FetchAnimeState.initial()) {
@@ -69,6 +69,6 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
   @override
   Future<void> close() async {
     await _animeSubscription?.cancel();
-    return super.close();
+    return await super.close();
   }
 }

@@ -2,11 +2,7 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 
 class DashRepository {
-  DashRepository({
-    required NetworkUtil networkUtil,
-    required GraphqlUtil graphqlUtil,
-  }) : _networkUtil = networkUtil,
-       _graphqlUtil = graphqlUtil;
+  new({required this._networkUtil, required this._graphqlUtil});
 
   late final NetworkUtil _networkUtil;
   late final GraphqlUtil _graphqlUtil;

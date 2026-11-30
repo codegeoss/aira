@@ -55,21 +55,16 @@ class HiveServiceImplementation implements HiveService {
   @override
   void clearBox() {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).deleteAll([
-        'userDetails',
-        'anime',
-      ]),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .deleteAll(['userDetails', 'anime']),
     );
   }
 
   @override
   void persistUserDetails({required UserDto userDetails}) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('userDetails', userDetails),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('userDetails', userDetails),
     );
   }
 
@@ -84,9 +79,8 @@ class HiveServiceImplementation implements HiveService {
   @override
   void persistAnime({required List<TraceMoeResultDto> anime}) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('anime', anime),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('anime', anime),
     );
   }
 
@@ -101,9 +95,8 @@ class HiveServiceImplementation implements HiveService {
   @override
   void persistTheme(UserTheme theme) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('theme', theme),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('theme', theme),
     );
   }
 
@@ -118,9 +111,8 @@ class HiveServiceImplementation implements HiveService {
   @override
   void persistLanguage(Language language) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('language', language),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('language', language),
     );
   }
 

@@ -1,9 +1,9 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Widget that will check password strength and display validation messages
 class PasswordStrengthChecker extends StatefulWidget {
-  const PasswordStrengthChecker({
+  const new({
     required this.password,
     required this.onStrengthChanged,
     super.key,
@@ -68,34 +68,26 @@ class _PasswordStrengthCheckerState extends State<PasswordStrengthChecker> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: _validators.entries.map(
-          (entry) {
-            /// Check if the password matches the current validator requirement
-            final hasMatch = entry.key.hasMatch(widget.password);
+        children: _validators.entries.map((entry) {
+          /// Check if the password matches the current validator requirement
+          final hasMatch = entry.key.hasMatch(widget.password);
 
-            return Row(
-              children: [
-                Text(
-                  '• ${entry.value}',
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    fontSize: 13,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w400,
-                  ),
+          return Row(
+            children: [
+              Text(
+                '• ${entry.value}',
+                style: AppStyles.kTextFieldLabelStyle.copyWith(
+                  fontSize: 13,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w400,
                 ),
-                const SizedBox(
-                  width: 15,
-                ),
-                if (hasMatch)
-                  const Icon(
-                    Icons.check,
-                    color: Colors.green,
-                    size: 20,
-                  ),
-              ],
-            );
-          },
-        ).toList(),
+              ),
+              const SizedBox(width: 15),
+              if (hasMatch)
+                const Icon(Icons.check, color: Colors.green, size: 20),
+            ],
+          );
+        }).toList(),
       ),
     );
   }

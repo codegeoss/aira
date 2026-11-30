@@ -1,6 +1,8 @@
+// dart format off
+// coverage:ignore-file
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -28,8 +30,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get register => 'Jisajili';
 
   @override
-  String get pleaseEnterAndConfirmYourEmail =>
-      'Tafadhali weka na uthibitishe anwani yako ya barua pepe';
+  String get pleaseEnterAndConfirmYourEmail => 'Tafadhali weka na uthibitishe anwani yako ya barua pepe';
 
   @override
   String get enterEmail => 'Weka anwani ya barua pepe';
@@ -77,8 +78,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get enterUsername => 'Weka jina la mtumiaji';
 
   @override
-  String get inputYourPersonalDetails =>
-      'Weka taarifa zako binafsi kukamilisha usajili';
+  String get inputYourPersonalDetails => 'Weka taarifa zako binafsi kukamilisha usajili';
 
   @override
   String get next => 'Ifuatayo';
@@ -90,8 +90,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get securityDetails => 'Taarifa za usalama';
 
   @override
-  String get inputYourSecurityDetails =>
-      'Weka taarifa zako za usalama kukamilisha usajili';
+  String get inputYourSecurityDetails => 'Weka taarifa zako za usalama kukamilisha usajili';
 
   @override
   String get passwordDoesNotMeetRequirements => 'Nenosiri halikidhi mahitaji';
@@ -109,8 +108,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get reenterPassword => 'Rudia kuweka nenosiri';
 
   @override
-  String get wellSendAValidationLinkToThisEmail =>
-      'Tutakutumia kiungo cha uthibitisho kwenye barua pepe hii';
+  String get wellSendAValidationLinkToThisEmail => 'Tutakutumia kiungo cha uthibitisho kwenye barua pepe hii';
 
   @override
   String get more => 'Zaidi';
@@ -230,12 +228,10 @@ class AppLocalizationsSw extends AppLocalizations {
   String get pickFromGallery => 'Chagua kutoka kwenye maktaba';
 
   @override
-  String get useYourPhoneCameraToTakeAPicture =>
-      'Tumia kamera ya simu kupiga picha';
+  String get useYourPhoneCameraToTakeAPicture => 'Tumia kamera ya simu kupiga picha';
 
   @override
-  String get selectAnImageFromYourDevice =>
-      'Chagua picha kutoka kwenye kifaa chako';
+  String get selectAnImageFromYourDevice => 'Chagua picha kutoka kwenye kifaa chako';
 
   @override
   String get dashboard => 'Dashibodi';

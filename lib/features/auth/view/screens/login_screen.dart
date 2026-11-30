@@ -2,12 +2,12 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const new({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -124,9 +124,9 @@ class _LoginScreenState extends State<LoginScreen> {
               Align(
                 alignment: Alignment.centerRight,
                 child: GestureDetector(
-                  onTap: () => GoRouter.of(
-                    context,
-                  ).pushNamed(AppRouter.forgotPasswordRoute),
+                  onTap: () =>
+                      GoRouter.of(context)
+                          .pushNamed(AppRouter.forgotPasswordRoute),
                   child: Text(
                     l10n.forgotPassword,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(

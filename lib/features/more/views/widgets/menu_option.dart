@@ -1,8 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MenuOption extends StatelessWidget {
-  const MenuOption({
+  const new({
     required this.leading,
     required this.title,
     this.onTap,
@@ -35,14 +35,11 @@ class MenuOption extends StatelessWidget {
               leading: leading,
               title: Text(
                 title,
-                style:
-                    Theme.of(
-                      context,
-                    ).textTheme.labelLarge!.copyWith(
-                      color: context.isDarkMode
-                          ? AppColors.white
-                          : AppColors.darkColor,
-                    ),
+                style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                  color: context.isDarkMode
+                      ? AppColors.white
+                      : AppColors.darkColor,
+                ),
               ),
               trailing: trailing ?? const SizedBox.shrink(),
             ),

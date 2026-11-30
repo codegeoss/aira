@@ -1,11 +1,11 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
-import 'package:aira/l10n/arb/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class App extends StatefulWidget {
-  const App({super.key});
+  const new({super.key});
 
   @override
   State<App> createState() => _AppState();

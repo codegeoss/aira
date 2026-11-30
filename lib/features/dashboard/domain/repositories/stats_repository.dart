@@ -2,14 +2,12 @@ import 'package:aira/features/features.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class StatsRepository {
-  StatsRepository({required SupabaseClient supabase}) : _supabase = supabase;
+  new({required this._supabase});
 
   late final SupabaseClient _supabase;
   static const String _statsTable = 'search_stats';
 
-  Future<bool> updateSearchStats(
-    SearchStatsDto stats,
-  ) async {
+  Future<bool> updateSearchStats(SearchStatsDto stats) async {
     try {
       final response = await _supabase
           .from(_statsTable)
@@ -22,9 +20,7 @@ class StatsRepository {
     }
   }
 
-  Stream<SearchStatsDto?> fetchSearchStats({
-    required String userId,
-  }) {
+  Stream<SearchStatsDto?> fetchSearchStats({required String userId}) {
     try {
       final stats = _supabase
           .from(_statsTable)

@@ -8,7 +8,7 @@ part 'fetch_user_cubit.freezed.dart';
 part 'fetch_user_state.dart';
 
 class FetchUserCubit extends Cubit<FetchUserState> {
-  FetchUserCubit({
+  new({
     required MoreRepository moreRepository,
     required HiveService hiveService,
   }) : super(const FetchUserState.initial()) {

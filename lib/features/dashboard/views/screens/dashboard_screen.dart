@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  const new({super.key});
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -55,16 +55,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           onPressed: () => showModalBottomSheet<Widget>(
             context: context,
             isScrollControlled: true,
-            builder: (context) => const Wrap(
-              children: [
-                ScanActionsSheet(),
-              ],
-            ),
+            builder: (context) => const Wrap(children: [ScanActionsSheet()]),
           ),
-          child: const Icon(
-            CupertinoIcons.arrow_up_circle,
-            size: 30,
-          ),
+          child: const Icon(CupertinoIcons.arrow_up_circle, size: 30),
         ).fancyEntrance(index: 5),
       ),
       body: BlocListener<FetchUserCubit, FetchUserState>(
@@ -81,7 +74,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           );
         },
         child: LiquidPull(
-          onRefresh: () async => context.read<FetchUserCubit>().fetchUser(),
+          onRefresh: () async =>
+              await context.read<FetchUserCubit>().fetchUser(),
           child: ListView(
             padding: EdgeInsets.zero,
             children: [
@@ -110,9 +104,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                           child: Column(
                             children: [
-                              const SizedBox(
-                                height: 30,
-                              ),
+                              const SizedBox(height: 30),
                               ListTile(
                                 leading: Container(
                                   width: 45,
@@ -135,10 +127,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 title: Text(
                                   '${l10n.hello},',
                                   softWrap: true,
-                                  style:
-                                      Theme.of(
-                                        context,
-                                      ).textTheme.labelLarge!.copyWith(
+                                  style: Theme.of(context).textTheme.labelLarge!
+                                      .copyWith(
                                         color: context.isDarkMode
                                             ? Colors.black
                                             : Colors.white,
@@ -179,9 +169,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       },
                                     ),
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               Container(
                                 width: double.infinity,
                                 height: 2,
@@ -195,9 +183,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       : Colors.white,
                                 ),
                               ),
-                              const SizedBox(
-                                height: 2.5,
-                              ),
+                              const SizedBox(height: 2.5),
                               Container(
                                 width: double.infinity,
                                 height: 50,
@@ -205,9 +191,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   left: 15,
                                   right: 15,
                                 ),
-                                padding: const EdgeInsets.only(
-                                  left: 10,
-                                ),
+                                padding: const EdgeInsets.only(left: 10),
                                 decoration: BoxDecoration(
                                   color: context.isDarkMode
                                       ? Colors.grey.shade900
@@ -220,9 +204,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       width: 28,
                                       height: 28,
                                     ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     Text(
                                       _now.formattedDate,
                                       softWrap: true,
@@ -286,9 +268,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
+                                const SizedBox(height: 10),
                                 Padding(
                                   padding: const EdgeInsets.fromLTRB(
                                     10,

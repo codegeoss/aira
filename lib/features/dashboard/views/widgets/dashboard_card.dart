@@ -1,9 +1,9 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DashboardCard extends StatelessWidget {
-  const DashboardCard({
+  const new({
     required this.bgColor,
     required this.iconBgColor,
 
@@ -48,11 +48,7 @@ class DashboardCard extends StatelessWidget {
               child: Center(
                 child: iconPath.toString().isEmpty
                     ? icon
-                    : Image.asset(
-                        iconPath!,
-                        width: 20,
-                        height: 20,
-                      ),
+                    : Image.asset(iconPath!, width: 20, height: 20),
               ),
             ),
           ),
@@ -70,10 +66,7 @@ class DashboardCard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-            child: AnimatedNumber(
-              endValue: displayText,
-              fontSize: 20,
-            ),
+            child: AnimatedNumber(endValue: displayText, fontSize: 20),
           ),
           // Title
           Padding(

@@ -1,8 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BlockButtonWidget extends StatefulWidget {
-  const BlockButtonWidget({
+  const new({
     required this.child,
     this.color = AppColors.customIndigo,
     super.key,

@@ -1,11 +1,11 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchCard extends StatefulWidget {
-  const SearchCard({required this.media, required this.image, super.key});
+  const new({required this.media, required this.image, super.key});
   final String image;
   final TraceMoeResultDto media;
 
@@ -19,10 +19,9 @@ class _SearchCardState extends State<SearchCard> {
     final size = MediaQuery.sizeOf(context);
     final l10n = context.l10n;
     return GestureDetector(
-      onTap: () => GoRouter.of(context).pushNamed(
-        AppRouter.animeDetailsRoute,
-        extra: widget.media,
-      ),
+      onTap: () =>
+          GoRouter.of(context)
+              .pushNamed(AppRouter.animeDetailsRoute, extra: widget.media),
       child: Container(
         padding: const EdgeInsets.only(
           left: 10,
@@ -32,20 +31,13 @@ class _SearchCardState extends State<SearchCard> {
         ),
         decoration: BoxDecoration(
           color: context.isDarkMode ? Colors.black : AppColors.white,
-          border: Border.all(
-            color: Colors.grey,
-            width: 0.5,
-          ),
-          borderRadius: const BorderRadius.all(
-            Radius.circular(10),
-          ),
+          border: Border.all(color: Colors.grey, width: 0.5),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
         ),
         child: Center(
           child: Row(
             children: [
-              InternetImage(
-                imageUrl: widget.image,
-              ),
+              InternetImage(imageUrl: widget.image),
               const SizedBox(width: 15),
               Expanded(
                 child: Column(
@@ -87,10 +79,8 @@ class _SearchCardState extends State<SearchCard> {
                             child: Text(
                               '${l10n.episode}: '
                               '${widget.media.episode?.value ?? '--'}',
-                              style:
-                                  Theme.of(
-                                    context,
-                                  ).textTheme.bodyLarge?.copyWith(
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(
                                     overflow: TextOverflow.ellipsis,
                                     color: AppColors.customIndigo,
                                     fontSize: 12,

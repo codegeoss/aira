@@ -1,8 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoadingIndicator extends StatelessWidget {
-  const LoadingIndicator({super.key, this.color = AppColors.customIndigo});
+  const new({super.key, this.color = AppColors.customIndigo});
   final Color? color;
 
   @override

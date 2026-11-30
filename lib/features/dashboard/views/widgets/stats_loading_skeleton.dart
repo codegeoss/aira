@@ -1,11 +1,9 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 class StatsLoadingSkeleton extends StatelessWidget {
-  const StatsLoadingSkeleton({
-    super.key,
-  });
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +17,7 @@ class StatsLoadingSkeleton extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
-        return ShimmerWidget.rectangular(
-          width: size.width,
-          height: 172,
-        );
+        return ShimmerWidget.rectangular(width: size.width, height: 172);
       },
     );
   }

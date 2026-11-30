@@ -1,12 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FilterOptionModel {
-  FilterOptionModel({
-    required this.label,
-    required this.transactionDate,
-    this.icon,
-  });
+  new({required this.label, required this.transactionDate, this.icon});
 
   final String label;
   final TransactionDate transactionDate;

@@ -1,8 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimeDetailsSkeleton extends StatelessWidget {
-  const AnimeDetailsSkeleton({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +16,7 @@ class AnimeDetailsSkeleton extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Center(
-              child: ShimmerWidget.circular(
-                height: 200,
-                width: 200,
-              ),
+              child: ShimmerWidget.circular(height: 200, width: 200),
             ),
             const SizedBox(height: AppSizes.lg),
             const ShimmerWidget.rectangular(height: 14),
@@ -70,9 +67,7 @@ class AnimeDetailsSkeleton extends StatelessWidget {
             const SizedBox(height: AppSizes.lg),
             const ShimmerWidget.rectangular(height: 20, width: 80),
             const SizedBox(height: AppSizes.md),
-            const ShimmerWidget.rectangular(
-              height: 100,
-            ),
+            const ShimmerWidget.rectangular(height: 100),
           ],
         ),
       ),

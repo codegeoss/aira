@@ -7,7 +7,7 @@ part 'logout_user_cubit.freezed.dart';
 part 'logout_user_state.dart';
 
 class LogoutUserCubit extends Cubit<LogoutUserState> {
-  LogoutUserCubit({required AuthRepository authRepository})
+  new({required AuthRepository authRepository})
     : super(const LogoutUserState.initial()) {
     _authRepository = authRepository;
   }

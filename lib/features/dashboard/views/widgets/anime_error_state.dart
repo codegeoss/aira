@@ -1,8 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimeErrorState extends StatelessWidget {
-  const AnimeErrorState({
+  const new({
     required this.onRetry,
     super.key,
     this.message = 'Something went wrong',
@@ -21,11 +21,7 @@ class AnimeErrorState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 64,
-              color: theme.colorScheme.error,
-            ),
+            Icon(Icons.error_outline, size: 64, color: theme.colorScheme.error),
             const SizedBox(height: AppSizes.md),
             Text(
               message,

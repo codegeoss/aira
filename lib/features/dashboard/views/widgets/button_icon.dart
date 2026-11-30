@@ -1,12 +1,8 @@
 import 'package:aira/core/core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ButtonIcon extends StatelessWidget {
-  const ButtonIcon({
-    required this.icon,
-    this.onPressed,
-    super.key,
-  });
+  const new({required this.icon, this.onPressed, super.key});
 
   final IconData icon;
   final VoidCallback? onPressed;

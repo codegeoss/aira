@@ -4,14 +4,14 @@ import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class PersonalRegistrationScreen extends StatefulWidget {
-  const PersonalRegistrationScreen({this.email, super.key});
+  const new({this.email, super.key});
   final String? email;
 
   @override
@@ -76,9 +76,7 @@ class _PersonalRegistrationScreenState
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppStyles.kAppPadding,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
         child: Form(
           key: _formKey,
           child: Column(
@@ -153,9 +151,8 @@ class _PersonalRegistrationScreenState
                               );
 
                           unawaited(
-                            GoRouter.of(context).pushNamed(
-                              AppRouter.securityRegisterRoute,
-                            ),
+                            GoRouter.of(context)
+                                .pushNamed(AppRouter.securityRegisterRoute),
                           );
                         }
                       },
@@ -170,9 +167,7 @@ class _PersonalRegistrationScreenState
                   ),
                 ),
               ).fancyEntrance(index: 4),
-              const SizedBox(
-                height: 24,
-              ),
+              const SizedBox(height: 24),
               Container(
                 alignment: Alignment.center,
                 child: Text.rich(
@@ -194,9 +189,7 @@ class _PersonalRegistrationScreenState
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
-                            await GoRouter.of(
-                              context,
-                            ).pushReplacementNamed(
+                            await GoRouter.of(context).pushReplacementNamed(
                               AppRouter.validateEmailRoute,
                             );
                           },

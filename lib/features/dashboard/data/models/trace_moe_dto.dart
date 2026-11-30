@@ -6,19 +6,18 @@ part 'trace_moe_dto.g.dart';
 
 @freezed
 abstract class TraceMoeDto with _$TraceMoeDto {
-  const factory TraceMoeDto({
+  const factory({
     required int frameCount,
     required String error,
     required List<TraceMoeResultDto> result,
   }) = _TraceMoeDto;
 
-  factory TraceMoeDto.fromJson(Map<String, dynamic> json) =>
-      _$TraceMoeDtoFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$TraceMoeDtoFromJson(json);
 }
 
 @freezed
 abstract class TraceMoeResultDto with _$TraceMoeResultDto {
-  const factory TraceMoeResultDto({
+  const factory({
     required TraceMoeAnilistDto anilist,
     required String filename,
     required double duration,
@@ -31,13 +30,13 @@ abstract class TraceMoeResultDto with _$TraceMoeResultDto {
     @StringOrIntConverter() StringOrInt? episode,
   }) = _TraceMoeResultDto;
 
-  factory TraceMoeResultDto.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$TraceMoeResultDtoFromJson(json);
 }
 
 @freezed
 abstract class TraceMoeAnilistDto with _$TraceMoeAnilistDto {
-  const factory TraceMoeAnilistDto({
+  const factory({
     required int id,
     required int idMal,
     required TraceMoeTitleDto title,
@@ -45,18 +44,18 @@ abstract class TraceMoeAnilistDto with _$TraceMoeAnilistDto {
     required bool isAdult,
   }) = _TraceMoeAnilistDto;
 
-  factory TraceMoeAnilistDto.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$TraceMoeAnilistDtoFromJson(json);
 }
 
 @freezed
 abstract class TraceMoeTitleDto with _$TraceMoeTitleDto {
-  const factory TraceMoeTitleDto({
+  const factory({
     required String native,
     required String? romaji,
     required String? english,
   }) = _TraceMoeTitleDto;
 
-  factory TraceMoeTitleDto.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$TraceMoeTitleDtoFromJson(json);
 }

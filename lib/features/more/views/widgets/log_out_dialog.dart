@@ -4,14 +4,12 @@ import 'dart:io';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LogoutDialog extends StatefulWidget {
-  const LogoutDialog({
-    super.key,
-  });
+  const new({super.key});
 
   @override
   State<LogoutDialog> createState() => _LogoutDialogState();
@@ -41,9 +39,8 @@ class _LogoutDialogState extends State<LogoutDialog> {
     return Material(
       type: MaterialType.transparency,
       child: Container(
-        margin: const EdgeInsets.all(
-          20,
-        ).copyWith(bottom: Platform.isIOS ? null : vp + 2),
+        margin: const EdgeInsets.all(20)
+            .copyWith(bottom: Platform.isIOS ? null : vp + 2),
         padding: const EdgeInsets.all(AppSizes.sm).copyWith(bottom: vp + 2),
         decoration: ShapeDecoration(
           color: Theme.of(context).colorScheme.surface,
@@ -69,9 +66,8 @@ class _LogoutDialogState extends State<LogoutDialog> {
             const SizedBox(height: 16),
             Text(
               l10n.logout,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ).fancyEntrance(index: 1),
             const SizedBox(height: 8),
             Text(
@@ -108,9 +104,8 @@ class _LogoutDialogState extends State<LogoutDialog> {
                         loaded: (result) {
                           GoRouter.of(context).pop();
                           unawaited(
-                            GoRouter.of(
-                              context,
-                            ).pushNamed(AppRouter.validateEmailRoute),
+                            GoRouter.of(context)
+                                .pushNamed(AppRouter.validateEmailRoute),
                           );
                           _hiveService.clearBox();
                         },
@@ -121,8 +116,9 @@ class _LogoutDialogState extends State<LogoutDialog> {
                         onPressed: state.maybeWhen(
                           loading: () => null,
                           orElse: () =>
-                              () async =>
-                                  context.read<LogoutUserCubit>().logout(),
+                              () async => await context
+                                  .read<LogoutUserCubit>()
+                                  .logout(),
                         ),
                         color: AppColors.error,
                         child: state.maybeWhen(

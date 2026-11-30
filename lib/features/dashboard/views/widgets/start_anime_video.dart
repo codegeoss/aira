@@ -2,16 +2,13 @@ import 'dart:async';
 
 import 'package:aira/core/core.dart';
 import 'package:chewie/chewie.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
 class StartAnimeVideo extends StatefulWidget {
-  const StartAnimeVideo({
-    required this.video,
-    super.key,
-  });
+  const new({required this.video, super.key});
   final String video;
   @override
   State<StartAnimeVideo> createState() => _StartAnimeVideoState();

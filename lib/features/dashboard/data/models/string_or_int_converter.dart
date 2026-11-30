@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'string_or_int_converter.freezed.dart';
 
 class StringOrIntConverter implements JsonConverter<StringOrInt?, dynamic> {
-  const StringOrIntConverter();
+  const new();
 
   @override
   StringOrInt? fromJson(dynamic json) {
@@ -20,15 +20,12 @@ class StringOrIntConverter implements JsonConverter<StringOrInt?, dynamic> {
   @override
   dynamic toJson(StringOrInt? object) {
     if (object == null) return null;
-    return object.when(
-      stringValue: (str) => str,
-      intValue: (i) => i,
-    );
+    return object.when(stringValue: (str) => str, intValue: (i) => i);
   }
 }
 
 @freezed
 abstract class StringOrInt with _$StringOrInt {
-  const factory StringOrInt.stringValue(String value) = _StringValue;
-  const factory StringOrInt.intValue(int value) = _IntValue;
+  const factory stringValue(String value) = _StringValue;
+  const factory intValue(int value) = _IntValue;
 }

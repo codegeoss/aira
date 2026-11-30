@@ -6,7 +6,7 @@ part 'switch_theme_cubit.freezed.dart';
 part 'switch_theme_state.dart';
 
 class SwitchThemeCubit extends Cubit<SwitchThemeState> {
-  SwitchThemeCubit({required HiveService hiveService})
+  new({required HiveService hiveService})
     : super(const SwitchThemeState.initial()) {
     _hiveService = hiveService;
   }

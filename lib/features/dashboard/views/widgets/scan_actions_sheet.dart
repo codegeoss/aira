@@ -4,15 +4,13 @@ import 'dart:io';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScanActionsSheet extends StatefulWidget {
-  const ScanActionsSheet({
-    super.key,
-  });
+  const new({super.key});
 
   @override
   State<ScanActionsSheet> createState() => _ScanActionsSheetState();
@@ -40,14 +38,10 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
   }
 
   void _showImageOverlay(BuildContext context, {required File selectedImage}) {
-    unawaited(
-      showGeneralDialog(
-        context: context,
-        barrierColor: Colors.black.withValues(alpha: 0.2),
-        pageBuilder: (_, _, _) => SearchDialog(
-          selectedImage: selectedImage,
-        ),
-      ),
+    showGeneralDialog(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.2),
+      pageBuilder: (_, _, _) => SearchDialog(selectedImage: selectedImage),
     );
   }
 
@@ -60,9 +54,8 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
     return Material(
       type: MaterialType.transparency,
       child: Container(
-        margin: const EdgeInsets.all(
-          20,
-        ).copyWith(bottom: Platform.isIOS ? null : vp + 2),
+        margin: const EdgeInsets.all(20)
+            .copyWith(bottom: Platform.isIOS ? null : vp + 2),
         padding: const EdgeInsets.all(AppSizes.sm).copyWith(bottom: vp + 2),
         decoration: ShapeDecoration(
           color: Theme.of(context).colorScheme.surface,
@@ -76,12 +69,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  l10n.scanActions,
-                  style: const TextStyle(
-                    fontSize: 16,
-                  ),
-                ),
+                Text(l10n.scanActions, style: const TextStyle(fontSize: 16)),
                 GestureDetector(
                   onTap: () => GoRouter.of(context).pop(),
                   child: const Icon(
@@ -92,9 +80,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 ),
               ],
             ).fancyEntrance(),
-            SizedBox(
-              height: size.height * 0.012,
-            ),
+            SizedBox(height: size.height * 0.012),
             ListTile(
               onTap: () async {
                 final pickedFile = await _pickImage(ImageSource.camera);
@@ -114,9 +100,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               leading: const Icon(Icons.camera_alt_outlined),
               title: Text(
                 l10n.takeAPhoto,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Text(
                 l10n.useYourPhoneCameraToTakeAPicture,
@@ -132,9 +116,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 weight: 10,
               ),
             ).fancyEntrance(index: 1),
-            Divider(
-              color: Colors.grey.shade300,
-            ).fancyEntrance(index: 2),
+            Divider(color: Colors.grey.shade300).fancyEntrance(index: 2),
             ListTile(
               onTap: () async {
                 final pickedFile = await _pickImage(ImageSource.gallery);
@@ -154,9 +136,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
               leading: const Icon(Icons.photo_library_outlined),
               title: Text(
                 l10n.pickFromGallery,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Text(
                 l10n.selectAnImageFromYourDevice,
