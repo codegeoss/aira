@@ -1,3 +1,4 @@
+import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
@@ -40,7 +41,7 @@ class _AppState extends State<App> {
                   loaded: (result) => switch (result) {
                     UserTheme.light => AppTheme.lightTheme,
                     UserTheme.dark => AppTheme.darkTheme,
-                    null => AppTheme.lightTheme,
+                    _ => AppTheme.lightTheme,
                   },
                 ),
                 locale: langState.maybeWhen(

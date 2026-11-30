@@ -1,4 +1,4 @@
-import 'package:aira/core/core.dart';
+import 'package:aira/common/common.dart';
 
 class AiraValues {
   new({

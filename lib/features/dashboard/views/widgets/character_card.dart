@@ -1,4 +1,3 @@
-import 'package:aira/core/core.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CharacterCard extends StatelessWidget {
