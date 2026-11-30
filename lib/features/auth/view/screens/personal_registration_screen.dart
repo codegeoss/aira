@@ -80,127 +80,131 @@ class _PersonalRegistrationScreenState
         padding: const EdgeInsets.symmetric(horizontal: AppStyles.kAppPadding),
         child: Form(
           key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const StepProgressIndicator(
-                totalSteps: 2,
-                currentStep: 1,
-                size: 6,
-                selectedColor: Color(0xFFFF4A00),
-                unselectedColor: Color(0xFFDEE3EB),
-                roundedEdges: Radius.circular(10),
-              ).fancyEntrance(),
-              SizedBox(height: size.height * 0.025),
-              Text(
-                l10n.personalDetails,
-                style: AppStyles.kTextFieldLabelStyle.copyWith(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                ),
-              ).fancyEntrance(index: 1),
-              SizedBox(height: size.height * 0.009),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 70),
-                child: Text(
-                  l10n.inputYourPersonalDetails,
-                  textAlign: TextAlign.center,
+          child: AutofillGroup(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const StepProgressIndicator(
+                  totalSteps: 2,
+                  currentStep: 1,
+                  size: 6,
+                  selectedColor: Color(0xFFFF4A00),
+                  unselectedColor: Color(0xFFDEE3EB),
+                  roundedEdges: Radius.circular(10),
+                ).fancyEntrance(),
+                SizedBox(height: size.height * 0.025),
+                Text(
+                  l10n.personalDetails,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: AppColors.customGrey,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
                   ),
-                ),
-              ).fancyEntrance(index: 2),
-              SizedBox(height: size.height * 0.04),
-              CustomTextField(
-                hintText: l10n.enterUsername,
-                label: l10n.username,
-                textEditingController: _usernameTextEditingController,
-                keyBoard: TextInputType.text,
-                validator: ValidationHelper.validateName,
-              ).fancyEntrance(index: 3),
-              SizedBox(height: size.height * 0.03),
-              CustomTextField(
-                label: l10n.emailAddress,
-                hintText: l10n.enterEmail,
-                keyBoard: TextInputType.emailAddress,
-                textCapitalization: TextCapitalization.none,
-                textInputAction: TextInputAction.done,
-                autovalidateMode: AutovalidateMode.onUserInteraction,
-                validator: (value) {
-                  if (value!.trim().isEmpty) {
-                    return l10n.inputEmail;
-                  } else if (!ValidationHelper.validateEmail(value)) {
-                    return l10n.inputValidEmail;
-                  }
-                  return null;
-                },
-                textEditingController: _emailTextEditingController,
-              ).fancyEntrance(index: 3),
-              SizedBox(height: size.height * 0.04),
-              BlockButtonWidget(
-                onPressed:
-                    _usernameTextEditingController.text.isEmpty &&
-                        _emailTextEditingController.text.isEmpty
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {
-                          context
-                              .read<UpdateUserDetailsCubit>()
-                              .addUsernameEmail(
-                                name: _usernameTextEditingController.text,
-                                email: _emailTextEditingController.text,
-                              );
-
-                          unawaited(
-                            GoRouter.of(context)
-                                .pushNamed(AppRouter.securityRegisterRoute),
-                          );
-                        }
-                      },
-                child: Text(
-                  l10n.next,
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color:
-                        _usernameTextEditingController.text.isEmpty &&
-                            _emailTextEditingController.text.isEmpty
-                        ? AppColors.customGrey
-                        : Colors.white,
-                  ),
-                ),
-              ).fancyEntrance(index: 4),
-              const SizedBox(height: 24),
-              Container(
-                alignment: Alignment.center,
-                child: Text.rich(
-                  TextSpan(
-                    text: l10n.alreadyHaveAnAccount,
+                ).fancyEntrance(index: 1),
+                SizedBox(height: size.height * 0.009),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 70),
+                  child: Text(
+                    l10n.inputYourPersonalDetails,
+                    textAlign: TextAlign.center,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
-                      fontWeight: FontWeight.w600,
                       color: AppColors.customGrey,
-                      fontFamily: GoogleFonts.inter().fontFamily,
                     ),
-                    children: <TextSpan>[
-                      TextSpan(
-                        text: l10n.login,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                          color: AppColors.customIndigo,
-                          fontFamily: GoogleFonts.inter().fontFamily,
-                        ),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () async {
-                            await GoRouter.of(context).pushReplacementNamed(
-                              AppRouter.validateEmailRoute,
-                            );
-                          },
-                      ),
-                    ],
                   ),
-                ),
-              ).fancyEntrance(index: 4),
-              SizedBox(height: size.height * 0.024),
-            ],
+                ).fancyEntrance(index: 2),
+                SizedBox(height: size.height * 0.04),
+                CustomTextField(
+                  hintText: l10n.enterUsername,
+                  label: l10n.username,
+                  autofillHints: const [AutofillHints.username],
+                  textEditingController: _usernameTextEditingController,
+                  keyBoard: TextInputType.text,
+                  validator: ValidationHelper.validateName,
+                ).fancyEntrance(index: 3),
+                SizedBox(height: size.height * 0.03),
+                CustomTextField(
+                  label: l10n.emailAddress,
+                  hintText: l10n.enterEmail,
+                  autofillHints: const [AutofillHints.email],
+                  keyBoard: TextInputType.emailAddress,
+                  textCapitalization: TextCapitalization.none,
+                  textInputAction: TextInputAction.done,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) {
+                    if (value!.trim().isEmpty) {
+                      return l10n.inputEmail;
+                    } else if (!ValidationHelper.validateEmail(value)) {
+                      return l10n.inputValidEmail;
+                    }
+                    return null;
+                  },
+                  textEditingController: _emailTextEditingController,
+                ).fancyEntrance(index: 3),
+                SizedBox(height: size.height * 0.04),
+                BlockButtonWidget(
+                  onPressed:
+                      _usernameTextEditingController.text.isEmpty &&
+                          _emailTextEditingController.text.isEmpty
+                      ? null
+                      : () {
+                          if (_formKey.currentState!.validate()) {
+                            context
+                                .read<UpdateUserDetailsCubit>()
+                                .addUsernameEmail(
+                                  name: _usernameTextEditingController.text,
+                                  email: _emailTextEditingController.text,
+                                );
+
+                            unawaited(
+                              GoRouter.of(context)
+                                  .pushNamed(AppRouter.securityRegisterRoute),
+                            );
+                          }
+                        },
+                  child: Text(
+                    l10n.next,
+                    style: AppStyles.kTextFieldLabelStyle.copyWith(
+                      color:
+                          _usernameTextEditingController.text.isEmpty &&
+                              _emailTextEditingController.text.isEmpty
+                          ? AppColors.customGrey
+                          : Colors.white,
+                    ),
+                  ),
+                ).fancyEntrance(index: 4),
+                const SizedBox(height: 24),
+                Container(
+                  alignment: Alignment.center,
+                  child: Text.rich(
+                    TextSpan(
+                      text: l10n.alreadyHaveAnAccount,
+                      style: AppStyles.kTextFieldLabelStyle.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.customGrey,
+                        fontFamily: GoogleFonts.inter().fontFamily,
+                      ),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: l10n.login,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: AppColors.customIndigo,
+                            fontFamily: GoogleFonts.inter().fontFamily,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () async {
+                              await GoRouter.of(context).pushReplacementNamed(
+                                AppRouter.validateEmailRoute,
+                              );
+                            },
+                        ),
+                      ],
+                    ),
+                  ),
+                ).fancyEntrance(index: 4),
+                SizedBox(height: size.height * 0.024),
+              ],
+            ),
           ),
         ),
       ),

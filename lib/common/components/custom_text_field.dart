@@ -26,6 +26,7 @@ class CustomTextField extends StatelessWidget {
     this.autovalidateMode,
     this.isEnabled,
     this.initialValue,
+    this.autofillHints,
   });
   final String? label;
   final bool obscure;
@@ -48,6 +49,7 @@ class CustomTextField extends StatelessWidget {
   final AutovalidateMode? autovalidateMode;
   final bool? isEnabled;
   final String? initialValue;
+  final Iterable<String>? autofillHints;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +74,7 @@ class CustomTextField extends StatelessWidget {
       cursorColor: Colors.grey,
       initialValue: initialValue,
       autovalidateMode: autovalidateMode,
+      autofillHints: autofillHints,
       decoration: InputDecoration(
         filled: true,
         fillColor: context.isDarkMode ? Colors.black : Colors.white,
