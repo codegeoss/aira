@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -15,6 +19,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final _emailAddressTextEditingController = TextEditingController(
+    text: kDebugMode ? 'denzelgatugu@gmail.com' : '',
+  );
   final _passwordTextEditingController = TextEditingController(
     text: kDebugMode ? 'Denzel@123' : '',
   );
@@ -23,15 +30,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void initState() {
-    _passwordTextEditingController.addListener(() {
-      setState(() {});
-    });
     super.initState();
+
+    _emailAddressTextEditingController.addListener(_onFieldChanged);
+    _passwordTextEditingController.addListener(_onFieldChanged);
   }
+
+  void _onFieldChanged() => setState(() {});
 
   @override
   void dispose() {
-    _passwordTextEditingController.dispose();
+    _emailAddressTextEditingController
+      ..removeListener(_onFieldChanged)
+      ..dispose();
+    _passwordTextEditingController
+      ..removeListener(_onFieldChanged)
+      ..dispose();
     super.dispose();
   }
 
@@ -39,6 +53,8 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final l10n = context.l10n;
+    final isDarkMode = context.isDarkMode;
+
     return Scaffold(
       appBar: MainAppBar(
         child: Column(
@@ -51,14 +67,15 @@ class _LoginScreenState extends State<LoginScreen> {
               style: AppStyles.kTextFieldLabelStyle.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
-                color: context.isDarkMode ? Colors.black : Colors.white,
+                color: isDarkMode ? Colors.black : Colors.white,
               ),
             ),
             Text(
               l10n.letsLogYouIn,
               softWrap: true,
               style: AppStyles.kTextFieldLabelStyle.copyWith(
-                color: context.isDarkMode ? Colors.black : Colors.white,
+                fontSize: 14,
+                color: isDarkMode ? Colors.black : Colors.white,
               ),
             ),
           ],
@@ -73,24 +90,42 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               SizedBox(height: size.height * 0.025),
               Text(
-                l10n.yourPassword,
-                style: const TextStyle(
+                l10n.letsLogYouIn,
+                style: AppStyles.kTextFieldLabelStyle.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
-              ).fancyEntrance(),
+              ).fancyEntrance(index: 1),
               SizedBox(height: size.height * 0.009),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 60),
+                padding: const EdgeInsets.symmetric(horizontal: 70),
                 child: Text(
-                  l10n.pleaseEnterYourPassword,
+                  l10n.pleaseEnterAndConfirmYourEmail,
                   textAlign: TextAlign.center,
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     color: AppColors.customGrey,
                   ),
                 ),
-              ).fancyEntrance(index: 1),
+              ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.04),
+              CustomTextField(
+                label: l10n.emailAddress,
+                hintText: l10n.enterEmail,
+                keyBoard: TextInputType.emailAddress,
+                textCapitalization: TextCapitalization.none,
+                textInputAction: TextInputAction.next,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) {
+                  if (value!.trim().isEmpty) {
+                    return l10n.inputEmail;
+                  } else if (!ValidationHelper.validateEmail(value)) {
+                    return l10n.inputValidEmail;
+                  }
+                  return null;
+                },
+                textEditingController: _emailAddressTextEditingController,
+              ).fancyEntrance(),
+              SizedBox(height: size.height * 0.035),
               CustomTextField(
                 textEditingController: _passwordTextEditingController,
                 validator: (value) {
@@ -99,29 +134,23 @@ class _LoginScreenState extends State<LoginScreen> {
                   }
                   return null;
                 },
-                onChanged: (value) {},
                 keyBoard: TextInputType.visiblePassword,
                 obscure: _isObscured,
                 label: l10n.password,
                 hintText: l10n.enterPassword,
+                textInputAction: TextInputAction.done,
                 suffixIcon: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      _isObscured = !_isObscured;
-                    });
-                  },
-                  icon: _isObscured
-                      ? const Icon(
-                          Icons.visibility_outlined,
-                          color: AppColors.customGrey,
-                        )
-                      : const Icon(
-                          Icons.visibility_off_outlined,
-                          color: AppColors.customGrey,
-                        ),
+                  onPressed: () => setState(() => _isObscured = !_isObscured),
+                  icon: Icon(
+                    _isObscured
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    color: AppColors.customGrey,
+                    size: 20,
+                  ),
                 ),
-              ).fancyEntrance(index: 2),
-              SizedBox(height: size.height * 0.02),
+              ).fancyEntrance(index: 1),
+              SizedBox(height: size.height * 0.018),
               Align(
                 alignment: Alignment.centerRight,
                 child: GestureDetector(
@@ -132,12 +161,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     l10n.forgotPassword,
                     style: AppStyles.kTextFieldLabelStyle.copyWith(
                       color: AppColors.customIndigo,
-                      fontSize: 14,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
-              ).fancyEntrance(index: 3),
+              ).fancyEntrance(index: 2),
               SizedBox(height: size.height * 0.04),
               BlocConsumer<LoginUserCubit, LoginUserState>(
                 listener: (context, state) {
@@ -147,8 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       message: result.error,
                     ),
                     loaded: (result) {
-                      if (result.response.user != null &&
-                          result.response.session != null) {
+                      if (result.user != null) {
                         GoRouter.of(context).goNamed(AppRouter.landingRoute);
                       } else {
                         NotificationHelper.showToast(
@@ -163,11 +191,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   return BlockButtonWidget(
                     onPressed: state.maybeWhen(
                       loading: () => null,
-                      orElse: () => _passwordTextEditingController.text.isEmpty
+                      orElse: () =>
+                          _passwordTextEditingController.text.isEmpty &&
+                              _emailAddressTextEditingController.text.isEmpty
                           ? null
                           : () async {
                               if (_formKey.currentState!.validate()) {
                                 await context.read<LoginUserCubit>().loginUser(
+                                  email:
+                                      _emailAddressTextEditingController.text,
                                   password: _passwordTextEditingController.text,
                                 );
                               }
@@ -186,6 +218,45 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   );
                 },
+              ).fancyEntrance(index: 3),
+              SizedBox(height: size.height * 0.024),
+              Container(
+                alignment: Alignment.center,
+                child: Text.rich(
+                  TextSpan(
+                    text: l10n.dontHaveAnAccount,
+                    style: AppStyles.kTextFieldLabelStyle.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.customGrey,
+                      fontFamily: GoogleFonts.inter().fontFamily,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: l10n.register,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                          color: AppColors.customIndigo,
+                          fontFamily: GoogleFonts.inter().fontFamily,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            context
+                                .read<UpdateUserDetailsCubit>()
+                                .updateUserDetails(
+                                  userDetails: UserDto(
+                                    email:
+                                        _emailAddressTextEditingController.text,
+                                  ),
+                                );
+
+                            unawaited(GoRouter.of(context)
+                                .pushNamed(AppRouter.personalRegisterRoute));
+                          },
+                      ),
+                    ],
+                  ),
+                ),
               ).fancyEntrance(index: 4),
               SizedBox(height: size.height * 0.024),
             ],

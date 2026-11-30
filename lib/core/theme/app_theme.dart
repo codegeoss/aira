@@ -7,6 +7,7 @@ class AppTheme {
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     fontFamily: GoogleFonts.inter().fontFamily,
+    textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
     colorScheme: const ColorScheme.light(primary: Colors.indigoAccent),
   );
 
@@ -15,6 +16,7 @@ class AppTheme {
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     fontFamily: GoogleFonts.inter().fontFamily,
+    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
     colorScheme: const ColorScheme.dark(primary: Colors.indigoAccent),
   );
 }

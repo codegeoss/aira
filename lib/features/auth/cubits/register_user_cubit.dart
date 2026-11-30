@@ -1,8 +1,9 @@
+import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'register_user_cubit.freezed.dart';
 part 'register_user_state.dart';
@@ -29,23 +30,21 @@ class RegisterUserCubit extends Cubit<RegisterUserState> {
         password: password,
       );
 
-      if (response.user != null && response.session != null) {
+      if (response != null) {
         _hiveService.persistUserDetails(
           userDetails: UserDto(
-            id: response.user!.id,
-            email: response.user!.email,
-            username: user.username,
+            id: response.uid,
+            email: response.email,
+            username: response.displayName,
           ),
         );
       } else {
         emit(const RegisterUserState.error(error: 'Something went wrong'));
       }
 
-      emit(RegisterUserState.loaded(response: response));
-    } on AuthApiException catch (e) {
-      emit(RegisterUserState.error(error: e.message));
-    } on PostgrestException catch (e) {
-      emit(RegisterUserState.error(error: e.message));
+      emit(RegisterUserState.loaded(user: response));
+    } on FirebaseAuthException catch (e) {
+      emit(RegisterUserState.error(error: e.message ?? ''));
     } on Exception catch (e) {
       emit(RegisterUserState.error(error: e.toString()));
     }

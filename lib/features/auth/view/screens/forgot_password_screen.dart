@@ -1,5 +1,4 @@
 import 'package:aira/common/common.dart';
-import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -97,7 +96,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 validator: (value) {
                   if (value!.trim().isEmpty) {
                     return l10n.inputEmail;
-                  } else if (!InputValidation.validateEmail(value)) {
+                  } else if (!ValidationHelper.validateEmail(value)) {
                     return l10n.inputValidEmail;
                   }
                   return null;

@@ -12,8 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class PersonalRegistrationScreen extends StatefulWidget {
-  const new({this.email, super.key});
-  final String? email;
+  const new({super.key});
 
   @override
   State<PersonalRegistrationScreen> createState() =>
@@ -25,6 +24,7 @@ class _PersonalRegistrationScreenState
   final _usernameTextEditingController = TextEditingController();
   final _emailTextEditingController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  final UserDto? _user = locator<HiveService>().retrieveUserDetails();
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class _PersonalRegistrationScreenState
       ..addListener(() {
         setState(() {});
       })
-      ..text = widget.email ?? '';
+      ..text = _user?.email ?? '';
     super.initState();
   }
 
@@ -116,7 +116,7 @@ class _PersonalRegistrationScreenState
                 label: l10n.username,
                 textEditingController: _usernameTextEditingController,
                 keyBoard: TextInputType.text,
-                validator: InputValidation.validateName,
+                validator: ValidationHelper.validateName,
               ).fancyEntrance(index: 3),
               SizedBox(height: size.height * 0.03),
               CustomTextField(
@@ -129,7 +129,7 @@ class _PersonalRegistrationScreenState
                 validator: (value) {
                   if (value!.trim().isEmpty) {
                     return l10n.inputEmail;
-                  } else if (!InputValidation.validateEmail(value)) {
+                  } else if (!ValidationHelper.validateEmail(value)) {
                     return l10n.inputValidEmail;
                   }
                   return null;

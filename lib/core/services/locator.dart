@@ -1,5 +1,6 @@
+import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
-import 'package:aira/features/features.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -13,7 +14,10 @@ void setUpLocator() {
     ..registerSingleton<GraphqlUtil>(GraphqlUtil())
     ..registerSingleton<SupabaseClient>(Supabase.instance.client)
     ..registerSingleton<AuthRepository>(
-      AuthRepository(supabase: locator<SupabaseClient>()),
+      AuthRepository(
+        supabase: locator<SupabaseClient>(),
+        firebaseAuth: FirebaseAuth.instance,
+      ),
     )
     ..registerSingleton(
       DashRepository(

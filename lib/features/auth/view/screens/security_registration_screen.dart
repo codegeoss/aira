@@ -180,8 +180,7 @@ class _SecurityRegistrationScreenState
                       message: result.error,
                     ),
                     loaded: (result) {
-                      if (result.response.user != null &&
-                          result.response.session != null) {
+                      if (result.user != null) {
                         GoRouter.of(context).goNamed(AppRouter.landingRoute);
                       } else {
                         NotificationHelper.showToast(

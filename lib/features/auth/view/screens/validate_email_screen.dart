@@ -104,7 +104,7 @@ class _ValidateEmailScreenState extends State<ValidateEmailScreen> {
                 validator: (value) {
                   if (value!.trim().isEmpty) {
                     return l10n.inputEmail;
-                  } else if (!InputValidation.validateEmail(value)) {
+                  } else if (!ValidationHelper.validateEmail(value)) {
                     return l10n.inputValidEmail;
                   }
                   return null;
