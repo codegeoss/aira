@@ -14,20 +14,15 @@ jobs:
         uses: actions/setup-java@v5
         with:
           java-version: '17'
-          distribution: 'adopt'
+          distribution: 'Temurin'
           
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3"
 
       - name: Flutter version
         run: flutter --version
-
-      - name: Create .env with Supabase secrets
-        run: |
-          echo "SUPABASE_URL=${{ secrets.SUPABASE_URL }}" >> .env
-          echo "SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}" >> .env
 
       - name: Install Dependencies
         run: flutter packages get
@@ -43,7 +38,7 @@ jobs:
 
       - name: Download Android keystore
         id: android_keystore
-        uses: timheuer/base64-to-file@v1.2
+        uses: timheuer/base64-to-file@v2.0
         with:
           fileName: key.jks
           encodedString: ${{ secrets.RELEASE_KEYSTORE }}
