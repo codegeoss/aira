@@ -1,20 +1,32 @@
+import 'package:aira/common/constants/enums.dart';
+import 'package:aira/common/constants/global.dart';
 import 'package:aira/features/features.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class StatsRepository {
-  new({required this._supabase});
+  new({required this._firebaseFirestore});
 
-  late final SupabaseClient _supabase;
-  static const String _statsTable = 'search_stats';
+  late final FirebaseFirestore _firebaseFirestore;
+  final BuildFlavour _buildFlavour = AiraConfig.instance!.values.buildFlavour;
+
+  String get _statsCollection => switch (_buildFlavour) {
+    .development => 'development_search_stats',
+    .production => 'production_search_stats',
+    _ => throw UnsupportedError(
+      'Unsupported build flavour: ${_buildFlavour.toString()}',
+    ),
+  };
+
+  CollectionReference<Map<String, dynamic>> get _statsRef =>
+      _firebaseFirestore.collection(_statsCollection);
 
   Future<bool> updateSearchStats(SearchStatsDto stats) async {
     try {
-      final response = await _supabase
-          .from(_statsTable)
-          .upsert(stats.toJson(), onConflict: 'user_id')
-          .select();
+      await _statsRef
+          .doc(stats.userId)
+          .set(stats.toJson(), SetOptions(merge: true));
 
-      return response.isNotEmpty;
+      return true;
     } catch (_) {
       rethrow;
     }
@@ -22,16 +34,14 @@ class StatsRepository {
 
   Stream<SearchStatsDto?> fetchSearchStats({required String userId}) {
     try {
-      final stats = _supabase
-          .from(_statsTable)
-          .stream(primaryKey: ['id'])
-          .eq('user_id', userId)
+      return _statsRef
+          .doc(userId)
+          .snapshots()
           .map(
-            (rows) =>
-                rows.isNotEmpty ? SearchStatsDto.fromJson(rows.first) : null,
+            (snapshot) => snapshot.exists
+                ? SearchStatsDto.fromJson(snapshot.data()!)
+                : null,
           );
-
-      return stats;
     } catch (_) {
       rethrow;
     }
@@ -42,34 +52,33 @@ class StatsRepository {
     required bool isSuccess,
   }) async {
     try {
-      final response = await _supabase
-          .from(_statsTable)
-          .select()
-          .eq('user_id', userId)
-          .maybeSingle();
+      return await _firebaseFirestore.runTransaction((transaction) async {
+        final document = _statsRef.doc(userId);
+        final snapshot = await transaction.get(document);
 
-      final currentStats = response != null
-          ? SearchStatsDto.fromJson(response)
-          : SearchStatsDto(
-              userId: userId,
-              totalSearches: 0,
-              searchesFailed: 0,
-              searchesPassed: 0,
-            );
+        final currentStats = snapshot.exists
+            ? SearchStatsDto.fromJson(snapshot.data()!)
+            : SearchStatsDto(
+                userId: userId,
+                totalSearches: 0,
+                searchesFailed: 0,
+                searchesPassed: 0,
+              );
 
-      final updatedStats = currentStats.copyWith(
-        totalSearches: currentStats.totalSearches + 1,
-        searchesPassed: isSuccess
-            ? currentStats.searchesPassed + 1
-            : currentStats.searchesPassed,
-        searchesFailed: isSuccess
-            ? currentStats.searchesFailed
-            : currentStats.searchesFailed + 1,
-      );
+        final updatedStats = currentStats.copyWith(
+          totalSearches: currentStats.totalSearches + 1,
+          searchesPassed: isSuccess
+              ? currentStats.searchesPassed + 1
+              : currentStats.searchesPassed,
+          searchesFailed: isSuccess
+              ? currentStats.searchesFailed
+              : currentStats.searchesFailed + 1,
+        );
 
-      final isUpdated = await updateSearchStats(updatedStats);
+        transaction.set(document, updatedStats.toJson());
 
-      return isUpdated;
+        return true;
+      });
     } catch (_) {
       rethrow;
     }

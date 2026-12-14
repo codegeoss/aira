@@ -1,5 +1,6 @@
 import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -26,6 +27,6 @@ void setUpLocator() {
       MoreRepository(supabase: locator<SupabaseClient>()),
     )
     ..registerSingleton<StatsRepository>(
-      StatsRepository(supabase: locator<SupabaseClient>()),
+      StatsRepository(firebaseFirestore: FirebaseFirestore.instance),
     );
 }
