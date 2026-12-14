@@ -7,6 +7,7 @@ import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 
@@ -45,7 +46,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
         elevation: 0,
         leading: IconButton(
           icon: Icon(
-            Icons.arrow_back_ios_new,
+            Iconsax.arrow_left_2_copy,
             color: context.isDarkMode ? Colors.black87 : Colors.white70,
           ),
           onPressed: () => GoRouter.of(context).pop(),
@@ -180,7 +181,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                   ),
                                 ),
                                 icon: Icon(
-                                  Icons.play_circle_fill_rounded,
+                                  Iconsax.play_circle_copy,
                                   color: context.isDarkMode
                                       ? Colors.black
                                       : Colors.white,
@@ -227,9 +228,8 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                                 builder: (context, state) {
                                   return ButtonIcon(
                                     icon: state.maybeWhen(
-                                      loading: () => Icons.sync_rounded,
-                                      orElse: () =>
-                                          Icons.bookmark_border_rounded,
+                                      loading: () => Iconsax.refresh_copy,
+                                      orElse: () => Iconsax.bookmark_2_copy,
                                     ),
                                     onPressed: state.maybeWhen(
                                       loading: () => null,
@@ -251,7 +251,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               ),
                               const SizedBox(width: 8),
                               ButtonIcon(
-                                icon: Icons.send_rounded,
+                                icon: Iconsax.send_2_copy,
                                 onPressed: () async {
                                   return await CommonHelper.launchInBrowser(
                                     '${AppLinks.anilistTrack}/${widget.media.anilist.id}',
@@ -260,7 +260,7 @@ class _AnimeDetailScreenState extends State<AnimeDetailScreen> {
                               ),
                               const SizedBox(width: 8),
                               ButtonIcon(
-                                icon: Icons.share_rounded,
+                                icon: Iconsax.share_copy,
                                 onPressed: () async {
                                   await CommonHelper.shareUrl(
                                     context,

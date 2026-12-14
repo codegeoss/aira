@@ -20,15 +20,13 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
 
   late MoreRepository _moreRepository;
   late HiveService _hiveService;
-  StreamSubscription<List<TraceMoeResultDto>>? _animeSubscription;
 
   Future<void> fetchAnime() async {
     try {
       emit(const FetchAnimeState.loading());
       final user = _hiveService.retrieveUserDetails()!;
 
-      await _animeSubscription?.cancel();
-      _animeSubscription = _moreRepository
+      _moreRepository
           .fetchAnime(user.id!)
           .listen(
             (anime) {
@@ -64,11 +62,5 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
 
       emit(FetchAnimeState.loaded(animes: filteredAnime));
     }
-  }
-
-  @override
-  Future<void> close() async {
-    await _animeSubscription?.cancel();
-    return await super.close();
   }
 }

@@ -20,15 +20,13 @@ class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
 
   late StatsRepository _statsRepository;
   late HiveService _hiveService;
-  StreamSubscription<SearchStatsDto?>? _statsSubscription;
 
   Future<void> fetchSearchStats() async {
     try {
       emit(const FetchSearchStatsState.loading());
       final user = _hiveService.retrieveUserDetails()!;
 
-      await _statsSubscription?.cancel();
-      _statsSubscription = _statsRepository
+      _statsRepository
           .fetchSearchStats(userId: user.id!)
           .listen(
             (stats) {
@@ -41,11 +39,5 @@ class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
     } on Exception catch (e) {
       emit(FetchSearchStatsState.error(error: e.toString()));
     }
-  }
-
-  @override
-  Future<void> close() async {
-    await _statsSubscription?.cancel();
-    return await super.close();
   }
 }

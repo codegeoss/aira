@@ -5,6 +5,7 @@ import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pull_down_button/pull_down_button.dart';
 
@@ -58,7 +59,7 @@ class MoreScreen extends StatelessWidget {
                           .retrieveUserDetails();
                       return ListTile(
                         leading: const Icon(
-                          Icons.person_outline_rounded,
+                          Iconsax.user_copy,
                           color: AppColors.darkColor,
                           size: 28,
                         ),
@@ -80,7 +81,7 @@ class MoreScreen extends StatelessWidget {
                               ),
                         ),
                         trailing: const Icon(
-                          Icons.edit,
+                          Iconsax.edit_copy,
                           color: AppColors.customIndigo,
                         ),
                       );
@@ -92,9 +93,9 @@ class MoreScreen extends StatelessWidget {
             MenuOption(
               onTap: () =>
                   GoRouter.of(context).pushNamed(AppRouter.bookmarksRoute),
-              leading: const Icon(Icons.bookmark_border_outlined, size: 30),
+              leading: const Icon(Iconsax.bookmark_2_copy, size: 25),
               title: l10n.bookmarks,
-              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 20),
+              trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
             ).fancyEntrance(index: 1),
             BlocBuilder<SwitchThemeCubit, SwitchThemeState>(
               builder: (context, state) {
@@ -118,7 +119,7 @@ class MoreScreen extends StatelessWidget {
                                 .switchTheme(UserTheme.light),
                             selected: theme == UserTheme.light,
                             title: l10n.lightMode,
-                            icon: Icons.light_mode_outlined,
+                            icon: Iconsax.sun_copy,
                           ),
                           PullDownMenuItem.selectable(
                             onTap: () => context
@@ -126,17 +127,14 @@ class MoreScreen extends StatelessWidget {
                                 .switchTheme(UserTheme.dark),
                             selected: theme == UserTheme.dark,
                             title: l10n.darkMode,
-                            icon: Icons.dark_mode_outlined,
+                            icon: Iconsax.moon_copy,
                           ),
                         ],
                       ),
-                      leading: const Icon(
-                        Icons.invert_colors_on_outlined,
-                        size: 30,
-                      ),
+                      leading: const Icon(Iconsax.color_swatch_copy, size: 25),
                       title: l10n.theme,
                       trailing: const Icon(
-                        Icons.arrow_forward_ios_rounded,
+                        Iconsax.arrow_right_3_copy,
                         size: 20,
                       ),
                     );
@@ -166,7 +164,7 @@ class MoreScreen extends StatelessWidget {
                                 .changeLanguage(Language.english),
                             selected: language == Language.english,
                             title: l10n.english,
-                            icon: Icons.translate_outlined,
+                            icon: Iconsax.translate_copy,
                           ),
                           PullDownMenuItem.selectable(
                             onTap: () => context
@@ -174,14 +172,17 @@ class MoreScreen extends StatelessWidget {
                                 .changeLanguage(Language.swahili),
                             selected: language == Language.swahili,
                             title: l10n.swahili,
-                            icon: Icons.translate_outlined,
+                            icon: Iconsax.translate_copy,
                           ),
                         ],
                       ),
-                      leading: const Icon(Icons.language_outlined, size: 30),
+                      leading: const Icon(
+                        Iconsax.language_square_copy,
+                        size: 25,
+                      ),
                       title: l10n.language,
                       trailing: const Icon(
-                        Icons.arrow_forward_ios_rounded,
+                        Iconsax.arrow_right_3_copy,
                         size: 20,
                       ),
                     );
@@ -191,9 +192,9 @@ class MoreScreen extends StatelessWidget {
             ).fancyEntrance(index: 3),
             MenuOption(
               onTap: () {},
-              leading: const Icon(Icons.link_outlined, size: 30),
+              leading: const Icon(Iconsax.link_2_copy, size: 25),
               title: l10n.privacyPolicy,
-              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 20),
+              trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
             ).fancyEntrance(index: 4),
             MenuOption(
               onTap: () => showModalBottomSheet<Widget>(
@@ -201,7 +202,7 @@ class MoreScreen extends StatelessWidget {
                 isScrollControlled: true,
                 builder: (context) => const Wrap(children: [LogoutDialog()]),
               ),
-              leading: const Icon(Icons.logout_outlined, size: 30),
+              leading: const Icon(Iconsax.logout_1_copy, size: 25),
               title: l10n.logout,
             ).fancyEntrance(index: 5),
             SizedBox(height: size.height * 0.04),

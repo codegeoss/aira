@@ -6,6 +6,7 @@ import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -79,7 +80,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 }
               },
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.camera_alt_outlined),
+              leading: const Icon(Iconsax.camera_copy),
               title: Text(
                 l10n.takeAPhoto,
                 style: const TextStyle(fontWeight: FontWeight.bold),
@@ -117,7 +118,7 @@ class _ScanActionsSheetState extends State<ScanActionsSheet> {
                 }
               },
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(Iconsax.gallery_copy),
               title: Text(
                 l10n.pickFromGallery,
                 style: const TextStyle(fontWeight: FontWeight.bold),

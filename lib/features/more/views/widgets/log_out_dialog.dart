@@ -6,6 +6,7 @@ import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LogoutDialog extends StatefulWidget {
@@ -39,7 +40,7 @@ class _LogoutDialogState extends State<LogoutDialog> {
             ),
             padding: const EdgeInsets.all(16),
             child: const Icon(
-              Icons.logout_rounded,
+              Iconsax.logout_1_copy,
               color: Colors.red,
               size: 30,
             ),

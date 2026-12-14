@@ -1,6 +1,7 @@
 import 'package:aira/common/common.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LandingScreen extends StatefulWidget {
@@ -29,11 +30,11 @@ class _LandingScreenState extends State<LandingScreen> {
       body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: FloatingBlurNavBar(
         items: [
-          FloatingBlurNavBarItem(icon: Icons.dashboard, title: l10n.dashboard),
           FloatingBlurNavBarItem(
-            icon: Icons.line_weight_rounded,
-            title: l10n.more,
+            icon: Iconsax.home_copy,
+            title: l10n.dashboard,
           ),
+          FloatingBlurNavBarItem(icon: Iconsax.setting_copy, title: l10n.more),
         ],
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,

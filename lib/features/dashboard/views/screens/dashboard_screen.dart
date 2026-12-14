@@ -8,6 +8,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:hive_ce_flutter/adapters.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -25,13 +26,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     unawaited(context.read<FetchSearchStatsCubit>().fetchSearchStats());
     unawaited(context.read<FetchAnimeCubit>().fetchAnime());
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    unawaited(context.read<FetchSearchStatsCubit>().close());
-    unawaited(context.read<FetchAnimeCubit>().close());
-    super.dispose();
   }
 
   @override
@@ -53,7 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             isScrollControlled: true,
             builder: (context) => const Wrap(children: [ScanActionsSheet()]),
           ),
-          child: const Icon(CupertinoIcons.arrow_up_circle, size: 30),
+          child: const Icon(Iconsax.scan_copy, size: 30),
         ).fancyEntrance(index: 5),
       ),
       body: LiquidPull(
@@ -101,10 +95,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   ),
                                 ),
                                 child: const Center(
-                                  child: Icon(
-                                    Icons.person_outline_rounded,
-                                    size: 32,
-                                  ),
+                                  child: Icon(Iconsax.user_copy, size: 25),
                                 ),
                               ),
                               title: Text(
@@ -326,7 +317,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                           iconBgColor: AppColors.containerPink,
                                           iconPath: '',
                                           icon: const Icon(
-                                            Icons.scatter_plot_outlined,
+                                            Iconsax.chart_square_copy,
                                             color: Colors.white,
                                           ),
                                           displayText:
@@ -339,7 +330,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                               AppColors.containerOrange,
                                           iconPath: '',
                                           icon: const Icon(
-                                            Icons.error_outline,
+                                            Iconsax.warning_2_copy,
                                             color: Colors.white,
                                           ),
                                           displayText:
@@ -350,7 +341,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                           bgColor: AppColors.containerGreenbg,
                                           iconBgColor: AppColors.containerGreen,
                                           icon: const Icon(
-                                            Icons.check_circle_outline,
+                                            Iconsax.tick_circle_copy,
                                             color: Colors.white,
                                           ),
                                           iconPath: '',

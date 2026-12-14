@@ -7,6 +7,7 @@ import 'package:aira/features/features.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchDialog extends StatefulWidget {
@@ -64,7 +65,7 @@ class _SearchDialogState extends State<SearchDialog> {
                   child: GestureDetector(
                     onTap: () => GoRouter.of(context).pop(),
                     child: Icon(
-                      Icons.close,
+                      Iconsax.close_circle_copy,
                       color: context.isDarkMode ? Colors.black : Colors.white,
                       size: 30,
                     ),

@@ -1,4 +1,5 @@
 import 'package:aira/common/common.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AnimeErrorState extends StatelessWidget {
@@ -21,7 +22,11 @@ class AnimeErrorState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline, size: 64, color: theme.colorScheme.error),
+            Icon(
+              Iconsax.warning_2_copy,
+              size: 64,
+              color: theme.colorScheme.error,
+            ),
             const SizedBox(height: AppSizes.md),
             Text(
               message,
@@ -36,7 +41,7 @@ class AnimeErrorState extends StatelessWidget {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.refresh_rounded),
+                  Icon(Iconsax.refresh_copy),
                   SizedBox(width: AppSizes.sm),
                   Text('Retry'),
                 ],
