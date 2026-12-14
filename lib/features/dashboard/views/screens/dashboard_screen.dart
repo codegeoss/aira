@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:aira/common/common.dart';
+import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:hive_ce_flutter/adapters.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void initState() {
-    unawaited(context.read<FetchUserCubit>().fetchUser());
+    // unawaited(context.read<FetchUserCubit>().fetchUser());
     super.initState();
   }
 
@@ -134,40 +136,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             : Colors.white,
                                       ),
                                 ),
-                                subtitle:
-                                    BlocBuilder<FetchUserCubit, FetchUserState>(
-                                      builder: (context, state) {
-                                        return state.maybeWhen(
-                                          orElse: SizedBox.shrink,
-                                          loading: () => Text(
-                                            l10n.loading,
-                                            style: TextStyle(
-                                              color: context.isDarkMode
-                                                  ? Colors.black
-                                                  : Colors.white,
-                                              fontSize: AppSizes.fontSizeMd,
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                                subtitle: ValueListenableBuilder(
+                                  valueListenable: Hive.box<dynamic>(
+                                    AiraConfig.instance!.values.hiveBoxKey,
+                                  ).listenable(),
+                                  builder: (context, _, _) {
+                                    final user = locator<HiveService>()
+                                        .retrieveUserDetails()!;
+
+                                    return Text(
+                                      user.username ?? 'N/A',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge!
+                                          .copyWith(
+                                            color: context.isDarkMode
+                                                ? Colors.black
+                                                : Colors.white,
+                                            fontWeight: FontWeight.w600,
                                           ),
-                                          loaded: (result) {
-                                            return Text(
-                                              result?.username ?? '',
-                                              overflow: TextOverflow.ellipsis,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleLarge!
-                                                  .copyWith(
-                                                    color: context.isDarkMode
-                                                        ? Colors.black
-                                                        : Colors.white,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                              maxLines: 1,
-                                            );
-                                          },
-                                        );
-                                      },
-                                    ),
+                                      maxLines: 1,
+                                    );
+                                  },
+                                ),
                               ),
                               const SizedBox(height: 10),
                               Container(

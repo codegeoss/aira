@@ -33,7 +33,11 @@ class LoginUserCubit extends Cubit<LoginUserState> {
 
       if (response != null) {
         _hiveService.persistUserDetails(
-          userDetails: UserDto(id: response.uid, email: email),
+          userDetails: UserDto(
+            id: response.uid,
+            email: email,
+            username: response.displayName,
+          ),
         );
 
         emit(LoginUserState.loaded(user: response));
