@@ -22,7 +22,7 @@ class ChangeLanguageCubit extends Cubit<ChangeLanguageState> {
   void changeLanguage(Language language) {
     emit(const ChangeLanguageState.loading());
     _hiveService.persistLanguage(language);
-    final storedLanguage = _hiveService.retrieveLanguage()!;
+    final storedLanguage = _hiveService.retrieveLanguage();
     emit(ChangeLanguageState.loaded(language: storedLanguage));
   }
 }

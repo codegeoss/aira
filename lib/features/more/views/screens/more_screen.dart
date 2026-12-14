@@ -102,7 +102,7 @@ class MoreScreen extends StatelessWidget {
                 return state.maybeWhen(
                   orElse: SizedBox.shrink,
                   loaded: (result) {
-                    final theme = result ?? UserTheme.light;
+                    final theme = result;
 
                     return MenuOption(
                       onTap: () => showPullDownMenu(
@@ -116,16 +116,16 @@ class MoreScreen extends StatelessWidget {
                           PullDownMenuItem.selectable(
                             onTap: () => context
                                 .read<SwitchThemeCubit>()
-                                .switchTheme(UserTheme.light),
-                            selected: theme == UserTheme.light,
+                                .switchTheme(ThemeMode.light),
+                            selected: theme == ThemeMode.light,
                             title: l10n.lightMode,
                             icon: Iconsax.sun_copy,
                           ),
                           PullDownMenuItem.selectable(
                             onTap: () => context
                                 .read<SwitchThemeCubit>()
-                                .switchTheme(UserTheme.dark),
-                            selected: theme == UserTheme.dark,
+                                .switchTheme(ThemeMode.dark),
+                            selected: theme == ThemeMode.dark,
                             title: l10n.darkMode,
                             icon: Iconsax.moon_copy,
                           ),
@@ -146,47 +146,37 @@ class MoreScreen extends StatelessWidget {
               builder: (context, state) {
                 return state.maybeWhen(
                   orElse: SizedBox.shrink,
-                  loaded: (result) {
-                    final language = result ?? Language.english;
-
-                    return MenuOption(
-                      onTap: () => showPullDownMenu(
-                        context: context,
-                        position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.025),
-                          width: 0,
-                          height: 0,
+                  loaded: (result) => MenuOption(
+                    onTap: () => showPullDownMenu(
+                      context: context,
+                      position: Rect.fromCenter(
+                        center: Offset(size.width / 1, size.width / 1.025),
+                        width: 0,
+                        height: 0,
+                      ),
+                      items: [
+                        PullDownMenuItem.selectable(
+                          onTap: () => context
+                              .read<ChangeLanguageCubit>()
+                              .changeLanguage(Language.english),
+                          selected: result == Language.english,
+                          title: l10n.english,
+                          icon: Iconsax.translate_copy,
                         ),
-                        items: [
-                          PullDownMenuItem.selectable(
-                            onTap: () => context
-                                .read<ChangeLanguageCubit>()
-                                .changeLanguage(Language.english),
-                            selected: language == Language.english,
-                            title: l10n.english,
-                            icon: Iconsax.translate_copy,
-                          ),
-                          PullDownMenuItem.selectable(
-                            onTap: () => context
-                                .read<ChangeLanguageCubit>()
-                                .changeLanguage(Language.swahili),
-                            selected: language == Language.swahili,
-                            title: l10n.swahili,
-                            icon: Iconsax.translate_copy,
-                          ),
-                        ],
-                      ),
-                      leading: const Icon(
-                        Iconsax.language_square_copy,
-                        size: 25,
-                      ),
-                      title: l10n.language,
-                      trailing: const Icon(
-                        Iconsax.arrow_right_3_copy,
-                        size: 20,
-                      ),
-                    );
-                  },
+                        PullDownMenuItem.selectable(
+                          onTap: () => context
+                              .read<ChangeLanguageCubit>()
+                              .changeLanguage(Language.swahili),
+                          selected: result == Language.swahili,
+                          title: l10n.swahili,
+                          icon: Iconsax.translate_copy,
+                        ),
+                      ],
+                    ),
+                    leading: const Icon(Iconsax.language_square_copy, size: 25),
+                    title: l10n.language,
+                    trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
+                  ),
                 );
               },
             ).fancyEntrance(index: 3),

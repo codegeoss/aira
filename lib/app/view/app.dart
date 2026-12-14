@@ -39,15 +39,14 @@ class _AppState extends State<App> {
                 theme: themeState.maybeWhen(
                   orElse: () => AppTheme.lightTheme,
                   loaded: (result) => switch (result) {
-                    UserTheme.light => AppTheme.lightTheme,
-                    UserTheme.dark => AppTheme.darkTheme,
+                    ThemeMode.light => AppTheme.lightTheme,
+                    ThemeMode.dark => AppTheme.darkTheme,
                     _ => AppTheme.lightTheme,
                   },
                 ),
                 locale: langState.maybeWhen(
                   orElse: () => Locale(Language.english.toString()),
-                  loaded: (locale) =>
-                      Locale(locale?.toString() ?? Language.english.toString()),
+                  loaded: (locale) => Locale(locale.toString()),
                 ),
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
