@@ -50,7 +50,6 @@ dependencies:
   share_plus: ^13.3.1
   shimmer: ^4.0.0
   step_progress_indicator: ^1.0.2
-  supabase_flutter: ^2.18.5
   toastification: ^3.1.2
   url_launcher: ^6.3.3
   video_player: ^2.14.1

@@ -1,8 +1,8 @@
 import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'increment_stats_cubit.freezed.dart';
 part 'increment_stats_state.dart';
@@ -28,10 +28,8 @@ class IncrementStatsCubit extends Cubit<IncrementStatsState> {
         isSuccess: isSuccess,
       );
       emit(IncrementStatsState.loaded(hasUpdated: isUpdated));
-    } on PostgrestException catch (e) {
-      emit(IncrementStatsState.error(error: e.message));
-    } on RealtimeSubscribeException catch (e) {
-      emit(IncrementStatsState.error(error: e.status.name));
+    } on FirebaseException catch (e) {
+      emit(IncrementStatsState.error(error: e.message ?? ''));
     } on Exception catch (e) {
       emit(IncrementStatsState.error(error: e.toString()));
     }

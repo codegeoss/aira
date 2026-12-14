@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'fetch_anime_cubit.freezed.dart';
 part 'fetch_anime_state.dart';
@@ -37,10 +37,8 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
               emit(FetchAnimeState.error(error: e.toString()));
             },
           );
-    } on RealtimeSubscribeException catch (e) {
-      emit(FetchAnimeState.error(error: e.status.name));
-    } on PostgrestException catch (e) {
-      emit(FetchAnimeState.error(error: e.message));
+    } on FirebaseException catch (e) {
+      emit(FetchAnimeState.error(error: e.message ?? ''));
     } on Exception catch (e) {
       emit(FetchAnimeState.error(error: e.toString()));
     }

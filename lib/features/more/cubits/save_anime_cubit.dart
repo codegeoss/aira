@@ -1,8 +1,8 @@
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'save_anime_cubit.freezed.dart';
 part 'save_anime_state.dart';
@@ -32,8 +32,8 @@ class SaveAnimeCubit extends Cubit<SaveAnimeState> {
         result: media,
       );
       emit(SaveAnimeState.loaded(isSaved: isSaved));
-    } on PostgrestException catch (e) {
-      emit(SaveAnimeState.error(error: e.message));
+    } on FirebaseException catch (e) {
+      emit(SaveAnimeState.error(error: e.message ?? ''));
     } on Exception catch (e) {
       emit(SaveAnimeState.error(error: e.toString()));
     }

@@ -42,12 +42,7 @@ Future<void> main() async {
 
       Bloc.observer = AppBlocObserver();
 
-      await GoogleFonts.pendingFonts([
-        GoogleFonts.inter,
-        GoogleFonts.roboto,
-        GoogleFonts.epilogue,
-        GoogleFonts.manrope,
-      ]);
+      await GoogleFonts.pendingFonts([GoogleFonts.manrope]);
 
       runApp(
         MultiBlocProvider(

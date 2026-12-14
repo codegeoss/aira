@@ -4,6 +4,7 @@ import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'fetch_search_stats_cubit.freezed.dart';
@@ -36,6 +37,8 @@ class FetchSearchStatsCubit extends Cubit<FetchSearchStatsState> {
               emit(FetchSearchStatsState.error(error: e.toString()));
             },
           );
+    } on FirebaseException catch (e) {
+      emit(FetchSearchStatsState.error(error: e.message ?? ''));
     } on Exception catch (e) {
       emit(FetchSearchStatsState.error(error: e.toString()));
     }

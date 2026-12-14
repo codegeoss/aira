@@ -14,7 +14,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -39,11 +38,6 @@ Future<void> main() async {
         options: DefaultFirebaseOptions.currentPlatform,
       );
 
-      await Supabase.initialize(
-        url: dotenv.env['SUPABASE_URL']!,
-        anonKey: dotenv.env['SUPABASE_ANON_KEY'],
-      );
-
       await initHiveForFlutter();
 
       setUpLocator();
@@ -52,12 +46,7 @@ Future<void> main() async {
 
       Bloc.observer = AppBlocObserver();
 
-      await GoogleFonts.pendingFonts([
-        GoogleFonts.inter,
-        GoogleFonts.roboto,
-        GoogleFonts.epilogue,
-        GoogleFonts.manrope,
-      ]);
+      await GoogleFonts.pendingFonts([GoogleFonts.manrope]);
 
       runApp(
         MultiBlocProvider(
