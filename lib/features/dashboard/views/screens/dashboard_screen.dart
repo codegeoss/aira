@@ -23,13 +23,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     unawaited(context.read<FetchSearchStatsCubit>().fetchSearchStats());
+    unawaited(context.read<FetchAnimeCubit>().fetchAnime());
     super.initState();
   }
 
   @override
   void dispose() {
     unawaited(context.read<FetchSearchStatsCubit>().close());
-    // unawaited(context.read<FetchAnimeCubit>().close());
+    unawaited(context.read<FetchAnimeCubit>().close());
     super.dispose();
   }
 
@@ -56,7 +57,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ).fancyEntrance(index: 5),
       ),
       body: LiquidPull(
-        onRefresh: () async => await context.read<FetchUserCubit>().fetchUser(),
+        onRefresh: () async =>
+            await context.read<FetchSearchStatsCubit>().fetchSearchStats(),
         child: ListView(
           padding: EdgeInsets.zero,
           children: [

@@ -12,9 +12,7 @@ class StatsRepository {
   String get _statsCollection => switch (_buildFlavour) {
     .development => 'development_search_stats',
     .production => 'production_search_stats',
-    _ => throw UnsupportedError(
-      'Unsupported build flavour: ${_buildFlavour.toString()}',
-    ),
+    _ => throw UnsupportedError('Unsupported build flavour: $_buildFlavour'),
   };
 
   CollectionReference<Map<String, dynamic>> get _statsRef =>

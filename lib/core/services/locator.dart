@@ -24,7 +24,7 @@ void setUpLocator() {
       ),
     )
     ..registerSingleton<MoreRepository>(
-      MoreRepository(supabase: locator<SupabaseClient>()),
+      MoreRepository(firebaseFirestore: FirebaseFirestore.instance),
     )
     ..registerSingleton<StatsRepository>(
       StatsRepository(firebaseFirestore: FirebaseFirestore.instance),

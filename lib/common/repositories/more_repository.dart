@@ -1,28 +1,21 @@
+import 'package:aira/common/common.dart';
 import 'package:aira/features/features.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class MoreRepository {
-  new({required this._supabase});
+  new({required this._firebaseFirestore});
 
-  late final SupabaseClient _supabase;
-  static const String _profilesTable = 'profiles';
-  static const String _historiesTable = 'histories';
+  late final FirebaseFirestore _firebaseFirestore;
+  final BuildFlavour _buildFlavour = AiraConfig.instance!.values.buildFlavour;
 
-  Future<UserDto?> fetchUser(String userId) async {
-    try {
-      final response = await _supabase
-          .from(_profilesTable)
-          .select()
-          .eq('id', userId)
-          .maybeSingle();
+  String get _historiesCollection => switch (_buildFlavour) {
+    .development => 'development_histories',
+    .production => 'production_histories',
+    _ => throw UnsupportedError('Unsupported build flavour: $_buildFlavour'),
+  };
 
-      if (response == null) return null;
-
-      return UserDto.fromJson(response);
-    } catch (_) {
-      rethrow;
-    }
-  }
+  CollectionReference<Map<String, dynamic>> get _historiesRef =>
+      _firebaseFirestore.collection(_historiesCollection);
 
   Future<bool> saveAnime({
     required String userId,
@@ -30,25 +23,23 @@ class MoreRepository {
     required TraceMoeResultDto result,
   }) async {
     try {
-      final response = await _supabase
-          .from(_historiesTable)
-          .insert({
-            'user_id': userId,
-            'anilist': result.anilist.toJson(),
-            'filename': result.filename,
-            'duration': result.duration,
-            'from': result.from,
-            'to': result.to,
-            'at': result.at,
-            'similarity': result.similarity,
-            'video': result.video,
-            'image': image,
-            'episode': result.episode?.value.toString(),
-          })
-          .select()
-          .single();
+      final document = _historiesRef.doc();
 
-      return response.isNotEmpty;
+      await document.set({
+        'user_id': userId,
+        'anilist': result.anilist.toJson(),
+        'filename': result.filename,
+        'duration': result.duration,
+        'from': result.from,
+        'to': result.to,
+        'at': result.at,
+        'similarity': result.similarity,
+        'video': result.video,
+        'image': image,
+        'episode': result.episode?.value.toString(),
+      });
+
+      return true;
     } catch (_) {
       rethrow;
     }
@@ -56,13 +47,19 @@ class MoreRepository {
 
   Stream<List<TraceMoeResultDto>> fetchAnime(String userId) {
     try {
-      final animes = _supabase
-          .from(_historiesTable)
-          .stream(primaryKey: ['id'])
-          .eq('user_id', userId)
-          .map((rows) => rows.map(TraceMoeResultDto.fromJson).toList());
-
-      return animes;
+      return _historiesRef
+          .where('user_id', isEqualTo: userId)
+          .snapshots()
+          .map(
+            (snapshot) => snapshot.docs
+                .map(
+                  (document) => TraceMoeResultDto.fromJson({
+                    ...document.data(),
+                    'id': document.id,
+                  }),
+                )
+                .toList(),
+          );
     } catch (_) {
       rethrow;
     }

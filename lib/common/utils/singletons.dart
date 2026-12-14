@@ -33,12 +33,6 @@ class Singletons {
       create: (context) =>
           FetchAnimeByIdCubit(dashRepository: locator<DashRepository>()),
     ),
-    BlocProvider<FetchUserCubit>(
-      create: (context) => FetchUserCubit(
-        moreRepository: locator<MoreRepository>(),
-        hiveService: locator<HiveService>(),
-      ),
-    ),
     BlocProvider<FetchAnimeCubit>(
       create: (context) => FetchAnimeCubit(
         moreRepository: locator<MoreRepository>(),
