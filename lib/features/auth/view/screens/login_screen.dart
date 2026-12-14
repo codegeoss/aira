@@ -233,21 +233,24 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   alignment: Alignment.center,
                   child: Text.rich(
+                    style: AppStyles.kTextFieldLabelStyle.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.customGrey,
+                      fontFamily: GoogleFonts.manrope().fontFamily,
+                    ),
                     TextSpan(
                       text: l10n.dontHaveAnAccount,
                       style: AppStyles.kTextFieldLabelStyle.copyWith(
                         fontWeight: FontWeight.w600,
                         color: AppColors.customGrey,
-                        fontFamily: GoogleFonts.inter().fontFamily,
                       ),
                       children: [
                         TextSpan(
                           text: l10n.register,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                             color: AppColors.customIndigo,
-                            fontFamily: GoogleFonts.inter().fontFamily,
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {

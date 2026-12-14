@@ -1,4 +1,5 @@
 import 'package:aira/common/common.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 
@@ -21,10 +22,11 @@ abstract class NotificationHelper {
       closeOnClick: true,
       title: Text(
         message,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppSizes.fontSizeSm,
           color: Colors.black,
           fontWeight: FontWeight.w700,
+          fontFamily: GoogleFonts.manrope().fontFamily,
         ),
       ),
     );

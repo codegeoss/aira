@@ -180,7 +180,7 @@ class _PersonalRegistrationScreenState
                       style: AppStyles.kTextFieldLabelStyle.copyWith(
                         fontWeight: FontWeight.w600,
                         color: AppColors.customGrey,
-                        fontFamily: GoogleFonts.inter().fontFamily,
+                        fontFamily: GoogleFonts.manrope().fontFamily,
                       ),
                       children: <TextSpan>[
                         TextSpan(
@@ -189,7 +189,7 @@ class _PersonalRegistrationScreenState
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
                             color: AppColors.customIndigo,
-                            fontFamily: GoogleFonts.inter().fontFamily,
+                            fontFamily: GoogleFonts.manrope().fontFamily,
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {

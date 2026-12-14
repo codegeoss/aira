@@ -56,6 +56,7 @@ Future<void> main() async {
         GoogleFonts.inter,
         GoogleFonts.roboto,
         GoogleFonts.epilogue,
+        GoogleFonts.manrope,
       ]);
 
       runApp(

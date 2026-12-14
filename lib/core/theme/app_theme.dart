@@ -6,8 +6,8 @@ class AppTheme {
     scaffoldBackgroundColor: Colors.white,
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
-    fontFamily: GoogleFonts.inter().fontFamily,
-    textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
+    fontFamily: GoogleFonts.manrope().fontFamily,
+    textTheme: GoogleFonts.manropeTextTheme(ThemeData.light().textTheme),
     colorScheme: const ColorScheme.light(primary: Colors.indigoAccent),
   );
 
@@ -15,8 +15,8 @@ class AppTheme {
     scaffoldBackgroundColor: Colors.grey.shade900,
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
-    fontFamily: GoogleFonts.inter().fontFamily,
-    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+    fontFamily: GoogleFonts.manrope().fontFamily,
+    textTheme: GoogleFonts.manropeTextTheme(ThemeData.dark().textTheme),
     colorScheme: const ColorScheme.dark(primary: Colors.indigoAccent),
   );
 }
