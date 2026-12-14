@@ -3,6 +3,7 @@ import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookmarksScreen extends StatefulWidget {
@@ -43,7 +44,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                 GestureDetector(
                   onTap: () => GoRouter.of(context).pop(),
                   child: Icon(
-                    Icons.arrow_back,
+                    Iconsax.arrow_left_2_copy,
                     color: context.isDarkMode ? Colors.black : Colors.white,
                     size: 28,
                   ),

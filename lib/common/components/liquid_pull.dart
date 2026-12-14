@@ -11,7 +11,10 @@ class LiquidPull extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final isDarkMode = context.isDarkMode;
+
     return LiquidPullToRefresh(
+      backgroundColor: isDarkMode ? Colors.black : AppColors.white,
       animSpeedFactor: 4,
       showChildOpacityTransition: false,
       height: size.height * 0.17,

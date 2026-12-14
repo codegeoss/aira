@@ -44,7 +44,9 @@ class _LandingScreenState extends State<LandingScreen> {
         indicatorWidth: 12,
         indicatorColor: context.isDarkMode ? Colors.black : AppColors.white,
         selectedColor: context.isDarkMode ? Colors.black : AppColors.white,
-        unselectedColor: context.isDarkMode ? Colors.black54 : Colors.white60,
+        unselectedColor: context.isDarkMode
+            ? Colors.grey.shade900
+            : Colors.white60,
       ),
     );
   }

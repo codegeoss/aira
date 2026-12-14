@@ -12,7 +12,7 @@ class AppTheme {
   );
 
   static final ThemeData darkTheme = ThemeData(
-    scaffoldBackgroundColor: Colors.grey.shade900,
+    scaffoldBackgroundColor: Colors.black,
     primaryColor: Colors.indigo,
     visualDensity: VisualDensity.adaptivePlatformDensity,
     fontFamily: GoogleFonts.manrope().fontFamily,

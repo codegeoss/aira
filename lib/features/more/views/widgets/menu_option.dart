@@ -26,7 +26,7 @@ class MenuOption extends StatelessWidget {
           height: 60,
           decoration: BoxDecoration(
             color: context.isDarkMode
-                ? Colors.black
+                ? Colors.grey.shade900
                 : AppColors.gray1.withValues(alpha: 0.5),
             borderRadius: const BorderRadius.all(Radius.circular(10)),
           ),
