@@ -48,7 +48,10 @@ class _AppState extends State<App> {
                   orElse: () => Locale(Language.english.toString()),
                   loaded: (locale) => Locale(locale.toString()),
                 ),
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  ...GlobalMaterialLocalizations.delegates,
+                ],
                 supportedLocales: AppLocalizations.supportedLocales,
                 debugShowCheckedModeBanner: false,
                 routerConfig: locator<AppRouter>().config(),
