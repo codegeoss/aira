@@ -65,7 +65,8 @@ class _DashboardScreenState extends State<DashboardScreen>
           onPressed: () => showModalBottomSheet<Widget>(
             context: context,
             isScrollControlled: true,
-            builder: (context) => const Wrap(children: [ScanActionsSheet()]),
+            backgroundColor: Colors.transparent,
+            builder: (_) => const ScanActionsSheet(),
           ),
           child: const Icon(Iconsax.scan_copy, size: 30),
         ).fancyEntrance(index: 5),
