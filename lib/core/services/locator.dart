@@ -13,18 +13,18 @@ void setUpLocator() {
     ..registerSingleton<NetworkUtil>(NetworkUtil())
     ..registerSingleton<GraphqlUtil>(GraphqlUtil())
     ..registerSingleton<AuthRepository>(
-      AuthRepository(firebaseAuth: FirebaseAuth.instance),
+      AuthRepositoryImpl(firebaseAuth: FirebaseAuth.instance),
     )
-    ..registerSingleton(
-      DashRepository(
+    ..registerSingleton<DashRepository>(
+      DashRepositoryImpl(
         networkUtil: locator<NetworkUtil>(),
         graphqlUtil: locator<GraphqlUtil>(),
       ),
     )
     ..registerSingleton<MoreRepository>(
-      MoreRepository(firebaseFirestore: FirebaseFirestore.instance),
+      MoreRepositoryImpl(firebaseFirestore: FirebaseFirestore.instance),
     )
     ..registerSingleton<StatsRepository>(
-      StatsRepository(firebaseFirestore: FirebaseFirestore.instance),
+      StatsRepositoryImpl(firebaseFirestore: FirebaseFirestore.instance),
     );
 }

@@ -1,10 +1,28 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-class AuthRepository {
+abstract class AuthRepository {
+  Future<User?> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<User?> signUpWithEmailAndPassword({
+    required String username,
+    required String email,
+    required String password,
+  });
+
+  Future<void> forgotPassword(String email);
+
+  Future<void> signOut();
+}
+
+class AuthRepositoryImpl implements AuthRepository {
   new({required this._firebaseAuth});
 
   late final FirebaseAuth _firebaseAuth;
 
+  @override
   Future<User?> signInWithEmailAndPassword({
     required String email,
     required String password,
@@ -21,6 +39,7 @@ class AuthRepository {
     }
   }
 
+  @override
   Future<User?> signUpWithEmailAndPassword({
     required String username,
     required String email,
@@ -40,9 +59,19 @@ class AuthRepository {
     }
   }
 
+  @override
   Future<void> signOut() async {
     try {
       await _firebaseAuth.signOut();
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> forgotPassword(String email) {
+    try {
+      return _firebaseAuth.sendPasswordResetEmail(email: email.trim());
     } catch (_) {
       rethrow;
     }

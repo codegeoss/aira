@@ -2,7 +2,17 @@ import 'package:aira/common/common.dart';
 import 'package:aira/features/features.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class MoreRepository {
+abstract class MoreRepository {
+  Future<bool> saveAnime({
+    required String userId,
+    required String image,
+    required TraceMoeResultDto result,
+  });
+
+  Stream<List<TraceMoeResultDto>> fetchAnime(String userId);
+}
+
+class MoreRepositoryImpl implements MoreRepository {
   new({required this._firebaseFirestore});
 
   late final FirebaseFirestore _firebaseFirestore;
@@ -17,6 +27,7 @@ class MoreRepository {
   CollectionReference<Map<String, dynamic>> get _historiesRef =>
       _firebaseFirestore.collection(_historiesCollection);
 
+  @override
   Future<bool> saveAnime({
     required String userId,
     required String image,
@@ -45,6 +56,7 @@ class MoreRepository {
     }
   }
 
+  @override
   Stream<List<TraceMoeResultDto>> fetchAnime(String userId) {
     try {
       return _historiesRef

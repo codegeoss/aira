@@ -3,7 +3,16 @@ import 'package:aira/common/constants/global.dart';
 import 'package:aira/features/features.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class StatsRepository {
+abstract class StatsRepository {
+  Future<bool> updateSearchStats(SearchStatsDto stats);
+  Stream<SearchStatsDto?> fetchSearchStats({required String userId});
+  Future<bool> incrementStats({
+    required String userId,
+    required bool isSuccess,
+  });
+}
+
+class StatsRepositoryImpl implements StatsRepository {
   new({required this._firebaseFirestore});
 
   late final FirebaseFirestore _firebaseFirestore;
@@ -18,6 +27,7 @@ class StatsRepository {
   CollectionReference<Map<String, dynamic>> get _statsRef =>
       _firebaseFirestore.collection(_statsCollection);
 
+  @override
   Future<bool> updateSearchStats(SearchStatsDto stats) async {
     try {
       await _statsRef
@@ -30,6 +40,7 @@ class StatsRepository {
     }
   }
 
+  @override
   Stream<SearchStatsDto?> fetchSearchStats({required String userId}) {
     try {
       return _statsRef
@@ -45,6 +56,7 @@ class StatsRepository {
     }
   }
 
+  @override
   Future<bool> incrementStats({
     required String userId,
     required bool isSuccess,
