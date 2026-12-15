@@ -3,6 +3,7 @@ import 'package:aira/features/auth/auth.dart';
 import 'package:aira/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -43,11 +44,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               children: [
                 GestureDetector(
                   onTap: () => GoRouter.of(context).pop(),
-                  child: const Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
-                    size: 28,
-                  ),
+                  child: const Icon(Iconsax.arrow_left_2_copy, size: 28),
                 ),
                 const SizedBox(width: 20),
                 Text(
@@ -55,7 +52,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   style: AppStyles.kTextFieldLabelStyle.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 24,
-                    color: Colors.white,
                   ),
                 ),
               ],
@@ -119,6 +115,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       NotificationHelper.showToast(
                         context,
                         message: l10n.passwordResetLinkSent,
+                        type: .success,
                       );
                       GoRouter.of(context).pop();
                     },
