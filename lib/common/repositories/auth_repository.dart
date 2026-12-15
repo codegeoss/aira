@@ -71,7 +71,15 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> forgotPassword(String email) {
     try {
-      return _firebaseAuth.sendPasswordResetEmail(email: email.trim());
+      return _firebaseAuth.sendPasswordResetEmail(
+        email: email.trim(),
+        actionCodeSettings: ActionCodeSettings(
+          url: 'https://aira.page.link/reset-password',
+          handleCodeInApp: true,
+          androidPackageName: 'com.aira.app',
+          iOSBundleId: 'com.aira.app',
+        ),
+      );
     } catch (_) {
       rethrow;
     }
