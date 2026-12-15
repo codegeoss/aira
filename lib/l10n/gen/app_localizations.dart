@@ -546,6 +546,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dashboard'**
   String get dashboard;
+
+  /// Message displayed when the password reset link has been sent successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset link sent successfully.'**
+  String get passwordResetLinkSent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,5 +1,7 @@
 import 'package:aira/common/common.dart';
+import 'package:aira/features/auth/auth.dart';
 import 'package:aira/l10n/l10n.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -106,20 +108,52 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 },
               ),
               SizedBox(height: size.height * 0.03),
-              BlockButtonWidget(
-                onPressed: _emailAddressTextEditingController.text.isEmpty
-                    ? null
-                    : () {
-                        if (_formKey.currentState!.validate()) {}
-                      },
-                child: Text(
-                  l10n.proceed,
-                  style: AppStyles.kTextFieldLabelStyle.copyWith(
-                    color: _emailAddressTextEditingController.text.isEmpty
-                        ? AppColors.customGrey
-                        : Colors.white,
-                  ),
-                ),
+              BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
+                listener: (context, state) {
+                  state.mapOrNull(
+                    error: (result) => NotificationHelper.showToast(
+                      context,
+                      message: result.error,
+                    ),
+                    loaded: (_) {
+                      NotificationHelper.showToast(
+                        context,
+                        message: l10n.passwordResetLinkSent,
+                      );
+                      GoRouter.of(context).pop();
+                    },
+                  );
+                },
+                builder: (context, state) {
+                  return BlockButtonWidget(
+                    onPressed: state.maybeWhen(
+                      loading: () => null,
+                      orElse: () =>
+                          _emailAddressTextEditingController.text.isEmpty
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                await context
+                                    .read<ForgotPasswordCubit>()
+                                    .forgotPassword(
+                                      _emailAddressTextEditingController.text,
+                                    );
+                              }
+                            },
+                    ),
+                    child: state.maybeWhen(
+                      loading: LoadingIndicator.new,
+                      orElse: () => Text(
+                        l10n.proceed,
+                        style: AppStyles.kTextFieldLabelStyle.copyWith(
+                          color: _emailAddressTextEditingController.text.isEmpty
+                              ? AppColors.customGrey
+                              : Colors.white,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(height: size.height * 0.024),
             ],

@@ -235,4 +235,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get dashboard => 'Dashibodi';
+
+  @override
+  String get passwordResetLinkSent => 'Kiungo cha kuweka upya nenosiri kimetumwa kikamilifu.';
 }

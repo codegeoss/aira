@@ -77,5 +77,9 @@
     "pickFromGallery": "Chagua kutoka kwenye maktaba",
     "useYourPhoneCameraToTakeAPicture": "Tumia kamera ya simu kupiga picha",
     "selectAnImageFromYourDevice": "Chagua picha kutoka kwenye kifaa chako",
-    "dashboard": "Dashibodi"
+    "dashboard": "Dashibodi",
+    "passwordResetLinkSent": "Kiungo cha kuweka upya nenosiri kimetumwa kikamilifu.",
+"@passwordResetLinkSent": {
+  "description": "Ujumbe unaoonyeshwa baada ya kiungo cha kuweka upya nenosiri kutumwa kwa mafanikio."
+}
 }
