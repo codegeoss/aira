@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pull_down_button/pull_down_button.dart';
 
 class MoreScreen extends StatelessWidget {
   const new({super.key});
@@ -101,44 +100,33 @@ class MoreScreen extends StatelessWidget {
               builder: (context, state) {
                 return state.maybeWhen(
                   orElse: SizedBox.shrink,
-                  loaded: (result) {
-                    final theme = result;
-
-                    return MenuOption(
-                      onTap: () => showPullDownMenu(
-                        context: context,
-                        position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.25),
-                          width: 0,
-                          height: 0,
-                        ),
-                        items: [
-                          PullDownMenuItem.selectable(
-                            onTap: () => context
-                                .read<SwitchThemeCubit>()
-                                .switchTheme(ThemeMode.light),
-                            selected: theme == ThemeMode.light,
-                            title: l10n.lightMode,
-                            icon: Iconsax.sun_copy,
-                          ),
-                          PullDownMenuItem.selectable(
-                            onTap: () => context
-                                .read<SwitchThemeCubit>()
-                                .switchTheme(ThemeMode.dark),
-                            selected: theme == ThemeMode.dark,
-                            title: l10n.darkMode,
-                            icon: Iconsax.moon_copy,
-                          ),
-                        ],
-                      ),
-                      leading: const Icon(Iconsax.color_swatch_copy, size: 25),
+                  loaded: (theme) => MenuOption(
+                    onTap: () => SettingsMenuSheet.show(
+                      context: context,
                       title: l10n.theme,
-                      trailing: const Icon(
-                        Iconsax.arrow_right_3_copy,
-                        size: 20,
-                      ),
-                    );
-                  },
+                      options: [
+                        SettingsMenuOption(
+                          label: l10n.lightMode,
+                          icon: Iconsax.sun_copy,
+                          selected: theme == ThemeMode.light,
+                          onTap: () => context
+                              .read<SwitchThemeCubit>()
+                              .switchTheme(ThemeMode.light),
+                        ),
+                        SettingsMenuOption(
+                          label: l10n.darkMode,
+                          icon: Iconsax.moon_copy,
+                          selected: theme == ThemeMode.dark,
+                          onTap: () => context
+                              .read<SwitchThemeCubit>()
+                              .switchTheme(ThemeMode.dark),
+                        ),
+                      ],
+                    ),
+                    leading: const Icon(Iconsax.color_swatch_copy, size: 25),
+                    title: l10n.theme,
+                    trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
+                  ),
                 );
               },
             ).fancyEntrance(index: 2),
@@ -146,30 +134,26 @@ class MoreScreen extends StatelessWidget {
               builder: (context, state) {
                 return state.maybeWhen(
                   orElse: SizedBox.shrink,
-                  loaded: (result) => MenuOption(
-                    onTap: () => showPullDownMenu(
+                  loaded: (language) => MenuOption(
+                    onTap: () => SettingsMenuSheet.show(
                       context: context,
-                      position: Rect.fromCenter(
-                        center: Offset(size.width / 1, size.width / 1.025),
-                        width: 0,
-                        height: 0,
-                      ),
-                      items: [
-                        PullDownMenuItem.selectable(
+                      title: l10n.language,
+                      options: [
+                        SettingsMenuOption(
+                          label: l10n.english,
+                          icon: Iconsax.translate_copy,
+                          selected: language == Language.english,
                           onTap: () => context
                               .read<ChangeLanguageCubit>()
                               .changeLanguage(Language.english),
-                          selected: result == Language.english,
-                          title: l10n.english,
-                          icon: Iconsax.translate_copy,
                         ),
-                        PullDownMenuItem.selectable(
+                        SettingsMenuOption(
+                          label: l10n.swahili,
+                          icon: Iconsax.translate_copy,
+                          selected: language == Language.swahili,
                           onTap: () => context
                               .read<ChangeLanguageCubit>()
                               .changeLanguage(Language.swahili),
-                          selected: result == Language.swahili,
-                          title: l10n.swahili,
-                          icon: Iconsax.translate_copy,
                         ),
                       ],
                     ),

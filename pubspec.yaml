@@ -44,7 +44,6 @@ dependencies:
   logger: ^2.8.0
   material_ui: ^1.13.0
   pretty_dio_logger: ^1.4.0
-  pull_down_button: ^0.10.2
   share_plus: ^13.3.1
   shimmer: ^4.0.0
   step_progress_indicator: ^1.0.2
