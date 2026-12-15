@@ -7,7 +7,7 @@ part 'change_language_cubit.freezed.dart';
 part 'change_language_state.dart';
 
 class ChangeLanguageCubit extends Cubit<ChangeLanguageState> {
-  ChangeLanguageCubit({required HiveService hiveService})
+  new({required HiveService hiveService})
     : super(const ChangeLanguageState.initial()) {
     _hiveService = hiveService;
   }
@@ -22,7 +22,7 @@ class ChangeLanguageCubit extends Cubit<ChangeLanguageState> {
   void changeLanguage(Language language) {
     emit(const ChangeLanguageState.loading());
     _hiveService.persistLanguage(language);
-    final storedLanguage = _hiveService.retrieveLanguage()!;
+    final storedLanguage = _hiveService.retrieveLanguage();
     emit(ChangeLanguageState.loaded(language: storedLanguage));
   }
 }

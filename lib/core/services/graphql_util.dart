@@ -5,9 +5,9 @@ import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:logger/logger.dart';
 
 class GraphqlUtil {
-  factory GraphqlUtil() => _graphqlUtil;
+  factory() => _graphqlUtil;
 
-  GraphqlUtil._internal();
+  new _internal();
 
   static final GraphqlUtil _graphqlUtil = GraphqlUtil._internal();
 
@@ -16,9 +16,7 @@ class GraphqlUtil {
   GraphQLClient _getGraphQLClient() {
     final httpLink = HttpLink(
       AiraConfig.instance!.values.graphBaseUrl,
-      defaultHeaders: {
-        'Accept': 'application/json',
-      },
+      defaultHeaders: {'Accept': 'application/json'},
     );
 
     final link = LoggingLink().concat(httpLink);
@@ -70,10 +68,7 @@ class GraphqlUtil {
   }) async {
     try {
       final result = await _getGraphQLClient().mutate(
-        MutationOptions(
-          document: gql(mutation),
-          variables: variables ?? {},
-        ),
+        MutationOptions(document: gql(mutation), variables: variables ?? {}),
       );
 
       if (result.hasException) {

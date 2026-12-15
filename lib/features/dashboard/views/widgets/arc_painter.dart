@@ -1,9 +1,9 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ArcPainter extends CustomPainter {
-  ArcPainter({
+  new({
     required this.strokeWidth,
     required this.startAngle,
     required this.color,

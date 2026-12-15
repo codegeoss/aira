@@ -1,8 +1,8 @@
 import 'package:aira/common/common.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class BlockButtonWidget extends StatefulWidget {
-  const BlockButtonWidget({
+class BlockButtonWidget extends StatelessWidget {
+  const new({
     required this.child,
     this.color = AppColors.customIndigo,
     super.key,
@@ -24,32 +24,27 @@ class BlockButtonWidget extends StatefulWidget {
   final Widget child;
 
   @override
-  State<BlockButtonWidget> createState() => _BlockButtonWidgetState();
-}
-
-class _BlockButtonWidgetState extends State<BlockButtonWidget> {
-  @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return MaterialButton(
-      onPressed: widget.onPressed,
+      onPressed: onPressed,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-      color: widget.color,
+      color: color,
       height: 56,
       disabledElevation: 0,
       disabledColor: AppColors.buttonGrey,
       disabledTextColor: AppColors.customGrey,
       textColor: Colors.white,
       shape: RoundedRectangleBorder(
-        side: const BorderSide(color: AppColors.borderColor),
+        side: BorderSide(color: borderColor ?? Colors.transparent, width: 1),
         borderRadius: BorderRadius.circular(10),
       ),
       elevation: 0,
       focusElevation: 0,
       highlightElevation: 0,
       hoverElevation: 0,
-      minWidth: widget.width ?? size.width,
-      child: widget.child,
+      minWidth: width ?? size.width,
+      child: child,
     );
   }
 }

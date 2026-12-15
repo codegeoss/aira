@@ -2,16 +2,18 @@ import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 
-class DashRepository {
-  DashRepository({
-    required NetworkUtil networkUtil,
-    required GraphqlUtil graphqlUtil,
-  }) : _networkUtil = networkUtil,
-       _graphqlUtil = graphqlUtil;
+abstract class DashRepository {
+  Future<TraceMoeDto> searchAnime(String filePath);
+  Future<MetadataDto> fetchAnimeById(int id);
+}
+
+class DashRepositoryImpl implements DashRepository {
+  new({required this._networkUtil, required this._graphqlUtil});
 
   late final NetworkUtil _networkUtil;
   late final GraphqlUtil _graphqlUtil;
 
+  @override
   Future<TraceMoeDto> searchAnime(String filePath) async {
     try {
       final response = await _networkUtil.multipartReq(
@@ -26,6 +28,7 @@ class DashRepository {
     }
   }
 
+  @override
   Future<MetadataDto> fetchAnimeById(int id) async {
     try {
       final response = await _graphqlUtil.query(

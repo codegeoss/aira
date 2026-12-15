@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'fetch_anime_cubit.freezed.dart';
 part 'fetch_anime_state.dart';
 
 class FetchAnimeCubit extends Cubit<FetchAnimeState> {
-  FetchAnimeCubit({
+  new({
     required MoreRepository moreRepository,
     required HiveService hiveService,
   }) : super(const FetchAnimeState.initial()) {
@@ -20,15 +20,13 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
 
   late MoreRepository _moreRepository;
   late HiveService _hiveService;
-  StreamSubscription<List<TraceMoeResultDto>>? _animeSubscription;
 
   Future<void> fetchAnime() async {
     try {
       emit(const FetchAnimeState.loading());
       final user = _hiveService.retrieveUserDetails()!;
 
-      await _animeSubscription?.cancel();
-      _animeSubscription = _moreRepository
+      _moreRepository
           .fetchAnime(user.id!)
           .listen(
             (anime) {
@@ -39,10 +37,8 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
               emit(FetchAnimeState.error(error: e.toString()));
             },
           );
-    } on RealtimeSubscribeException catch (e) {
-      emit(FetchAnimeState.error(error: e.status.name));
-    } on PostgrestException catch (e) {
-      emit(FetchAnimeState.error(error: e.message));
+    } on FirebaseException catch (e) {
+      emit(FetchAnimeState.error(error: e.message ?? ''));
     } on Exception catch (e) {
       emit(FetchAnimeState.error(error: e.toString()));
     }
@@ -64,11 +60,5 @@ class FetchAnimeCubit extends Cubit<FetchAnimeState> {
 
       emit(FetchAnimeState.loaded(animes: filteredAnime));
     }
-  }
-
-  @override
-  Future<void> close() async {
-    await _animeSubscription?.cancel();
-    return super.close();
   }
 }

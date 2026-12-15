@@ -1,10 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:aira/common/common.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_ce_flutter/adapters.dart';
+import 'package:logger/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class HiveService {
   Future<void> initBoxes();
@@ -12,10 +16,10 @@ abstract class HiveService {
   UserDto? retrieveUserDetails();
   void persistAnime({required List<TraceMoeResultDto> anime});
   List<TraceMoeResultDto>? retrieveAnime();
-  void persistTheme(UserTheme theme);
-  UserTheme? retrieveTheme();
+  void persistThemeMode(ThemeMode themeMode);
+  ThemeMode retrieveThemeMode();
   void persistLanguage(Language language);
-  Language? retrieveLanguage();
+  Language retrieveLanguage();
   void clearBox();
 }
 
@@ -42,34 +46,92 @@ class HiveServiceImplementation implements HiveService {
 
     Hive
       ..registerAdapter(UserDetailsAdapter())
-      ..registerAdapter(TraceMoeAdapter())
-      ..registerAdapter(ThemeAdapter())
-      ..registerAdapter(LanguageAdapter());
+      ..registerAdapter(TraceMoeAdapter());
 
-    await Hive.openBox<dynamic>(
-      AiraConfig.instance!.values.hiveBoxKey,
-      encryptionCipher: HiveAesCipher(encryptionKeyUint8List),
+    await _openSafeHiveBox(
+      name: AiraConfig.instance!.values.hiveBoxKey,
+      encryptionKey: encryptionKeyUint8List,
     );
+  }
+
+  Future<Box<dynamic>> _openSafeHiveBox({
+    required String name,
+    required Uint8List encryptionKey,
+  }) async {
+    try {
+      final box = await Hive.openBox<dynamic>(
+        name,
+        encryptionCipher: HiveAesCipher(encryptionKey),
+      );
+
+      _validateBoxContents(box);
+
+      return box;
+    } catch (e) {
+      final isCorruption =
+          e is HiveError ||
+          e is FormatException ||
+          e is TypeError ||
+          e is NoSuchMethodError ||
+          (e is FileSystemException && _isTornWriteError(e));
+
+      if (!isCorruption) rethrow;
+
+      Logger().d(
+        '[Hive] Corruption detected in box "$name": $e. '
+        'Deleting and re-creating.',
+      );
+
+      await Hive.deleteBoxFromDisk(name);
+
+      return await Hive.openBox<dynamic>(
+        name,
+        encryptionCipher: HiveAesCipher(encryptionKey),
+      );
+    }
+  }
+
+  void _validateBoxContents(Box<dynamic> box) {
+    for (final key in box.keys) {
+      final value = box.get(key);
+      _deepRead(value);
+    }
+  }
+
+  void _deepRead(dynamic value) {
+    if (value is List) {
+      value.forEach(_deepRead);
+      return;
+    }
+
+    if (value is Map) {
+      for (final entry in value.entries) {
+        _deepRead(entry.value);
+      }
+    }
+  }
+
+  bool _isTornWriteError(FileSystemException e) {
+    final msg = e.message.toLowerCase();
+    return msg.contains('corrupt') ||
+        msg.contains('unexpected end') ||
+        msg.contains('invalid') ||
+        msg.contains('truncated');
   }
 
   @override
   void clearBox() {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).deleteAll([
-        'userDetails',
-        'anime',
-      ]),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .deleteAll(['userDetails', 'anime']),
     );
   }
 
   @override
   void persistUserDetails({required UserDto userDetails}) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('userDetails', userDetails),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('userDetails', userDetails),
     );
   }
 
@@ -84,9 +146,8 @@ class HiveServiceImplementation implements HiveService {
   @override
   void persistAnime({required List<TraceMoeResultDto> anime}) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('anime', anime),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('anime', anime),
     );
   }
 
@@ -99,36 +160,42 @@ class HiveServiceImplementation implements HiveService {
   }
 
   @override
-  void persistTheme(UserTheme theme) {
+  void persistThemeMode(ThemeMode themeMode) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('theme', theme),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('themeMode', themeMode.toString()),
     );
   }
 
   @override
-  UserTheme? retrieveTheme() {
-    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
-    final theme = box.get('theme') as UserTheme?;
-    if (theme == null) return null;
-    return theme;
+  ThemeMode retrieveThemeMode() {
+    final themeMode = Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).get('themeMode') as String?;
+
+    return ThemeMode.values.firstWhere(
+      (element) => element.toString() == themeMode,
+      orElse: () => ThemeMode.light,
+    );
   }
 
   @override
   void persistLanguage(Language language) {
     unawaited(
-      Hive.box<dynamic>(
-        AiraConfig.instance!.values.hiveBoxKey,
-      ).put('language', language),
+      Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey)
+          .put('language', language.toString()),
     );
   }
 
   @override
-  Language? retrieveLanguage() {
-    final box = Hive.box<dynamic>(AiraConfig.instance!.values.hiveBoxKey);
-    final language = box.get('language') as Language?;
-    if (language == null) return null;
-    return language;
+  Language retrieveLanguage() {
+    final language = Hive.box<dynamic>(
+      AiraConfig.instance!.values.hiveBoxKey,
+    ).get('language') as String?;
+
+    return Language.values.firstWhere(
+      (element) => element.toString() == language,
+      orElse: () => Language.english,
+    );
   }
 }

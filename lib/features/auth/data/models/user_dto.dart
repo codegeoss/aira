@@ -5,12 +5,7 @@ part 'user_dto.g.dart';
 
 @freezed
 abstract class UserDto with _$UserDto {
-  const factory UserDto({
-    String? id,
-    String? username,
-    String? email,
-  }) = _UserDto;
+  const factory({String? id, String? username, String? email}) = _UserDto;
 
-  factory UserDto.fromJson(Map<String, dynamic> json) =>
-      _$UserDtoFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$UserDtoFromJson(json);
 }

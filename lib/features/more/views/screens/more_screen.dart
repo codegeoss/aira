@@ -2,14 +2,14 @@ import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce_flutter/adapters.dart';
-import 'package:pull_down_button/pull_down_button.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MoreScreen extends StatelessWidget {
-  const MoreScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +34,7 @@ class MoreScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.only(
-          left: 10,
-          right: 10,
-          bottom: 50,
-        ),
+        padding: const EdgeInsets.only(left: 10, right: 10, bottom: 50),
         child: Column(
           children: [
             Container(
@@ -62,7 +58,7 @@ class MoreScreen extends StatelessWidget {
                           .retrieveUserDetails();
                       return ListTile(
                         leading: const Icon(
-                          Icons.person_outline_rounded,
+                          Iconsax.user_copy,
                           color: AppColors.darkColor,
                           size: 28,
                         ),
@@ -84,7 +80,7 @@ class MoreScreen extends StatelessWidget {
                               ),
                         ),
                         trailing: const Icon(
-                          Icons.edit,
+                          Iconsax.edit_copy,
                           color: AppColors.customIndigo,
                         ),
                       );
@@ -96,63 +92,41 @@ class MoreScreen extends StatelessWidget {
             MenuOption(
               onTap: () =>
                   GoRouter.of(context).pushNamed(AppRouter.bookmarksRoute),
-              leading: const Icon(
-                Icons.bookmark_border_outlined,
-                size: 30,
-              ),
+              leading: const Icon(Iconsax.bookmark_2_copy, size: 25),
               title: l10n.bookmarks,
-              trailing: const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 20,
-              ),
+              trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
             ).fancyEntrance(index: 1),
             BlocBuilder<SwitchThemeCubit, SwitchThemeState>(
               builder: (context, state) {
                 return state.maybeWhen(
                   orElse: SizedBox.shrink,
-                  loaded: (result) {
-                    final theme = result ?? UserTheme.light;
-
-                    return MenuOption(
-                      onTap: () => showPullDownMenu(
-                        context: context,
-                        position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.25),
-                          width: 0,
-                          height: 0,
-                        ),
-                        items: [
-                          PullDownMenuItem.selectable(
-                            onTap: () =>
-                                context.read<SwitchThemeCubit>().switchTheme(
-                                  UserTheme.light,
-                                ),
-                            selected: theme == UserTheme.light,
-                            title: l10n.lightMode,
-                            icon: Icons.light_mode_outlined,
-                          ),
-                          PullDownMenuItem.selectable(
-                            onTap: () =>
-                                context.read<SwitchThemeCubit>().switchTheme(
-                                  UserTheme.dark,
-                                ),
-                            selected: theme == UserTheme.dark,
-                            title: l10n.darkMode,
-                            icon: Icons.dark_mode_outlined,
-                          ),
-                        ],
-                      ),
-                      leading: const Icon(
-                        Icons.invert_colors_on_outlined,
-                        size: 30,
-                      ),
+                  loaded: (theme) => MenuOption(
+                    onTap: () => SettingsMenuSheet.show(
+                      context: context,
                       title: l10n.theme,
-                      trailing: const Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        size: 20,
-                      ),
-                    );
-                  },
+                      options: [
+                        SettingsMenuOption(
+                          label: l10n.lightMode,
+                          icon: Iconsax.sun_copy,
+                          selected: theme == ThemeMode.light,
+                          onTap: () => context
+                              .read<SwitchThemeCubit>()
+                              .switchTheme(ThemeMode.light),
+                        ),
+                        SettingsMenuOption(
+                          label: l10n.darkMode,
+                          icon: Iconsax.moon_copy,
+                          selected: theme == ThemeMode.dark,
+                          onTap: () => context
+                              .read<SwitchThemeCubit>()
+                              .switchTheme(ThemeMode.dark),
+                        ),
+                      ],
+                    ),
+                    leading: const Icon(Iconsax.color_swatch_copy, size: 25),
+                    title: l10n.theme,
+                    trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
+                  ),
                 );
               },
             ).fancyEntrance(index: 2),
@@ -160,81 +134,53 @@ class MoreScreen extends StatelessWidget {
               builder: (context, state) {
                 return state.maybeWhen(
                   orElse: SizedBox.shrink,
-                  loaded: (result) {
-                    final language = result ?? Language.english;
-
-                    return MenuOption(
-                      onTap: () => showPullDownMenu(
-                        context: context,
-                        position: Rect.fromCenter(
-                          center: Offset(size.width / 1, size.width / 1.025),
-                          width: 0,
-                          height: 0,
-                        ),
-                        items: [
-                          PullDownMenuItem.selectable(
-                            onTap: () => context
-                                .read<ChangeLanguageCubit>()
-                                .changeLanguage(Language.english),
-                            selected: language == Language.english,
-                            title: l10n.english,
-                            icon: Icons.translate_outlined,
-                          ),
-                          PullDownMenuItem.selectable(
-                            onTap: () => context
-                                .read<ChangeLanguageCubit>()
-                                .changeLanguage(Language.swahili),
-                            selected: language == Language.swahili,
-                            title: l10n.swahili,
-                            icon: Icons.translate_outlined,
-                          ),
-                        ],
-                      ),
-                      leading: const Icon(
-                        Icons.language_outlined,
-                        size: 30,
-                      ),
+                  loaded: (language) => MenuOption(
+                    onTap: () => SettingsMenuSheet.show(
+                      context: context,
                       title: l10n.language,
-                      trailing: const Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        size: 20,
-                      ),
-                    );
-                  },
+                      options: [
+                        SettingsMenuOption(
+                          label: l10n.english,
+                          icon: Iconsax.translate_copy,
+                          selected: language == Language.english,
+                          onTap: () => context
+                              .read<ChangeLanguageCubit>()
+                              .changeLanguage(Language.english),
+                        ),
+                        SettingsMenuOption(
+                          label: l10n.swahili,
+                          icon: Iconsax.translate_copy,
+                          selected: language == Language.swahili,
+                          onTap: () => context
+                              .read<ChangeLanguageCubit>()
+                              .changeLanguage(Language.swahili),
+                        ),
+                      ],
+                    ),
+                    leading: const Icon(Iconsax.language_square_copy, size: 25),
+                    title: l10n.language,
+                    trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
+                  ),
                 );
               },
             ).fancyEntrance(index: 3),
             MenuOption(
               onTap: () {},
-              leading: const Icon(
-                Icons.link_outlined,
-                size: 30,
-              ),
+              leading: const Icon(Iconsax.link_2_copy, size: 25),
               title: l10n.privacyPolicy,
-              trailing: const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 20,
-              ),
+              trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
             ).fancyEntrance(index: 4),
             MenuOption(
-              onTap: () => showModalBottomSheet<Widget>(
+              onTap: () => showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
-                builder: (context) => const Wrap(
-                  children: [
-                    LogoutDialog(),
-                  ],
-                ),
+                backgroundColor: Colors.transparent,
+                builder: (_) => const LogoutDialog(),
               ),
-              leading: const Icon(
-                Icons.logout_outlined,
-                size: 30,
-              ),
+              leading: const Icon(Iconsax.logout_1_copy, size: 25),
               title: l10n.logout,
             ).fancyEntrance(index: 5),
-            SizedBox(
-              height: size.height * 0.04,
-            ),
+            SizedBox(height: size.height * 0.04),
             Text(
               '${l10n.version} ${CommonHelper.fetchAppVersion()}',
               style: const TextStyle(

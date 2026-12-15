@@ -1,1 +1,1 @@
-export 'more_repository.dart';
+export '../../../../common/repositories/more_repository.dart';

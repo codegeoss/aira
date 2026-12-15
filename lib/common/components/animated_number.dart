@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedNumber extends StatelessWidget {
-  const AnimatedNumber({
+  const new({
     required this.endValue,
     super.key,
     this.duration = const Duration(seconds: 1),

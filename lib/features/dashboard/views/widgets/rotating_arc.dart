@@ -1,11 +1,11 @@
 import 'dart:math';
 
 import 'package:aira/features/features.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RotatingArc extends StatelessWidget {
-  const RotatingArc({
+  const new({
     required this.size,
     required this.strokeWidth,
     required this.rotationDuration,

@@ -9,9 +9,9 @@ import 'package:logger/logger.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class NetworkUtil {
-  factory NetworkUtil() => _networkUtil;
+  factory() => _networkUtil;
 
-  NetworkUtil._internal();
+  new _internal();
 
   static final NetworkUtil _networkUtil = NetworkUtil._internal();
 

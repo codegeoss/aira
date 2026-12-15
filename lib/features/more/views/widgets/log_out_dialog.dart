@@ -1,18 +1,16 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LogoutDialog extends StatefulWidget {
-  const LogoutDialog({
-    super.key,
-  });
+  const new({super.key});
 
   @override
   State<LogoutDialog> createState() => _LogoutDialogState();
@@ -20,57 +18,54 @@ class LogoutDialog extends StatefulWidget {
 
 class _LogoutDialogState extends State<LogoutDialog> {
   HiveService get _hiveService => locator<HiveService>();
-  late double radius;
-
-  double getApproxCornerRadius(BuildContext context) {
-    if (!Platform.isIOS) return 30;
-
-    final size = MediaQuery.sizeOf(context);
-    final shortestSide = size.shortestSide;
-
-    if (shortestSide < 380) return 38; // iPhone mini
-    if (shortestSide < 400) return 41; // iPhone XR/11
-    if (shortestSide < 440) return 47; // iPhone 12/13/14
-    return 55; // iPhone Pro Max
-  }
 
   @override
   Widget build(BuildContext context) {
-    radius = getApproxCornerRadius(context);
-    final vp = MediaQuery.viewPaddingOf(context).bottom;
     final l10n = context.l10n;
-    return Material(
-      type: MaterialType.transparency,
+    final theme = Theme.of(context);
+    final isDarkMode = context.isDarkMode;
+
+    return SafeArea(
       child: Container(
-        margin: const EdgeInsets.all(
-          20,
-        ).copyWith(bottom: Platform.isIOS ? null : vp + 2),
-        padding: const EdgeInsets.all(AppSizes.sm).copyWith(bottom: vp + 2),
-        decoration: ShapeDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          shape: RoundedSuperellipseBorder(
-            borderRadius: BorderRadius.circular(radius),
+        margin: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSizes.md),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(AppSizes.cardRadiusLg),
+          border: Border.all(
+            color: isDarkMode
+                ? Colors.white.withValues(alpha: 0.12)
+                : Colors.grey.shade300,
           ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              decoration: const BoxDecoration(
-                color: Color(0xFFFFE5E5),
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade400,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.error.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              padding: const EdgeInsets.all(16),
               child: const Icon(
-                Icons.logout_rounded,
-                color: Colors.red,
-                size: 30,
+                Iconsax.logout_1_copy,
+                color: AppColors.error,
+                size: 28,
               ),
             ).fancyEntrance(),
             const SizedBox(height: 16),
             Text(
               l10n.logout,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ).fancyEntrance(index: 1),
@@ -78,9 +73,11 @@ class _LogoutDialogState extends State<LogoutDialog> {
             Text(
               l10n.areYouSureYouWantToLogout,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ).fancyEntrance(index: 2),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
             Row(
               children: [
                 Expanded(
@@ -106,14 +103,13 @@ class _LogoutDialogState extends State<LogoutDialog> {
                           context,
                           message: result.error,
                         ),
-                        loaded: (result) {
+                        loaded: (_) async {
                           GoRouter.of(context).pop();
-                          unawaited(
-                            GoRouter.of(
-                              context,
-                            ).pushNamed(AppRouter.validateEmailRoute),
+                          GoRouter.of(context).goNamed(AppRouter.loginRoute);
+                          await Future<void>.delayed(
+                            const Duration(seconds: 2),
+                            _hiveService.clearBox,
                           );
-                          _hiveService.clearBox();
                         },
                       );
                     },
@@ -121,9 +117,9 @@ class _LogoutDialogState extends State<LogoutDialog> {
                       return BlockButtonWidget(
                         onPressed: state.maybeWhen(
                           loading: () => null,
-                          orElse: () =>
-                              () async =>
-                                  context.read<LogoutUserCubit>().logout(),
+                          orElse: () => () async {
+                            await context.read<LogoutUserCubit>().logout();
+                          },
                         ),
                         color: AppColors.error,
                         child: state.maybeWhen(
@@ -142,7 +138,7 @@ class _LogoutDialogState extends State<LogoutDialog> {
                 ),
               ],
             ).fancyEntrance(index: 3),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
           ],
         ),
       ),

@@ -7,7 +7,7 @@ part 'search_anime_cubit.freezed.dart';
 part 'search_anime_state.dart';
 
 class SearchAnimeCubit extends Cubit<SearchAnimeState> {
-  SearchAnimeCubit({required DashRepository dashRepository})
+  new({required DashRepository dashRepository})
     : super(const SearchAnimeState.initial()) {
     _dashRepository = dashRepository;
   }
