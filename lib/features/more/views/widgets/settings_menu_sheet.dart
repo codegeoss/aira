@@ -23,16 +23,12 @@ class SettingsMenuSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = context.isDarkMode;
-    final sheetColor = isDarkMode ? Colors.black : Colors.white;
-
     return SafeArea(
       child: Container(
         margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: sheetColor,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.grey.shade300),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -25,7 +25,7 @@ class CharacterCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: context.isDarkMode ? Colors.black87 : Colors.white70,
+              color: context.isDarkMode ? Colors.white70 : Colors.black87,
               fontSize: 12,
             ),
           ),

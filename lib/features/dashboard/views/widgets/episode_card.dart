@@ -56,7 +56,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
                 '${widget.media.episode?.value}',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: context.isDarkMode ? Colors.black : Colors.white,
+                  color: context.isDarkMode ? Colors.white : Colors.black,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -68,7 +68,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
                 '${l10n.from} ${widget.media.from.toMmSs()} min → '
                 '${widget.media.to.toMmSs()} min',
                 style: TextStyle(
-                  color: context.isDarkMode ? Colors.black87 : Colors.white70,
+                  color: context.isDarkMode ? Colors.white70 : Colors.black87,
                 ),
               ),
             ),

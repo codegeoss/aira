@@ -171,10 +171,11 @@ class MoreScreen extends StatelessWidget {
               trailing: const Icon(Iconsax.arrow_right_3_copy, size: 20),
             ).fancyEntrance(index: 4),
             MenuOption(
-              onTap: () => showModalBottomSheet<Widget>(
+              onTap: () => showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
-                builder: (context) => const Wrap(children: [LogoutDialog()]),
+                backgroundColor: Colors.transparent,
+                builder: (_) => const LogoutDialog(),
               ),
               leading: const Icon(Iconsax.logout_1_copy, size: 25),
               title: l10n.logout,
