@@ -17,14 +17,35 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen>
+    with WidgetsBindingObserver {
   final _now = DateTime.now();
+
+  Future<void> _refreshData() async {
+    await Future.wait([
+      context.read<FetchSearchStatsCubit>().fetchSearchStats(),
+      context.read<FetchAnimeCubit>().fetchAnime(),
+    ]);
+  }
 
   @override
   void initState() {
-    unawaited(context.read<FetchSearchStatsCubit>().fetchSearchStats());
-    unawaited(context.read<FetchAnimeCubit>().fetchAnime());
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_refreshData());
     super.initState();
+  }
+
+  @override
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed) {
+      await _refreshData();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   @override
@@ -49,317 +70,323 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: const Icon(Iconsax.scan_copy, size: 30),
         ).fancyEntrance(index: 5),
       ),
-      body: LiquidPull(
-        onRefresh: () async =>
-            await context.read<FetchSearchStatsCubit>().fetchSearchStats(),
-        child: ListView(
+      body: RefreshIndicator.adaptive(
+        onRefresh: () async => await _refreshData(),
+        child: SingleChildScrollView(
           padding: EdgeInsets.zero,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Stack(
-                  children: [
-                    Container(height: size.height * 1),
-                    Positioned(
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        width: double.infinity,
-                        height: 250,
-                        decoration: const BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(AssetsPath.appBarBackground),
-                            fit: BoxFit.fill,
+          child: Column(
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Stack(
+                    children: [
+                      Container(height: size.height * 1),
+                      Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        child: Container(
+                          width: double.infinity,
+                          height: 250,
+                          decoration: const BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(AssetsPath.appBarBackground),
+                              fit: BoxFit.fill,
+                            ),
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(25),
+                              bottomRight: Radius.circular(25),
+                            ),
                           ),
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(25),
-                            bottomRight: Radius.circular(25),
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            const SizedBox(height: 40),
-                            ListTile(
-                              leading: Container(
-                                width: 45,
-                                height: 45,
+                          child: Column(
+                            children: [
+                              const SizedBox(height: 40),
+                              ListTile(
+                                leading: Container(
+                                  width: 45,
+                                  height: 45,
+                                  decoration: BoxDecoration(
+                                    color: context.isDarkMode
+                                        ? Colors.grey.shade900
+                                        : Colors.white,
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(10),
+                                    ),
+                                  ),
+                                  child: const Center(
+                                    child: Icon(Iconsax.user_copy, size: 25),
+                                  ),
+                                ),
+                                title: Text(
+                                  '${l10n.hello},',
+                                  softWrap: true,
+                                  style: Theme.of(context).textTheme.labelLarge!
+                                      .copyWith(
+                                        color: context.isDarkMode
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
+                                ),
+                                subtitle: ValueListenableBuilder(
+                                  valueListenable: Hive.box<dynamic>(
+                                    AiraConfig.instance!.values.hiveBoxKey,
+                                  ).listenable(),
+                                  builder: (context, _, _) {
+                                    final user = locator<HiveService>()
+                                        .retrieveUserDetails()!;
+
+                                    return Text(
+                                      user.username ?? 'N/A',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge!
+                                          .copyWith(
+                                            color: context.isDarkMode
+                                                ? Colors.black
+                                                : Colors.white,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                      maxLines: 1,
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Container(
+                                width: double.infinity,
+                                height: 2,
+                                margin: const EdgeInsets.only(
+                                  left: 15,
+                                  right: 15,
+                                ),
                                 decoration: BoxDecoration(
                                   color: context.isDarkMode
                                       ? Colors.grey.shade900
                                       : Colors.white,
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.circular(10),
-                                  ),
-                                ),
-                                child: const Center(
-                                  child: Icon(Iconsax.user_copy, size: 25),
                                 ),
                               ),
-                              title: Text(
-                                '${l10n.hello},',
-                                softWrap: true,
-                                style: Theme.of(context).textTheme.labelLarge!
-                                    .copyWith(
-                                      color: context.isDarkMode
-                                          ? Colors.black
-                                          : Colors.white,
+                              const SizedBox(height: 2.5),
+                              Container(
+                                width: double.infinity,
+                                height: 50,
+                                margin: const EdgeInsets.only(
+                                  left: 15,
+                                  right: 15,
+                                ),
+                                padding: const EdgeInsets.only(left: 10),
+                                decoration: BoxDecoration(
+                                  color: context.isDarkMode
+                                      ? Colors.grey.shade900
+                                      : Colors.white,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Image.asset(
+                                      AssetsPath.calendarIcon,
+                                      width: 28,
+                                      height: 28,
                                     ),
-                              ),
-                              subtitle: ValueListenableBuilder(
-                                valueListenable: Hive.box<dynamic>(
-                                  AiraConfig.instance!.values.hiveBoxKey,
-                                ).listenable(),
-                                builder: (context, _, _) {
-                                  final user = locator<HiveService>()
-                                      .retrieveUserDetails()!;
-
-                                  return Text(
-                                    user.username ?? 'N/A',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge!
-                                        .copyWith(
-                                          color: context.isDarkMode
-                                              ? Colors.black
-                                              : Colors.white,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                    maxLines: 1,
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              width: double.infinity,
-                              height: 2,
-                              margin: const EdgeInsets.only(
-                                left: 15,
-                                right: 15,
-                              ),
-                              decoration: BoxDecoration(
-                                color: context.isDarkMode
-                                    ? Colors.grey.shade900
-                                    : Colors.white,
-                              ),
-                            ),
-                            const SizedBox(height: 2.5),
-                            Container(
-                              width: double.infinity,
-                              height: 50,
-                              margin: const EdgeInsets.only(
-                                left: 15,
-                                right: 15,
-                              ),
-                              padding: const EdgeInsets.only(left: 10),
-                              decoration: BoxDecoration(
-                                color: context.isDarkMode
-                                    ? Colors.grey.shade900
-                                    : Colors.white,
-                              ),
-                              child: Row(
-                                children: [
-                                  Image.asset(
-                                    AssetsPath.calendarIcon,
-                                    width: 28,
-                                    height: 28,
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Text(
-                                    _now.formattedDate,
-                                    softWrap: true,
-                                    style: const TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w500,
+                                    const SizedBox(width: 10),
+                                    Text(
+                                      _now.formattedDate,
+                                      softWrap: true,
+                                      style: const TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 2.5),
-                            Container(
-                              width: double.infinity,
-                              height: 2,
-                              margin: const EdgeInsets.only(
-                                left: 15,
-                                right: 15,
-                              ),
-                              decoration: BoxDecoration(
-                                color: context.isDarkMode
-                                    ? Colors.grey.shade900
-                                    : Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ).fancyEntrance(),
-                    ),
-                    Positioned(
-                      top: size.height * 0.2,
-                      left: 0,
-                      right: 0,
-                      child: Padding(
-                        padding: const EdgeInsets.all(15),
-                        child: Container(
-                          height: 120,
-                          width: 300,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFD1E8FD),
-                            borderRadius: BorderRadius.all(Radius.circular(10)),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  10,
-                                  20,
-                                  30,
-                                  0,
-                                ),
-                                child: Text(
-                                  l10n.upgradeToPremium,
-                                  style: const TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: 10),
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  10,
-                                  0,
-                                  150,
-                                  0,
+                              const SizedBox(height: 2.5),
+                              Container(
+                                width: double.infinity,
+                                height: 2,
+                                margin: const EdgeInsets.only(
+                                  left: 15,
+                                  right: 15,
                                 ),
-                                child: GestureDetector(
-                                  onTap: () {},
-                                  child: Text(
-                                    l10n.viewPremiumFeatures,
-                                    maxLines: 2,
-                                    softWrap: false,
-                                    style: const TextStyle(
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: Colors.orange,
-                                      color: Colors.orange,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
+                                decoration: BoxDecoration(
+                                  color: context.isDarkMode
+                                      ? Colors.grey.shade900
+                                      : Colors.white,
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                      ).fancyEntrance(index: 1),
-                    ),
-                    Positioned(
-                      top: size.height * 0.28,
-                      left: 250,
-                      right: 0,
-                      child: Image.asset(
-                        AssetsPath.bellIcon,
-                        width: 100,
-                        height: 100,
-                      ).fancyEntrance(index: 2),
-                    ),
-                    Positioned(
-                      top: size.height * 0.39,
-                      left: 15,
-                      right: size.width / 1.5,
-                      child: Container(
-                        margin: const EdgeInsets.only(right: 10),
-                        width: 90,
-                        height: 40,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AppColors.customIndigo,
-                          borderRadius: BorderRadius.circular(
-                            AppSizes.cardRadiusSm,
-                          ),
-                        ),
-                        child: Text(
-                          l10n.allTime,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.white,
-                          ),
-                        ),
-                      ).fancyEntrance(index: 3),
-                    ),
-                    Positioned(
-                      top: size.height * 0.45,
-                      left: 15,
-                      right: 15,
-                      child:
-                          BlocBuilder<
-                                FetchSearchStatsCubit,
-                                FetchSearchStatsState
-                              >(
-                                builder: (context, state) {
-                                  return state.maybeWhen(
-                                    orElse: SizedBox.shrink,
-                                    loading: StatsLoadingSkeleton.new,
-                                    loaded: (result) => StaggeredGrid.count(
-                                      crossAxisCount: 2,
-                                      mainAxisSpacing: 8,
-                                      crossAxisSpacing: 8,
-                                      children: [
-                                        DashboardCard(
-                                          bgColor: AppColors.containerPinkbg,
-                                          iconBgColor: AppColors.containerPink,
-                                          iconPath: '',
-                                          icon: const Icon(
-                                            Iconsax.chart_square_copy,
-                                            color: Colors.white,
-                                          ),
-                                          displayText:
-                                              result?.totalSearches ?? 0,
-                                          title: l10n.totalSearches,
-                                        ),
-                                        DashboardCard(
-                                          bgColor: AppColors.containerOrangebg,
-                                          iconBgColor:
-                                              AppColors.containerOrange,
-                                          iconPath: '',
-                                          icon: const Icon(
-                                            Iconsax.warning_2_copy,
-                                            color: Colors.white,
-                                          ),
-                                          displayText:
-                                              result?.searchesFailed ?? 0,
-                                          title: l10n.searchesFailed,
-                                        ),
-                                        DashboardCard(
-                                          bgColor: AppColors.containerGreenbg,
-                                          iconBgColor: AppColors.containerGreen,
-                                          icon: const Icon(
-                                            Iconsax.tick_circle_copy,
-                                            color: Colors.white,
-                                          ),
-                                          iconPath: '',
-                                          displayText:
-                                              result?.searchesPassed ?? 0,
-                                          title: l10n.searchesPassed,
-                                        ),
-                                      ],
+                        ).fancyEntrance(),
+                      ),
+                      Positioned(
+                        top: size.height * 0.2,
+                        left: 0,
+                        right: 0,
+                        child: Padding(
+                          padding: const EdgeInsets.all(15),
+                          child: Container(
+                            height: 120,
+                            width: 300,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFD1E8FD),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    10,
+                                    20,
+                                    30,
+                                    0,
+                                  ),
+                                  child: Text(
+                                    l10n.upgradeToPremium,
+                                    style: const TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
                                     ),
-                                  );
-                                },
-                              )
-                              .fancyEntrance(index: 4),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    10,
+                                    0,
+                                    150,
+                                    0,
+                                  ),
+                                  child: GestureDetector(
+                                    onTap: () {},
+                                    child: Text(
+                                      l10n.viewPremiumFeatures,
+                                      maxLines: 2,
+                                      softWrap: false,
+                                      style: const TextStyle(
+                                        decoration: TextDecoration.underline,
+                                        decorationColor: Colors.orange,
+                                        color: Colors.orange,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ).fancyEntrance(index: 1),
+                      ),
+                      Positioned(
+                        top: size.height * 0.28,
+                        left: 250,
+                        right: 0,
+                        child: Image.asset(
+                          AssetsPath.bellIcon,
+                          width: 100,
+                          height: 100,
+                        ).fancyEntrance(index: 2),
+                      ),
+                      Positioned(
+                        top: size.height * 0.39,
+                        left: 15,
+                        right: size.width / 1.5,
+                        child: Container(
+                          margin: const EdgeInsets.only(right: 10),
+                          width: 90,
+                          height: 40,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.customIndigo,
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.cardRadiusSm,
+                            ),
+                          ),
+                          child: Text(
+                            l10n.allTime,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ).fancyEntrance(index: 3),
+                      ),
+                      Positioned(
+                        top: size.height * 0.45,
+                        left: 15,
+                        right: 15,
+                        child:
+                            BlocBuilder<
+                                  FetchSearchStatsCubit,
+                                  FetchSearchStatsState
+                                >(
+                                  builder: (context, state) {
+                                    return state.maybeWhen(
+                                      orElse: SizedBox.shrink,
+                                      loading: StatsLoadingSkeleton.new,
+                                      loaded: (result) => StaggeredGrid.count(
+                                        crossAxisCount: 2,
+                                        mainAxisSpacing: 8,
+                                        crossAxisSpacing: 8,
+                                        children: [
+                                          DashboardCard(
+                                            bgColor: AppColors.containerPinkbg,
+                                            iconBgColor:
+                                                AppColors.containerPink,
+                                            iconPath: '',
+                                            icon: const Icon(
+                                              Iconsax.chart_square_copy,
+                                              color: Colors.white,
+                                            ),
+                                            displayText:
+                                                result?.totalSearches ?? 0,
+                                            title: l10n.totalSearches,
+                                          ),
+                                          DashboardCard(
+                                            bgColor:
+                                                AppColors.containerOrangebg,
+                                            iconBgColor:
+                                                AppColors.containerOrange,
+                                            iconPath: '',
+                                            icon: const Icon(
+                                              Iconsax.warning_2_copy,
+                                              color: Colors.white,
+                                            ),
+                                            displayText:
+                                                result?.searchesFailed ?? 0,
+                                            title: l10n.searchesFailed,
+                                          ),
+                                          DashboardCard(
+                                            bgColor: AppColors.containerGreenbg,
+                                            iconBgColor:
+                                                AppColors.containerGreen,
+                                            icon: const Icon(
+                                              Iconsax.tick_circle_copy,
+                                              color: Colors.white,
+                                            ),
+                                            iconPath: '',
+                                            displayText:
+                                                result?.searchesPassed ?? 0,
+                                            title: l10n.searchesPassed,
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                )
+                                .fancyEntrance(index: 4),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
