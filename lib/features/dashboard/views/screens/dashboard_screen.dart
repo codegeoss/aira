@@ -1,40 +1,50 @@
 import 'dart:async';
 
 import 'package:aira/common/common.dart';
+import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:hive_ce_flutter/adapters.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key});
+  const new({super.key});
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen>
+    with WidgetsBindingObserver {
   final _now = DateTime.now();
 
-  Future<void> refreshDash() async {
+  Future<void> _refreshData() async {
     await Future.wait([
-      context.read<FetchAnimeCubit>().fetchAnime(),
       context.read<FetchSearchStatsCubit>().fetchSearchStats(),
+      context.read<FetchAnimeCubit>().fetchAnime(),
     ]);
   }
 
   @override
   void initState() {
-    unawaited(context.read<FetchUserCubit>().fetchUser());
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_refreshData());
     super.initState();
   }
 
   @override
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed) {
+      await _refreshData();
+    }
+  }
+
+  @override
   void dispose() {
-    unawaited(context.read<FetchSearchStatsCubit>().close());
-    unawaited(context.read<FetchAnimeCubit>().close());
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -55,35 +65,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
           onPressed: () => showModalBottomSheet<Widget>(
             context: context,
             isScrollControlled: true,
-            builder: (context) => const Wrap(
-              children: [
-                ScanActionsSheet(),
-              ],
-            ),
+            backgroundColor: Colors.transparent,
+            builder: (_) => const ScanActionsSheet(),
           ),
-          child: const Icon(
-            CupertinoIcons.arrow_up_circle,
-            size: 30,
-          ),
+          child: const Icon(Iconsax.scan_copy, size: 30),
         ).fancyEntrance(index: 5),
       ),
-      body: BlocListener<FetchUserCubit, FetchUserState>(
-        listener: (context, state) {
-          unawaited(
-            state.maybeWhen(
-              orElse: () => null,
-              loaded: (result) async {
-                if (result != null) {
-                  await refreshDash();
-                }
-              },
-            ),
-          );
-        },
-        child: LiquidPull(
-          onRefresh: () async => context.read<FetchUserCubit>().fetchUser(),
-          child: ListView(
-            padding: EdgeInsets.zero,
+      body: RefreshIndicator.adaptive(
+        onRefresh: () async => await _refreshData(),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.zero,
+          child: Column(
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,9 +102,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                           child: Column(
                             children: [
-                              const SizedBox(
-                                height: 30,
-                              ),
+                              const SizedBox(height: 40),
                               ListTile(
                                 leading: Container(
                                   width: 45,
@@ -126,62 +116,45 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     ),
                                   ),
                                   child: const Center(
-                                    child: Icon(
-                                      Icons.person_outline_rounded,
-                                      size: 32,
-                                    ),
+                                    child: Icon(Iconsax.user_copy, size: 25),
                                   ),
                                 ),
                                 title: Text(
                                   '${l10n.hello},',
                                   softWrap: true,
-                                  style:
-                                      Theme.of(
-                                        context,
-                                      ).textTheme.labelLarge!.copyWith(
+                                  style: Theme.of(context).textTheme.labelLarge!
+                                      .copyWith(
                                         color: context.isDarkMode
                                             ? Colors.black
                                             : Colors.white,
                                       ),
                                 ),
-                                subtitle:
-                                    BlocBuilder<FetchUserCubit, FetchUserState>(
-                                      builder: (context, state) {
-                                        return state.maybeWhen(
-                                          orElse: SizedBox.shrink,
-                                          loading: () => Text(
-                                            l10n.loading,
-                                            style: TextStyle(
-                                              color: context.isDarkMode
-                                                  ? Colors.black
-                                                  : Colors.white,
-                                              fontSize: AppSizes.fontSizeMd,
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                                subtitle: ValueListenableBuilder(
+                                  valueListenable: Hive.box<dynamic>(
+                                    AiraConfig.instance!.values.hiveBoxKey,
+                                  ).listenable(),
+                                  builder: (context, _, _) {
+                                    final user = locator<HiveService>()
+                                        .retrieveUserDetails()!;
+
+                                    return Text(
+                                      user.username ?? 'N/A',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge!
+                                          .copyWith(
+                                            color: context.isDarkMode
+                                                ? Colors.black
+                                                : Colors.white,
+                                            fontWeight: FontWeight.w600,
                                           ),
-                                          loaded: (result) {
-                                            return Text(
-                                              result?.username ?? '',
-                                              overflow: TextOverflow.ellipsis,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleLarge!
-                                                  .copyWith(
-                                                    color: context.isDarkMode
-                                                        ? Colors.black
-                                                        : Colors.white,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                              maxLines: 1,
-                                            );
-                                          },
-                                        );
-                                      },
-                                    ),
+                                      maxLines: 1,
+                                    );
+                                  },
+                                ),
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               Container(
                                 width: double.infinity,
                                 height: 2,
@@ -195,9 +168,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       : Colors.white,
                                 ),
                               ),
-                              const SizedBox(
-                                height: 2.5,
-                              ),
+                              const SizedBox(height: 2.5),
                               Container(
                                 width: double.infinity,
                                 height: 50,
@@ -205,9 +176,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   left: 15,
                                   right: 15,
                                 ),
-                                padding: const EdgeInsets.only(
-                                  left: 10,
-                                ),
+                                padding: const EdgeInsets.only(left: 10),
                                 decoration: BoxDecoration(
                                   color: context.isDarkMode
                                       ? Colors.grey.shade900
@@ -220,9 +189,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                       width: 28,
                                       height: 28,
                                     ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
+                                    const SizedBox(width: 10),
                                     Text(
                                       _now.formattedDate,
                                       softWrap: true,
@@ -286,9 +253,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
+                                const SizedBox(height: 10),
                                 Padding(
                                   padding: const EdgeInsets.fromLTRB(
                                     10,
@@ -376,7 +341,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                 AppColors.containerPink,
                                             iconPath: '',
                                             icon: const Icon(
-                                              Icons.scatter_plot_outlined,
+                                              Iconsax.chart_square_copy,
                                               color: Colors.white,
                                             ),
                                             displayText:
@@ -390,7 +355,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                                 AppColors.containerOrange,
                                             iconPath: '',
                                             icon: const Icon(
-                                              Icons.error_outline,
+                                              Iconsax.warning_2_copy,
                                               color: Colors.white,
                                             ),
                                             displayText:
@@ -402,7 +367,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                             iconBgColor:
                                                 AppColors.containerGreen,
                                             icon: const Icon(
-                                              Icons.check_circle_outline,
+                                              Iconsax.tick_circle_copy,
                                               color: Colors.white,
                                             ),
                                             iconPath: '',

@@ -7,7 +7,7 @@ part 'fetch_anime_by_id_cubit.freezed.dart';
 part 'fetch_anime_by_id_state.dart';
 
 class FetchAnimeByIdCubit extends Cubit<FetchAnimeByIdState> {
-  FetchAnimeByIdCubit({required DashRepository dashRepository})
+  new({required DashRepository dashRepository})
     : super(const FetchAnimeByIdState.initial()) {
     _dashRepository = dashRepository;
   }

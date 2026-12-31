@@ -1,14 +1,12 @@
-import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
-import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppRouter {
   static GoRouter get router => _router;
-  static SupabaseClient get _supabase => locator<SupabaseClient>();
+  static FirebaseAuth get _firebase => FirebaseAuth.instance;
 
-  static const String validateEmailRoute = '/validate-email-route';
   static const String loginRoute = '/login-route';
   static const String personalRegisterRoute = '/personal-register-route';
   static const String securityRegisterRoute = '/security-register-route';
@@ -24,18 +22,9 @@ class AppRouter {
       GlobalKey<NavigatorState>();
 
   static final _router = GoRouter(
-    initialLocation:
-        _supabase.auth.currentUser != null &&
-            _supabase.auth.currentSession != null
-        ? landingRoute
-        : validateEmailRoute,
+    initialLocation: _firebase.currentUser != null ? landingRoute : loginRoute,
     navigatorKey: globalNavigatorKey,
     routes: [
-      GoRoute(
-        path: validateEmailRoute,
-        name: validateEmailRoute,
-        builder: (context, state) => const ValidateEmailScreen(),
-      ),
       GoRoute(
         path: loginRoute,
         name: loginRoute,
@@ -64,9 +53,8 @@ class AppRouter {
       GoRoute(
         path: animeDetailsRoute,
         name: animeDetailsRoute,
-        builder: (context, state) => AnimeDetailScreen(
-          media: state.extra! as TraceMoeResultDto,
-        ),
+        builder: (context, state) =>
+            AnimeDetailScreen(media: state.extra! as TraceMoeResultDto),
       ),
       GoRoute(
         path: landingRoute,

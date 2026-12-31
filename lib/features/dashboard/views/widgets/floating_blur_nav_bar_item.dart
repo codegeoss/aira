@@ -1,19 +1,16 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FloatingBlurNavBarItem {
-  const FloatingBlurNavBarItem({
-    required this.icon,
-    required this.title,
-  });
+  const new({required this.icon, required this.title});
   final IconData icon;
   final String title;
 }
 
 class FloatingBlurNavBar extends StatelessWidget {
-  const FloatingBlurNavBar({
+  const new({
     required this.items,
     required this.currentIndex,
     required this.onTap,

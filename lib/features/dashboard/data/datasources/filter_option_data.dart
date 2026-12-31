@@ -6,6 +6,4 @@ final allTime = FilterOptionModel(
   transactionDate: TransactionDate.allTime,
 );
 
-final List<FilterOptionModel> filterOptions = [
-  allTime,
-];
+final List<FilterOptionModel> filterOptions = [allTime];

@@ -1,5 +1,5 @@
 abstract class AssetsPath {
-  AssetsPath._();
+  new _();
 
   static const String appBarBackground = 'assets/images/app-bar-background.png';
   static const String bellIcon = 'assets/images/bell.png';

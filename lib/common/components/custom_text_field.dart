@@ -1,9 +1,9 @@
 import 'package:aira/common/common.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomTextField extends StatelessWidget {
-  const CustomTextField({
+  const new({
     required this.textEditingController,
     required this.keyBoard,
     required this.validator,
@@ -26,6 +26,7 @@ class CustomTextField extends StatelessWidget {
     this.autovalidateMode,
     this.isEnabled,
     this.initialValue,
+    this.autofillHints,
   });
   final String? label;
   final bool obscure;
@@ -48,6 +49,7 @@ class CustomTextField extends StatelessWidget {
   final AutovalidateMode? autovalidateMode;
   final bool? isEnabled;
   final String? initialValue;
+  final Iterable<String>? autofillHints;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +74,7 @@ class CustomTextField extends StatelessWidget {
       cursorColor: Colors.grey,
       initialValue: initialValue,
       autovalidateMode: autovalidateMode,
+      autofillHints: autofillHints,
       decoration: InputDecoration(
         filled: true,
         fillColor: context.isDarkMode ? Colors.black : Colors.white,
@@ -97,27 +100,19 @@ class CustomTextField extends StatelessWidget {
           color: AppColors.customGrey,
         ),
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.grey.shade300,
-          ),
+          borderSide: BorderSide(color: Colors.grey.shade300),
           borderRadius: BorderRadius.circular(10),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: AppColors.customIndigo,
-          ),
+          borderSide: const BorderSide(color: AppColors.customIndigo),
           borderRadius: BorderRadius.circular(10),
         ),
         errorBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
+          borderSide: const BorderSide(color: Colors.red),
           borderRadius: BorderRadius.circular(10),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
+          borderSide: const BorderSide(color: Colors.red),
           borderRadius: BorderRadius.circular(10),
         ),
       ),

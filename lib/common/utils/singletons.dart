@@ -1,3 +1,4 @@
+import 'package:aira/common/common.dart';
 import 'package:aira/core/core.dart';
 import 'package:aira/features/features.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,11 +21,9 @@ class Singletons {
       create: (context) =>
           LogoutUserCubit(authRepository: locator<AuthRepository>()),
     ),
-    BlocProvider<UserExistsCubit>(
-      create: (context) => UserExistsCubit(
-        authRepository: locator<AuthRepository>(),
-        hiveService: locator<HiveService>(),
-      ),
+    BlocProvider<ForgotPasswordCubit>(
+      create: (context) =>
+          ForgotPasswordCubit(authRepository: locator<AuthRepository>()),
     ),
     BlocProvider<UpdateUserDetailsCubit>(
       create: (context) =>
@@ -37,12 +36,6 @@ class Singletons {
     BlocProvider<FetchAnimeByIdCubit>(
       create: (context) =>
           FetchAnimeByIdCubit(dashRepository: locator<DashRepository>()),
-    ),
-    BlocProvider<FetchUserCubit>(
-      create: (context) => FetchUserCubit(
-        moreRepository: locator<MoreRepository>(),
-        hiveService: locator<HiveService>(),
-      ),
     ),
     BlocProvider<FetchAnimeCubit>(
       create: (context) => FetchAnimeCubit(

@@ -1,4 +1,4 @@
-class InputValidation {
+class ValidationHelper {
   static bool validateEmail(String? email) {
     if (email == null) return false;
     final emailRegex = RegExp(

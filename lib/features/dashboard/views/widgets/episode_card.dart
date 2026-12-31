@@ -1,13 +1,12 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:aira/common/common.dart';
 import 'package:aira/features/features.dart';
 import 'package:aira/l10n/l10n.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EpisodeCard extends StatefulWidget {
-  const EpisodeCard({required this.media, super.key});
+  const new({required this.media, super.key});
 
   final TraceMoeResultDto media;
 
@@ -16,19 +15,15 @@ class EpisodeCard extends StatefulWidget {
 }
 
 class _EpisodeCardState extends State<EpisodeCard> {
-  void _showVideoOverlay(
-    BuildContext context,
-  ) {
-    unawaited(
-      showGeneralDialog(
-        context: context,
-        barrierDismissible: true,
-        barrierLabel: MaterialLocalizations.of(context).dialogLabel,
-        barrierColor: Colors.black.withValues(alpha: 0.2),
-        pageBuilder: (_, _, _) => BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-          child: StartAnimeVideo(video: widget.media.video),
-        ),
+  void _showVideoOverlay(BuildContext context) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: MaterialLocalizations.of(context).dialogLabel,
+      barrierColor: Colors.black.withValues(alpha: 0.2),
+      pageBuilder: (_, _, _) => BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+        child: StartAnimeVideo(video: widget.media.video),
       ),
     );
   }
@@ -61,7 +56,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
                 '${widget.media.episode?.value}',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: context.isDarkMode ? Colors.black : Colors.white,
+                  color: context.isDarkMode ? Colors.white : Colors.black,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -73,7 +68,7 @@ class _EpisodeCardState extends State<EpisodeCard> {
                 '${l10n.from} ${widget.media.from.toMmSs()} min → '
                 '${widget.media.to.toMmSs()} min',
                 style: TextStyle(
-                  color: context.isDarkMode ? Colors.black87 : Colors.white70,
+                  color: context.isDarkMode ? Colors.white70 : Colors.black87,
                 ),
               ),
             ),
